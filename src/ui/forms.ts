@@ -83,6 +83,17 @@ export function suggestLine(S: Strings) {
     h('a', { href: mailtoHref(SITE.operator.email, S.suggestSubject) }, S.suggestLink));
 }
 
+/** Address of an email with feedback to the operator; also the footer link on every page. */
+export const feedbackHref = (S: Strings) => mailtoHref(SITE.operator.email, S.feedbackSubject);
+
+/**
+ * Asks for feedback by email. The site counts no visits and measures no use, so a message
+ * is the only way the operator learns whether it helps. `text` is the wording for the place.
+ */
+export function feedbackNote(S: Strings, text: string) {
+  return h('p', { class: 'feedback' }, `${text} `, h('a', { href: feedbackHref(S) }, S.feedbackLink));
+}
+
 /** Dev server and preview builds: marks an edition that production builds leave out. */
 export function unclearedNotice(S: Strings, edition: Edition) {
   return SHOW_UNCLEARED && !isPublishable(edition) ? h('p', { class: 'notice warn' }, REVIEW ? S.reviewForm : S.notCleared) : null;

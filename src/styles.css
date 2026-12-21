@@ -235,6 +235,9 @@ a.who-empty .icon:last-child { margin-left: auto; }
   text-underline-offset: -0.14em; text-decoration-skip-ink: none;
 }
 .suggest { margin: var(--s3) 0 0; }
+/* Asking for feedback, at the end of a page: quiet, set off by a line. */
+.feedback { margin: var(--s6) 0 0; padding-top: var(--s4); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+h2 + .feedback { margin-top: 0; padding-top: 0; border-top: 0; color: inherit; font-size: inherit; }
 .guides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin: var(--s4) 0 var(--s2); }
 .guide {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);

@@ -3,7 +3,7 @@ import { STRINGS } from '../../i18n';
 import { PATHS } from '../../paths';
 import { loadCollections } from '../../storage';
 import { h, icon } from '../dom';
-import { formRow, isDone, isStarted, sortedForms, suggestLine } from '../forms';
+import { feedbackNote, formRow, isDone, isStarted, sortedForms, suggestLine } from '../forms';
 import { bundleGroup, collectionGroup, type Group } from '../groups';
 import { link, pageHead, type PageContext } from '../page';
 import { combinedPdf, sendActions, whoFor } from '../send';
@@ -51,7 +51,8 @@ export function homePage(ctx: PageContext): HTMLElement {
       h('h2', {}, S.mineAll(mine.length)),
       whoFor(ctx),
       sendActions(S, { title: S.mineTitle, forms: mine, make: (missing) => combinedPdf(lang, S.mineTitle, mine, missing), primary: false })) : null,
-    curated.length ? [h('h2', {}, S.collections), groupRows(ctx, curated)] : null);
+    curated.length ? [h('h2', {}, S.collections), groupRows(ctx, curated)] : null,
+    feedbackNote(S, S.feedbackBrief));
 }
 
 /** Rows of bundles or collections: title, number of questionnaires, how many are done. */

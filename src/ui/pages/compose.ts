@@ -12,7 +12,7 @@ import { PATHS } from '../../paths';
 import { downloadFile, fileSlug } from '../../output';
 import { loadComposeDraft, saveComposeDraft } from '../../storage';
 import { h, icon, nextId } from '../dom';
-import { formName, infoLink, questionCount, sortedForms } from '../forms';
+import { feedbackNote, formName, infoLink, questionCount, sortedForms } from '../forms';
 import { link, pageHead, type PageContext } from '../page';
 import { qrPng, qrSvg } from '../qr';
 import { copyLinkButton } from '../send';
@@ -114,7 +114,8 @@ export function composePage(ctx: PageContext): HTMLElement {
       actions,
       qr,
       h('p', { class: 'muted small' }, S.composePrivacy),
-      h('p', { class: 'small' }, link(ctx, PATHS.read, { class: 'link' }, S.readLink))));
+      h('p', { class: 'small' }, link(ctx, PATHS.read, { class: 'link' }, S.readLink))),
+    feedbackNote(S, S.feedbackPractice));
 }
 
 /** Ways to pass the link on: copy, share sheet (where available), and a preview. */

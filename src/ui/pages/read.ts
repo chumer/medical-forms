@@ -10,6 +10,7 @@ import { downloadFile, preparePdfCode, readAnswerData } from '../../output';
 import { PATHS } from '../../paths';
 import { answeredWhen, helpNote } from '../../pdf/notes';
 import { h, icon } from '../dom';
+import { feedbackNote } from '../forms';
 import { showText } from '../inputs';
 import { pageHead, statusLine, type PageContext } from '../page';
 
@@ -75,7 +76,8 @@ export function readPage(ctx: PageContext): HTMLElement {
     input,
     status,
     tools,
-    results);
+    results,
+    feedbackNote(S, S.feedbackPractice));
   page.addEventListener('dragover', (e) => e.preventDefault());
   page.addEventListener('drop', (e) => {
     e.preventDefault();

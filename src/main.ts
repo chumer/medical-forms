@@ -8,6 +8,7 @@ import { STRINGS } from './i18n';
 import { backPath, INFO_SEGMENT, PATHS, profileHref } from './paths';
 import { loadCollections, loadLang, requestPersistence, saveCollection, saveLang } from './storage';
 import { h, icon, logo } from './ui/dom';
+import { feedbackHref } from './ui/forms';
 import { bundleGroup, collectionGroup, type Group } from './ui/groups';
 import { link, type PageContext } from './ui/page';
 import { aboutPage } from './ui/pages/about';
@@ -169,7 +170,8 @@ function footer(ctx: PageContext) {
       link(ctx, PATHS.about, {}, S.about),
       link(ctx, PATHS.compose, {}, S.forPractices),
       link(ctx, PATHS.imprint, {}, S.imprint),
-      link(ctx, PATHS.privacy, {}, S.privacy)));
+      link(ctx, PATHS.privacy, {}, S.privacy),
+      h('a', { href: feedbackHref(S) }, S.feedbackShort)));
 }
 
 applyLinkParams();

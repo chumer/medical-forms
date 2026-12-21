@@ -43,6 +43,14 @@ const de = {
   suggestQuestion: 'Fehlt Ihnen ein Fragebogen?',
   suggestLink: 'Schreiben Sie uns gern',
   suggestSubject: 'Vorschlag für einen Fragebogen',
+  // Asking for feedback: the site counts no visits, an email is the only way to hear from its users.
+  feedbackShort: 'Rückmeldung',
+  feedbackHeading: 'Ihre Rückmeldung',
+  feedbackText: 'Nutzen Sie medicalforms, für sich selbst oder in Ihrer Praxis? Dann schreiben Sie uns bitte kurz, was gut funktioniert und was fehlt oder stört. Wir zählen keine Besuche und werten nicht aus, wie die Seite genutzt wird. Deshalb erfahren wir nur durch Ihre E-Mail, ob sie hilft.',
+  feedbackBrief: 'Wir zählen keine Besuche und erfahren nur durch Ihre E-Mail, ob medicalforms hilft. Über eine kurze Rückmeldung freuen wir uns sehr.',
+  feedbackPractice: 'Setzen Sie medicalforms in Ihrer Praxis ein? Dann schreiben Sie uns bitte, wie es läuft und was Ihnen fehlt. Wir zählen keine Besuche und erfahren es nur von Ihnen.',
+  feedbackLink: 'E-Mail schreiben',
+  feedbackSubject: 'Rückmeldung zu medicalforms',
 
   // Lists of questionnaires
   formCount: (n: number) => `${n} Fragebögen`,
@@ -305,6 +313,13 @@ const en: Strings = {
   suggestQuestion: 'Is there a questionnaire you are missing?',
   suggestLink: 'Do write to us',
   suggestSubject: 'Suggestion for a questionnaire',
+  feedbackShort: 'Feedback',
+  feedbackHeading: 'Your feedback',
+  feedbackText: 'Do you use medicalforms, for yourself or in your practice? Then please drop us a line about what works well and what is missing or gets in the way. We do not count visits and do not analyse how the site is used. So your email is the only way we learn whether it helps.',
+  feedbackBrief: 'We do not count visits, so your email is the only way we learn whether medicalforms helps. We would be very glad to hear from you.',
+  feedbackPractice: 'Do you use medicalforms in your practice? Then please tell us how it goes and what you are missing. We do not count visits and only learn it from you.',
+  feedbackLink: 'Write an email',
+  feedbackSubject: 'Feedback on medicalforms',
 
   // Lists of questionnaires
   formCount: (n) => `${n} questionnaires`,
