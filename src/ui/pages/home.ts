@@ -19,7 +19,10 @@ export function homePage(ctx: PageContext): HTMLElement {
   const mine = all.filter(isStarted);
 
   const guide = (title: string, steps: string[], ...actions: HTMLElement[]) =>
-    h('section', { class: 'guide' }, h('h2', {}, title), h('ol', {}, ...steps.map((step) => h('li', {}, step))), ...actions);
+    h('section', { class: 'guide' },
+      h('h2', {}, title),
+      h('ol', {}, ...steps.map((step) => h('li', {}, step))),
+      h('div', { class: 'guide-actions' }, ...actions));
   const toQuestionnaires = h('a', {
     class: 'btn primary', href: `#${QUESTIONNAIRES_ID}`,
     onclick: (e: Event) => {
@@ -39,7 +42,7 @@ export function homePage(ctx: PageContext): HTMLElement {
       guide(S.forPatients, S.patientSteps, toQuestionnaires),
       guide(S.forPractices, S.practiceSteps,
         link(ctx, PATHS.compose, { class: 'btn' }, S.practiceCta, icon('arrow')),
-        link(ctx, PATHS.read, { class: 'link guide-more' }, S.readLink))),
+        link(ctx, PATHS.read, { class: 'btn ghost' }, S.readHeading))),
     h('h2', { id: QUESTIONNAIRES_ID, tabindex: -1 }, S.questionnaires),
     h('ul', { class: 'rows' }, ...all.map((form) => formRow(ctx, form, `/${form.id}`))),
     suggestLine(S),

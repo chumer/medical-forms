@@ -231,8 +231,7 @@ a.who-empty .icon:last-child { margin-left: auto; }
 .guide ol { margin: 0 0 var(--s4); padding-left: 1.3em; color: var(--ink); flex: 1; }
 .guide li { margin: var(--s1) 0; padding-left: var(--s1); }
 .guide li::marker { color: var(--accent); font-weight: 700; }
-.guide .btn { align-self: flex-start; }
-.guide-more { align-self: flex-start; margin-top: var(--s3); }
+.guide-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .points { list-style: none; padding: 0; margin: 0 0 var(--s2); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .points li { display: inline-flex; align-items: center; gap: var(--s2); color: var(--muted); }
 .points .icon { color: var(--ink); background: var(--hi); border-radius: 50%; padding: 2px; }
