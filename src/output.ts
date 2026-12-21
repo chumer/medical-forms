@@ -48,9 +48,24 @@ export async function withAnswerData(pdf: Uint8Array, data: AnswerExport): Promi
   return (await import('./pdf/data')).attachAnswers(pdf, data);
 }
 
-/** The data embedded by withAnswerData; undefined if the PDF has none. */
+/**
+ * The data embedded by withAnswerData; undefined if the file has none. Fails only when the
+ * program part for it cannot be loaded (connection lost).
+ */
 export async function readAnswerData(pdf: Uint8Array): Promise<AnswerExport | undefined> {
   return (await import('./pdf/data')).readAnswers(pdf);
+}
+
+/**
+ * Loads the program parts for PDFs ahead of their use, a moment after a page that will need
+ * them has opened. Someone who answers over days and creates the PDF at the end then has them
+ * already: also when the connection is gone by then, or the site was updated in between and
+ * the parts this page would ask for no longer exist.
+ */
+export function preparePdfCode() {
+  setTimeout(() => {
+    for (const part of [import('./pdf/fill'), import('./pdf/report'), import('./pdf/cover'), import('./pdf/data')]) part.catch(() => undefined);
+  }, 1500);
 }
 
 /** Cover page of a combined PDF (see pdf/cover.ts). */

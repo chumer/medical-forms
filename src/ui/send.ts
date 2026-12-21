@@ -6,7 +6,7 @@ import { editionFor } from '../core/model';
 import type { FormSpec, Lang } from '../core/types';
 import { answerDays, formatDate, formatDateLong, fullName, isoDay, todayIso } from '../core/values';
 import { STRINGS, type Strings } from '../i18n';
-import { canShareFiles, coverPdf, downloadFile, formPdf, mergePdfs, pdfFileName, shareFile, toFile, withAnswerData } from '../output';
+import { canShareFiles, coverPdf, downloadFile, formPdf, mergePdfs, pdfFileName, preparePdfCode, shareFile, toFile, withAnswerData } from '../output';
 import { profileHref } from '../paths';
 import { answeredWhen, helpNote } from '../pdf/notes';
 import { deleteAnswers, loadAnswers, loadProfile, markPdfCreated } from '../storage';
@@ -98,6 +98,8 @@ export interface SendOptions {
  */
 export function sendActions(S: Strings, o: SendOptions) {
   const status = statusLine();
+  // Whoever sees these buttons will want a PDF: have the code for it ready.
+  preparePdfCode();
 
   /**
    * A PDF that is made but could not be handed to the share sheet: some browsers open the sheet

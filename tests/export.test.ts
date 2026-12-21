@@ -48,6 +48,10 @@ describe('answers as data', () => {
     // A PDF without the file (any other PDF, or pages copied into a new one) has nothing to read.
     expect(await readAnswers(await page())).toBeUndefined();
     expect(await readAnswers(await mergePdfs([pdf]))).toBeUndefined();
+    // A file that is no PDF at all, or a damaged one, has no answers either; it is no failure.
+    expect(await readAnswers(new TextEncoder().encode('just some text'))).toBeUndefined();
+    expect(await readAnswers(pdf.slice(0, 200))).toBeUndefined();
+    expect(await readAnswers(new Uint8Array(0))).toBeUndefined();
     expect(EXPORT_FILE).toBe('medicalforms-answers.json');
   });
 

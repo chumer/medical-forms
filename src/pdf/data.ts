@@ -13,8 +13,19 @@ export async function attachAnswers(pdf: Uint8Array, data: AnswerExport): Promis
   return doc.save();
 }
 
-/** The answers embedded by attachAnswers; undefined for any other PDF (printed and scanned, from elsewhere). */
+/**
+ * The answers embedded by attachAnswers; undefined for any other file: a PDF that was printed
+ * and scanned or comes from elsewhere, one that cannot be opened, something that is no PDF.
+ */
 export async function readAnswers(pdf: Uint8Array): Promise<AnswerExport | undefined> {
+  try {
+    return await embeddedAnswers(pdf);
+  } catch {
+    return undefined;
+  }
+}
+
+async function embeddedAnswers(pdf: Uint8Array): Promise<AnswerExport | undefined> {
   const doc = await PDFDocument.load(pdf, { updateMetadata: false });
   const tree = doc.catalog.lookupMaybe(PDFName.of('Names'), PDFDict)?.lookupMaybe(PDFName.of('EmbeddedFiles'), PDFDict);
   for (const [name, spec] of tree ? embeddedFiles(tree) : []) {

@@ -176,3 +176,15 @@ applyLinkParams();
 window.addEventListener('popstate', () => { render(); focusTitle(); });
 render();
 void requestPersistence();
+
+// A page that stayed open while the site was updated asks for program parts that no longer
+// exist. Loading the page again gets the current ones; the answers are stored, nothing is lost.
+// Not without a connection (the page would be gone), and not twice in a row.
+window.addEventListener('vite:preloadError', (event) => {
+  const key = 'mf:reloaded';
+  const last = Number(sessionStorage.getItem(key) ?? 0);
+  if (!navigator.onLine || Date.now() - last < 60_000) return;
+  sessionStorage.setItem(key, String(Date.now()));
+  event.preventDefault();
+  location.reload();
+});

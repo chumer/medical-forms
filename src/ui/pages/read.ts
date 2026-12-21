@@ -6,7 +6,7 @@ import type { Lang } from '../../core/types';
 import { formatDate, fullName } from '../../core/values';
 import { xlsxFile } from '../../core/xlsx';
 import { STRINGS, type Strings } from '../../i18n';
-import { downloadFile, readAnswerData } from '../../output';
+import { downloadFile, preparePdfCode, readAnswerData } from '../../output';
 import { PATHS } from '../../paths';
 import { answeredWhen, helpNote } from '../../pdf/notes';
 import { h, icon } from '../dom';
@@ -43,11 +43,17 @@ export function readPage(ctx: PageContext): HTMLElement {
     const sections: HTMLElement[] = [];
     const unreadable: string[] = [];
     for (const file of files) {
-      // Any PDF may be handed in; one that cannot be parsed simply has no answers for us.
-      const data = await readAnswerData(new Uint8Array(await file.arrayBuffer())).catch(() => undefined);
-      if (!data) { unreadable.push(S.readNone(file.name)); continue; }
-      loaded.push(data);
-      sections.push(fileSection(lang, file.name, data));
+      try {
+        // Any file may be handed in; one that is no PDF of ours simply has no answers for us.
+        const data = await readAnswerData(new Uint8Array(await file.arrayBuffer()));
+        if (!data) { unreadable.push(S.readNone(file.name)); continue; }
+        sections.push(fileSection(lang, file.name, data));
+        loaded.push(data);
+      } catch {
+        // The browser could not hand over the file, or the page could not load what it needs:
+        // say so instead of waiting for ever.
+        unreadable.push(S.readFailed(file.name));
+      }
     }
     results.replaceChildren(...(loaded.length ? [h('p', { class: 'notice' }, S.readNote)] : []), ...sections);
     tools.hidden = loaded.length === 0;
@@ -56,8 +62,11 @@ export function readPage(ctx: PageContext): HTMLElement {
 
   const input = h('input', {
     type: 'file', accept: 'application/pdf,.pdf', multiple: true, hidden: true,
-    onchange: () => { void read([...(input.files ?? [])]); input.value = ''; },
+    // Emptied only after reading (a browser may withdraw the files with the choice), and
+    // emptied at all so that the same file can be chosen again.
+    onchange: async () => { await read([...(input.files ?? [])]); input.value = ''; },
   });
+  preparePdfCode();
   const page = h('main', {},
     pageHead(ctx, { back: { href: PATHS.home, label: S.home }, title: S.readHeading, sub: S.readLead }),
     h('div', { class: 'actions' },
