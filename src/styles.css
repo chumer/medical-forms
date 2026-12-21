@@ -245,9 +245,12 @@ a.who-empty .icon:last-child { margin-left: auto; }
 .guide li { margin: var(--s1) 0; padding-left: var(--s1); }
 .guide li::marker { color: var(--accent); font-weight: 700; }
 .guide-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.points { list-style: none; padding: 0; margin: 0 0 var(--s2); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
-.points li { display: inline-flex; align-items: center; gap: var(--s2); color: var(--muted); }
-.points .icon { color: var(--ink); background: var(--hi); border-radius: 50%; padding: 2px; }
+/* The promise below the first lines: the data stays on the device. Marked like a chosen answer. */
+.promise {
+  display: flex; align-items: flex-start; gap: var(--s3); margin: 0 0 var(--s2); padding: var(--s3) var(--s4);
+  background: var(--hi-soft); border-radius: var(--radius); color: var(--ink);
+}
+.promise .icon { flex: none; margin-top: 0.15em; color: var(--ink); background: var(--hi); border-radius: 50%; padding: 2px; }
 
 /* ------------------------------------------------------------ fields: text inputs, labels, messages */
 input[type='text'], input[type='number'], input[type='date'], input[type='email'], select, textarea {

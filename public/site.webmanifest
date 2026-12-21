@@ -1,7 +1,7 @@
 {
   "name": "medicalforms",
   "short_name": "medicalforms",
-  "description": "Füllen Sie medizinische Fragebögen in Ruhe am Bildschirm aus. Ihre Antworten bleiben auf Ihrem Gerät.",
+  "description": "Füllen Sie medizinische Fragebögen in Ruhe am Bildschirm aus. Ihre Daten bleiben auf Ihrem Gerät.",
   "lang": "de",
   "start_url": ".",
   "scope": ".",

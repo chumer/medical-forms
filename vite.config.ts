@@ -41,7 +41,7 @@ const sharing = (): Plugin => ({
         ['og:image', `${siteUrl}og.png`],
         ['og:image:width', '1200'],
         ['og:image:height', '630'],
-        ['og:image:alt', 'medicalforms – Fragebögen in Ihrem Tempo. Füllen Sie medizinische Fragebögen in Ruhe aus. Ihre Antworten bleiben auf Ihrem Gerät.'],
+        ['og:image:alt', 'medicalforms – Fragebögen in Ihrem Tempo. Füllen Sie medizinische Fragebögen in Ruhe aus. Ihre Daten bleiben auf Ihrem Gerät.'],
       ] : []),
     ].map(([property, content]) => `    <meta property="${property}" content="${content}" />`);
     if (siteUrl) tags.push('    <meta name="twitter:card" content="summary_large_image" />');

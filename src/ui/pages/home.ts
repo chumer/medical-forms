@@ -36,7 +36,7 @@ export function homePage(ctx: PageContext): HTMLElement {
   return h('main', { class: 'home' },
     pageHead(ctx, { title: S.tagline, sub: S.taglineSub }),
     REVIEW ? h('p', { class: 'notice warn' }, S.reviewSite) : null,
-    h('ul', { class: 'points' }, ...S.privacyPoints.map((point) => h('li', {}, icon('check'), point))),
+    h('p', { class: 'promise' }, icon('check'), h('span', {}, h('strong', {}, S.promiseTitle), ` ${S.promiseText}`)),
     received.length ? [h('h2', {}, S.fromPractice), groupRows(ctx, received)] : null,
     h('div', { class: 'guides' },
       guide(S.forPatients, S.patientSteps, toQuestionnaires),

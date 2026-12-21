@@ -17,8 +17,10 @@ const de = {
 
   // Home
   tagline: 'Fragebögen in Ihrem Tempo.',
-  taglineSub: 'Füllen Sie medizinische Fragebögen in Ruhe am Bildschirm aus. Sie können jederzeit pausieren und brauchen weder Drucker noch Konto.',
-  privacyPoints: ['Ihre Antworten bleiben auf Ihrem Gerät', 'Auch das PDF entsteht dort'],
+  taglineSub: 'Füllen Sie medizinische Fragebögen in Ruhe am Bildschirm aus. Sie können jederzeit eine Pause machen und müssen sich nicht anmelden.',
+  // the promise right below: what patients need to know before they type anything
+  promiseTitle: 'Ihre Daten bleiben bei Ihnen.',
+  promiseText: 'Alles, was Sie eingeben, wird nur auf Ihrem Gerät gespeichert und an keinen Server geschickt. Das PDF geben Sie am Ende selbst weiter.',
   forPatients: 'Für Patient:innen',
   patientSteps: [
     'Wählen Sie einen Fragebogen aus oder öffnen Sie den Link, den Sie bekommen haben.',
@@ -49,7 +51,7 @@ const de = {
   info: 'Info',
   aboutForm: (name: string) => `Über ${name}`,
   // text of a link preview when the address of a questionnaire is shared
-  shareForm: (title: string) => `${title}: Füllen Sie den Fragebogen in Ruhe am Bildschirm aus. Ihre Antworten bleiben auf Ihrem Gerät.`,
+  shareForm: (title: string) => `${title}: Füllen Sie den Fragebogen in Ruhe am Bildschirm aus. Ihre Daten bleiben auf Ihrem Gerät.`,
   reset: 'Zurücksetzen',
   resetConfirm: (name: string) => `Möchten Sie Ihre Antworten zu ${name} auf diesem Gerät löschen?`,
 
@@ -111,7 +113,7 @@ const de = {
 
   // Several questionnaires: bundles and collections from a practice
   practiceCollection: 'Ihre Fragebögen',
-  collectionIntro: (n: number) => `Bitte füllen Sie ${n === 1 ? 'diesen Fragebogen' : `diese ${n} Fragebögen`} aus. Am Ende erstellen Sie daraus ein PDF. Ihre Antworten bleiben auf diesem Gerät.`,
+  collectionIntro: (n: number) => `Bitte füllen Sie ${n === 1 ? 'diesen Fragebogen' : `diese ${n} Fragebögen`} aus. Am Ende erstellen Sie daraus ein PDF. Ihre Daten bleiben auf diesem Gerät.`,
   doneOf: (done: number, n: number) => `${done} von ${n} fertig`,
   formOf: (i: number, n: number) => `Fragebogen ${i} von ${n}`,
   allDoneSend: 'Alles ausgefüllt. Jetzt fehlt nur noch das PDF.',
@@ -196,7 +198,7 @@ const de = {
   ],
   principles: 'Grundsätze',
   principleList: [
-    ['Privat', 'Ihre Antworten bleiben auf Ihrem Gerät und werden nirgendwohin übertragen. Sie brauchen kein Konto, und die Seite setzt keine Cookies.'],
+    ['Privat', 'Alles, was Sie eingeben, bleibt auf Ihrem Gerät und wird an keinen Server geschickt. Sie brauchen kein Konto, und die Seite setzt keine Cookies.'],
     ['Original', 'Der Wortlaut jedes Fragebogens stammt aus der offiziellen Quelle. Wir übersetzen nichts selbst und ändern nichts daran.'],
     ['Nachvollziehbar', 'Auf der Info-Seite jedes Fragebogens steht, wer ihn entwickelt hat, woher unsere Fassung stammt und mit welchem Recht wir sie zeigen.'],
     ['Keine Auswertung', 'Die Seite hilft nur beim Ausfüllen der Original-Fragebögen. Sie wertet keine Antworten aus, berechnet keine Ergebnisse und gibt keine medizinische Einschätzung. Das bleibt bei Ihrer Ärztin oder Ihrem Arzt.'],
@@ -206,7 +208,7 @@ const de = {
   suggestHeading: 'Fragebogen vorschlagen',
   suggestText: 'Wir nehmen Fragebögen auf, die in der Praxis regelmäßig eingesetzt werden und deren Rechteinhaber die Nutzung erlauben. Schreiben Sie uns gern, welcher Fragebogen Ihnen fehlt. Ein Link zur offiziellen Quelle hilft uns dabei sehr.',
   howItWorksText:
-    'Ihre Antworten werden nur in diesem Browser gespeichert und nie übertragen. Das PDF erstellen Sie selbst, und Sie geben es auch selbst weiter. Sie können ruhig Stunden oder Tage pausieren. Nur in Safari gibt es eine Grenze: Dieser Browser entfernt die Daten von Seiten, die sieben Tage lang nicht benutzt wurden. Wenn Sie dort länger pausieren möchten, laden Sie vorher unter „Meine Angaben“ eine Sicherung herunter.',
+    'Ihre Daten werden nur in diesem Browser gespeichert und nie übertragen. Das PDF erstellen Sie selbst, und Sie geben es auch selbst weiter. Sie können ruhig Stunden oder Tage pausieren. Nur in Safari gibt es eine Grenze: Dieser Browser entfernt die Daten von Seiten, die sieben Tage lang nicht benutzt wurden. Wenn Sie dort länger pausieren möchten, laden Sie vorher unter „Meine Angaben“ eine Sicherung herunter.',
 
   // Legal notice and privacy policy (the texts themselves are in legal.ts)
   imprint: 'Impressum',
@@ -278,8 +280,9 @@ const en: Strings = {
 
   // Home
   tagline: 'Questionnaires at your own pace.',
-  taglineSub: 'Fill in medical questionnaires on screen and take your time. You can stop for a break whenever you like, and you need neither a printer nor an account.',
-  privacyPoints: ['Your answers stay on your device', 'The PDF is made there too'],
+  taglineSub: 'Fill in medical questionnaires on screen and take your time. You can stop for a break whenever you like, and there is no need to sign up.',
+  promiseTitle: 'Your data stays with you.',
+  promiseText: 'Everything you enter is stored on your device only and is not sent to any server. At the end you pass on the PDF yourself.',
   forPatients: 'For patients',
   patientSteps: [
     'Choose a questionnaire, or open the link you were given.',
@@ -309,7 +312,7 @@ const en: Strings = {
   statusDone: 'Done',
   info: 'Info',
   aboutForm: (name) => `About ${name}`,
-  shareForm: (title) => `${title}: fill in the questionnaire on screen and take your time. Your answers stay on your device.`,
+  shareForm: (title) => `${title}: fill in the questionnaire on screen and take your time. Your data stays on your device.`,
   reset: 'Reset',
   resetConfirm: (name) => `Would you like to delete your answers to ${name} on this device?`,
 
@@ -369,7 +372,7 @@ const en: Strings = {
 
   // Several questionnaires: bundles and collections from a practice
   practiceCollection: 'Your questionnaires',
-  collectionIntro: (n) => `Please fill in ${n === 1 ? 'this questionnaire' : `these ${n} questionnaires`}. At the end you create one PDF from them. Your answers stay on this device.`,
+  collectionIntro: (n) => `Please fill in ${n === 1 ? 'this questionnaire' : `these ${n} questionnaires`}. At the end you create one PDF from them. Your data stays on this device.`,
   doneOf: (done, n) => `${done} of ${n} done`,
   formOf: (i, n) => `Questionnaire ${i} of ${n}`,
   allDoneSend: 'All filled in. Only the PDF is left to do.',
@@ -453,7 +456,7 @@ const en: Strings = {
   ],
   principles: 'Principles',
   principleList: [
-    ['Private', 'Your answers stay on your device and are not transmitted anywhere. You need no account, and the site sets no cookies.'],
+    ['Private', 'Everything you enter stays on your device and is not sent to any server. You need no account, and the site sets no cookies.'],
     ['Original', 'The wording of every questionnaire comes from its official source. We translate nothing ourselves and change nothing in it.'],
     ['Transparent', 'The info page of every questionnaire says who developed it, where our version comes from and by what right we show it.'],
     ['No evaluation', 'The site only helps with filling in the original questionnaires. It does not evaluate answers, calculate results or give a medical assessment. That stays with your doctor.'],
@@ -463,7 +466,7 @@ const en: Strings = {
   suggestHeading: 'Suggest a questionnaire',
   suggestText: 'We add questionnaires that are in regular clinical use and whose rights holders allow it. Do tell us which questionnaire you are missing. A link to the official source helps us a lot.',
   howItWorksText:
-    'Your answers are stored in this browser only and are never transmitted. You create the PDF yourself, and you pass it on yourself too. Feel free to pause for hours or days. Only Safari has a limit: it removes the data of pages that have not been used for seven days. If you would like to pause for longer there, download a backup under "My details" first.',
+    'Your data is stored in this browser only and is never transmitted. You create the PDF yourself, and you pass it on yourself too. Feel free to pause for hours or days. Only Safari has a limit: it removes the data of pages that have not been used for seven days. If you would like to pause for longer there, download a backup under "My details" first.',
 
   // Legal notice and privacy policy (the texts themselves are in legal.ts)
   imprint: 'Legal notice',
