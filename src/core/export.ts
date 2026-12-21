@@ -106,7 +106,7 @@ export function parseExport(json: string): AnswerExport | undefined {
     const data = JSON.parse(json) as Partial<AnswerExport>;
     const isText = (v: unknown) => typeof v === 'string';
     const ok = data.format === EXPORT_FORMAT && data.version === 1 && isText(data.created) &&
-      !!data.person && typeof data.person === 'object' && Array.isArray(data.forms) &&
+      !!data.person && typeof data.person === 'object' && Object.values(data.person).every(isText) && Array.isArray(data.forms) &&
       data.forms.every((f) => !!f && isText(f.id) && isText(f.name) && isText(f.title) && isText(f.lang) &&
         !!f.answered && isText(f.answered.from) && isText(f.answered.to) && Array.isArray(f.answers) &&
         f.answers.every((a) => !!a && isText(a.field) && isText(a.question) && isText(a.answer) && isText(a.value)));
@@ -142,11 +142,11 @@ export function exportTable(exports: AnswerExport[], labels: TableLabels): strin
 
 /**
  * The table as text for a spreadsheet. A cell that a spreadsheet would run as a formula (free
- * text starting with "=", "+", "-" or "@") gets a leading apostrophe.
+ * text starting with "=", "+", "-", "@" or a tab) gets a leading apostrophe.
  */
 export function delimited(table: string[][], separator: ',' | ';' | '\t'): string {
   const cell = (raw: string) => {
-    let s = /^[=+\-@]/.test(raw) && !/^-?\d+([.,]\d+)?$/.test(raw) ? `'${raw}` : raw;
+    let s = /^[=+\-@\t\r]/.test(raw) && !/^-?\d+([.,]\d+)?$/.test(raw) ? `'${raw}` : raw;
     if (separator === '\t') return s.replace(/\s+/g, ' ');
     if (/["\n\r]/.test(s) || s.includes(separator)) s = `"${s.replace(/"/g, '""')}"`;
     return s;

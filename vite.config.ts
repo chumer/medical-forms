@@ -4,24 +4,9 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { formLangs, publishableForm } from './src/core/model';
 import type { BundleSpec, FormSpec } from './src/core/types';
+import { bundleGuard, CSP } from './scripts/bundle-guard';
 import { checkReviewForms, isOffered, outDir, reviewForms, showUncleared as unclearedInBuild } from './scripts/build-mode';
 import { bundleFiles, formDirs, ROOT } from './scripts/catalog-dirs';
-
-// Strict Content Security Policy for the production build. connect-src 'self'
-// only allows fetching our own template PDFs; no request can reach a third party.
-// (Not applied in dev because Vite's HMR needs inline scripts and websockets.)
-const CSP = [
-  "default-src 'none'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "manifest-src 'self'",
-  "base-uri 'none'",
-  "form-action 'none'",
-  "object-src 'none'",
-].join('; ');
 
 /** A review build (REVIEW_FORMS) is a preview for a rights holder: keep it out of search engines. */
 const noindex = (): Plugin => ({
@@ -64,11 +49,18 @@ const sharing = (): Plugin => ({
   },
 });
 
+/**
+ * The Content Security Policy (scripts/bundle-guard.ts) as the first tag of every page.
+ * Not applied in dev because Vite's hot reloading needs inline scripts and a websocket.
+ */
 const csp = (): Plugin => ({
   name: 'csp',
   apply: 'build',
-  transformIndexHtml: (html) =>
-    html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
+  transformIndexHtml(html) {
+    const first = '<meta charset="UTF-8" />';
+    if (!html.includes(first)) throw new Error(`index.html: ${first} not found, the Content Security Policy has no place`);
+    return html.replace(first, `${first}\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`);
+  },
 });
 
 /**
@@ -143,7 +135,8 @@ if (!base.startsWith('/') || !base.endsWith('/')) throw new Error(`BASE_PATH mus
 
 export default defineConfig({
   base,
-  plugins: [catalog(), csp(), noindex(), sharing()],
-  build: { assetsInlineLimit: 0, target: 'es2022', outDir },
+  plugins: [catalog(), csp(), noindex(), sharing(), bundleGuard()],
+  // No modulepreload polyfill: it would be a second place that fetches, and every browser this build targets preloads by itself.
+  build: { assetsInlineLimit: 0, target: 'es2022', outDir, modulePreload: { polyfill: false } },
   test: { environment: 'node' },
 });

@@ -1,13 +1,14 @@
 // Make every published route a real file so a plain static host serves deep links:
 //   dist/<id>/index.html and dist/<bundle>/<form>/index.html (+ 404.html).
 // Each file carries the title of its page, and the text and address a link preview shows.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { editionFor, publishableForm } from '../src/core/model';
 import { STRINGS } from '../src/i18n';
 import { missingSiteData } from '../src/legal';
 import { INFO_SEGMENT, PATHS } from '../src/paths';
 import { SITE } from '../src/site';
+import { pageFindings, scriptFindings, styleFindings } from './bundle-guard';
 import { isOffered, outDir, reviewForms, showUncleared } from './build-mode';
 import { formIds, loadBundles, loadForm, ROOT } from './catalog-fs';
 
@@ -67,6 +68,21 @@ for (const route of routes) {
 copyFileSync(index, join(dist, '404.html'));
 console.log(`postbuild: ${outDir}, ${routes.length} routes (${routes.join(', ')})`);
 if (reviewForms) console.log(`\nReview build of ${reviewForms.join(', ')}: a preview for the rights holder, not the public site.\nAny static web server shows it, e.g.: python3 -m http.server 4174 -d ${outDir}\n`);
+
+// Last look at what will be published, file by file (see bundle-guard.ts).
+const base = process.env.BASE_PATH || '/';
+const findings = (readdirSync(dist, { recursive: true }) as string[]).flatMap((entry) => {
+  const text = () => readFileSync(join(dist, entry), 'utf8');
+  const file = relative(ROOT, join(dist, entry));
+  if (entry.endsWith('.html')) return pageFindings(file, text(), base);
+  if (entry.endsWith('.js')) return scriptFindings(file, text());
+  if (entry.endsWith('.css')) return styleFindings(file, text());
+  return [];
+});
+if (findings.length) {
+  console.error(`\npostbuild: not fit for publishing:\n  ${findings.join('\n  ')}\n`);
+  process.exit(1);
+}
 
 const missing = missingSiteData(SITE);
 if (missing.length) {

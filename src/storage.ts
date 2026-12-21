@@ -123,12 +123,32 @@ export function exportAll(): string {
   return JSON.stringify({ format: 'medicalforms-backup', version: 1, data }, null, 2);
 }
 
-export function importAll(json: string) {
-  const parsed = JSON.parse(json) as { format?: string; data?: Record<string, unknown> };
-  if (parsed.format !== 'medicalforms-backup' || !parsed.data) throw new Error('not a backup file');
-  for (const [key, value] of Object.entries(parsed.data)) {
-    if (key.startsWith(PREFIX)) write(key, value);
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+const isText = (value: unknown) => typeof value === 'string';
+const textOrAbsent = (value: unknown) => value === undefined || isText(value);
+const isCollectionDraft = (value: unknown) => isRecord(value) && isText(value.title)
+  && Array.isArray(value.forms) && value.forms.every(isText) && textOrAbsent(value.note) && textOrAbsent(value.lang);
+
+/** Whether a backup entry is one of ours and has the form the app expects when it reads it. */
+function isBackupEntry(key: string, value: unknown): boolean {
+  if (key === KEYS.profile) return isRecord(value) && Object.values(value).every((v) => isText(v) || typeof v === 'boolean');
+  if (key === KEYS.lang) return isLang(value);
+  if (key === KEYS.collections) return Array.isArray(value) && value.every((c) => isCollectionDraft(c) && isText(c.id));
+  if (key === KEYS.composeDraft) return isCollectionDraft(value);
+  if (key.startsWith(`${PREFIX}answers:`)) {
+    return isRecord(value) && isRecord(value.answers) && Object.values(value.answers).every(isText)
+      && isText(value.updatedAt) && textOrAbsent(value.startedAt) && textOrAbsent(value.pdfAt);
   }
+  return false;
+}
+
+/** Restores a backup. The file is checked as a whole first: a file that is not ours changes nothing. */
+export function importAll(json: string) {
+  const parsed: unknown = JSON.parse(json);
+  if (!isRecord(parsed) || parsed.format !== 'medicalforms-backup' || !isRecord(parsed.data)) throw new Error('not a backup file');
+  const entries = Object.entries(parsed.data);
+  if (!entries.every(([key, value]) => isBackupEntry(key, value))) throw new Error('not a backup file');
+  for (const [key, value] of entries) write(key, value);
 }
 
 /**

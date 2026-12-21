@@ -5,7 +5,7 @@ import { bundles, forms } from './catalog';
 import { COLLECTION_PATH, decodeCollection } from './core/collections';
 import { isLang, LANGS, type Lang } from './core/types';
 import { STRINGS } from './i18n';
-import { INFO_SEGMENT, PATHS, profileHref } from './paths';
+import { backPath, INFO_SEGMENT, PATHS, profileHref } from './paths';
 import { loadCollections, loadLang, requestPersistence, saveCollection, saveLang } from './storage';
 import { h, icon, logo } from './ui/dom';
 import { bundleGroup, collectionGroup, type Group } from './ui/groups';
@@ -60,10 +60,7 @@ interface View {
 }
 
 /** Where a page leads back to: the `next` query parameter if it is a path of this app. */
-function nextParam(fallback: string): string {
-  const next = new URLSearchParams(location.search).get('next');
-  return next && next.startsWith('/') ? next : fallback;
-}
+const nextParam = (fallback: string) => backPath(new URLSearchParams(location.search).get('next'), fallback);
 
 /** Pages with a fixed path. */
 const PAGES: Record<string, (ctx: PageContext) => HTMLElement> = {
