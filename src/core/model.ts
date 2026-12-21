@@ -212,35 +212,69 @@ export function scoresOf(form: FormSpec, answers: Answers): Record<string, numbe
   return out;
 }
 
+/** Longest label of one part of a question ("Frequency", "hours per day", "1"). */
+const PART_LABEL = 24;
+
 /**
- * Number of questions asked at the start (follow-up questions appear only when they apply).
- * Free-text lines and table cells are not counted. A question answered by filling in blanks
- * ("___ hours ___ minutes", with a box "Don't know" beside them) counts once.
+ * A question as a person counts it. Mostly that is one field. A question answered in several
+ * parts is still one: frequency and severity of a symptom, "___ hours ___ minutes" with the box
+ * "Don't know" beside them, three numbered lines of free text. In the form such a question is a
+ * group whose members are all fields with short labels (but not a list of boxes to tick: there
+ * every box counts). A table counts row by row.
  */
-export function questionCount(form: FormSpec): number {
-  const parentOf = (path: string) => path.slice(0, path.lastIndexOf('.') + 1);
-  const asked = fields(form).filter((f) => f.kind !== 'cell' && f.kind !== 'text' && isShown(f, {}));
-  const blankGroups = new Set(asked.filter((f) => f.kind === 'number' && parentOf(f.path)).map((f) => parentOf(f.path)));
-  return asked.filter((f) => !blankGroups.has(parentOf(f.path))).length + blankGroups.size;
+export interface Question {
+  path: string;
+  fields: Field[];
+  /** A table row is answered as soon as one of its cells is filled in. */
+  anyPart?: boolean;
 }
 
+export function questions(form: FormSpec): Question[] {
+  const byPath = fieldMap(form);
+  const out: Question[] = [];
+  const isPart = (item: Item) =>
+    ['choice', 'text', 'number', 'date'].includes(item.type) && Object.values(item.label ?? {}).every((label) => label.length <= PART_LABEL);
+  // A list of boxes to tick is a checklist: every box is a question of its own.
+  const isBox = (item: Item) => item.type === 'choice' && resolveOptions(form, item).length === 1;
+  const walk = (items: Item[], prefix: string) => {
+    for (const item of items) {
+      const path = prefix + item.id;
+      if (item.type === 'group') {
+        if (item.items.every(isPart) && !item.items.every(isBox)) out.push({ path, fields: item.items.map((part) => byPath.get(`${path}.${part.id}`)!) });
+        else walk(item.items, `${path}.`);
+      } else if (item.type === 'table') {
+        for (const row of item.rows) {
+          if ('id' in row) out.push({ path: `${path}.${row.id}`, anyPart: true, fields: item.columns.map((c) => byPath.get(`${path}.${row.id}.${c.id}`)!) });
+        }
+      } else if (item.type !== 'info') out.push({ path, fields: [byPath.get(path)!] });
+    }
+  };
+  walk(form.items, '');
+  return out;
+}
+
+/**
+ * Number of questions asked at the start (follow-up questions appear only when they apply).
+ * Free-text lines and table cells are not counted.
+ */
+export function questionCount(form: FormSpec): number {
+  return questions(form).filter((q) => q.fields.some((f) => f.kind !== 'cell' && f.kind !== 'text' && isShown(f, {}))).length;
+}
+
+/**
+ * How many of the questions that have to be answered are answered. Counted in questions, not in
+ * fields: a symptom with frequency and severity is one question, done when both are given.
+ * Questions that do not apply and questions nobody has to answer are left out.
+ */
 export function progress(form: FormSpec, answers: Answers): { answered: number; total: number } {
-  // Tables count as one field per row that has any value, choice/text fields count individually.
   let answered = 0;
   let total = 0;
-  const seenRows = new Set<string>();
-  for (const f of fields(form)) {
-    if (f.optional || !isShown(f, answers)) continue;
-    if (f.kind === 'cell') {
-      const rowKey = f.path.slice(0, f.path.lastIndexOf('.'));
-      if (seenRows.has(rowKey)) continue;
-      seenRows.add(rowKey);
-      total++;
-      if (f.table.columns.some((c) => (answers[`${rowKey}.${c.id}`] ?? '').trim() !== '')) answered++;
-      continue;
-    }
+  const filled = (f: Field) => (answers[f.path] ?? '').trim() !== '';
+  for (const question of questions(form)) {
+    const required = question.fields.filter((f) => !f.optional && isShown(f, answers));
+    if (required.length === 0) continue;
     total++;
-    if ((answers[f.path] ?? '').trim() !== '') answered++;
+    if (question.anyPart ? required.some(filled) : required.every(filled)) answered++;
   }
   return { answered, total };
 }

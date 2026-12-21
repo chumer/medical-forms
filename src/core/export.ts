@@ -63,7 +63,8 @@ export function exportForm(
     const raw = (stored.answers[path] ?? '').trim();
     answers.push({
       field: path,
-      question: headings.filter(Boolean).join(' – '),
+      // A questionnaire that is a single scale has no question text of its own: its title asks.
+      question: headings.filter(Boolean).join(' – ') || form.editions[lang]!.title,
       answer: printedAnswer(field, raw, lang),
       value: field.kind === 'text' || (field.kind === 'cell' && field.input === 'text') ? '' : raw,
     });

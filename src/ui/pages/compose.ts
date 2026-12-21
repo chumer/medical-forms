@@ -50,7 +50,7 @@ export function composePage(ctx: PageContext): HTMLElement {
     ...LANGS.map((l) => h('option', { value: l }, S.langNames[l])));
   patientLang.value = state.lang ?? '';
   // The app names no channel for the PDF; the practice says which one it provides for health data.
-  const note = h('input', { id: nextId('c'), type: 'text', maxlength: MAX_NOTE, placeholder: S.composeNotePlaceholder });
+  const note = h('textarea', { id: nextId('c'), rows: 2, maxlength: MAX_NOTE, placeholder: S.composeNotePlaceholder });
   note.value = state.note ?? '';
 
   // ----- step 3: the link

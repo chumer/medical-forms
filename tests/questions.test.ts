@@ -62,6 +62,10 @@ describe('conditional questions', () => {
     const p = progress(mbsq, answers);
     expect(p.answered).toBe(p.total);
     expect(p.total).toBe(43);
+    // Counted in questions: a symptom that is present needs its severity too, and brings the three
+    // follow-up questions on fatigue with it – the total grows by those, not by every field.
+    expect(progress(mbsq, { 's1.q1.frequency': '2' })).toEqual({ answered: 0, total: 46 });
+    expect(progress(mbsq, { 's1.q1.frequency': '2', 's1.q1.severity': '1' })).toEqual({ answered: 1, total: 46 });
   });
 
   it('leaves answers of hidden questions out of PDFs and scores', () => {
@@ -86,7 +90,10 @@ describe('conditional questions', () => {
     expect(progress(ipaq, {}).total).toBe(3);
     // Seven questions: the blanks of one question count once, its box is not a question.
     expect(questionCount(ipaq)).toBe(7);
-    expect(questionCount(loadForm('dsq-sf'))).toBe(28);
+    // A symptom with frequency and severity is one question.
+    expect(questionCount(loadForm('dsq-sf'))).toBe(14);
+    expect(progress(loadForm('dsq-sf'), { 'q1.frequency': '2' })).toEqual({ answered: 0, total: 14 });
+    expect(progress(loadForm('dsq-sf'), { 'q1.frequency': '2', 'q1.severity': '1' })).toEqual({ answered: 1, total: 14 });
     // A checklist: every box counts, and none has to be ticked.
     const tick = (id: string) => ({ id, type: 'choice' as const, optional: true, label: { en: id }, options: [{ value: 'yes', label: { en: 'Yes' } }] });
     const checklist: FormSpec = { ...ipaq, items: [tick('a'), tick('b'), tick('c')] };

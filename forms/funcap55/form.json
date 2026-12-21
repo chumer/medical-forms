@@ -150,11 +150,6 @@
       }
     },
     {
-      "id": "scored",
-      "type": "info",
-      "text": "A to H: Scored 0-6:"
-    },
-    {
       "id": "legend0",
       "type": "info",
       "label": "0",

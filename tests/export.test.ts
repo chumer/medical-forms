@@ -20,6 +20,8 @@ describe('answers as data', () => {
     expect(phq.answers[0]).toEqual({ field: 'q1', question: '1. Wenig Interesse oder Freude an Ihren Tätigkeiten', answer: '2 – An mehr als der Hälfte der Tage', value: '2' });
     // Not answered: listed, empty.
     expect(phq.answers[1]).toMatchObject({ field: 'q2', answer: '', value: '' });
+    // A single scale without a question text of its own is named after the questionnaire.
+    expect(exportForm(loadForm('pcfs'), 'de', stored({ grade: '3' })).answers).toEqual([expect.objectContaining({ field: 'grade', question: 'Post-COVID-19-Skala des funktionellen Status', value: '3' })]);
     // No sum, no score anywhere.
     expect(JSON.stringify(phq)).not.toMatch(/score|total|sum/i);
   });
