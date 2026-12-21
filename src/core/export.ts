@@ -129,6 +129,10 @@ export interface TableLabels {
  */
 export const printedValue = (answer: ExportedAnswer) => (/^-?\d+([.,]\d+)?$/.test(answer.value) ? answer.value : '');
 
+/** Columns of exportTable that hold days and numbers; a spreadsheet file stores them as such. */
+export const TABLE_DATES = [2, 5, 6];
+export const TABLE_NUMBERS = [10];
+
 /** One row per answer, with the person and the questionnaire repeated in every row (first row: headings). */
 export function exportTable(exports: AnswerExport[], labels: TableLabels): string[][] {
   const head = [labels.lastName, labels.firstName, labels.birthdate, labels.form, labels.lang, labels.from, labels.to,
@@ -141,15 +145,11 @@ export function exportTable(exports: AnswerExport[], labels: TableLabels): strin
 }
 
 /**
- * The table as text for a spreadsheet. A cell that a spreadsheet would run as a formula (free
- * text starting with "=", "+", "-", "@" or a tab) gets a leading apostrophe.
+ * The table as text for the clipboard: pasted into a spreadsheet, tabs become columns. A cell
+ * that a spreadsheet would run as a formula (free text starting with "=", "+", "-" or "@")
+ * gets a leading apostrophe.
  */
-export function delimited(table: string[][], separator: ',' | ';' | '\t'): string {
-  const cell = (raw: string) => {
-    let s = /^[=+\-@\t\r]/.test(raw) && !/^-?\d+([.,]\d+)?$/.test(raw) ? `'${raw}` : raw;
-    if (separator === '\t') return s.replace(/\s+/g, ' ');
-    if (/["\n\r]/.test(s) || s.includes(separator)) s = `"${s.replace(/"/g, '""')}"`;
-    return s;
-  };
-  return table.map((row) => row.map(cell).join(separator)).join('\r\n') + '\r\n';
+export function tabSeparated(table: string[][]): string {
+  const cell = (raw: string) => (/^[=+\-@]/.test(raw) && !/^-?\d+([.,]\d+)?$/.test(raw) ? `'${raw}` : raw).replace(/\s+/g, ' ').trim();
+  return table.map((row) => row.map(cell).join('\t')).join('\r\n') + '\r\n';
 }

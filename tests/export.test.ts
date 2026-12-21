@@ -1,6 +1,6 @@
 // The answers as data inside the PDF, and the table a practice gets from it. Nothing is added up.
 import { describe, expect, it } from 'vitest';
-import { answerExport, delimited, EXPORT_FILE, exportForm, exportTable, parseExport } from '../src/core/export';
+import { answerExport, EXPORT_FILE, exportForm, exportTable, parseExport, TABLE_DATES, TABLE_NUMBERS, tabSeparated } from '../src/core/export';
 import { editionView } from '../src/core/model';
 import { STRINGS } from '../src/i18n';
 import { attachAnswers, readAnswers } from '../src/pdf/data';
@@ -68,8 +68,10 @@ describe('answers as data', () => {
     // A box without a printed number ("Keine anstrengende Aktivität") has an answer, but no value to show.
     const ipaq = answerExport(profile, [exportForm(loadForm('ipaq-sf'), 'de', stored({ 'q1.none': 'none' }))]);
     expect(exportTable([ipaq], STRINGS.de.readColumns).find((row) => row[7] === 'q1.none')!.slice(9)).toEqual(['Keine anstrengende Aktivität', '']);
-    // Separators and quotes inside a cell are quoted; free text cannot become a formula.
-    expect(delimited([['a;b', 'say "hi"', '=1+1', '-3', 'x\ny']], ';')).toBe('"a;b";"say ""hi""";\'=1+1;-3;"x\ny"\r\n');
-    expect(delimited([['a\tb', 'x\ny']], '\t')).toBe('a b\tx y\r\n');
+    // The columns a workbook stores as days and as numbers.
+    expect(TABLE_DATES.map((c) => table[0][c])).toEqual(['Geburtsdatum', 'Ausgefüllt von', 'Ausgefüllt bis']);
+    expect(TABLE_NUMBERS.map((c) => table[0][c])).toEqual(['Wert']);
+    // For the clipboard: one line per row, and free text cannot become a formula.
+    expect(tabSeparated([['a\tb', 'x\ny', '=1+1', '-3', '-x']])).toBe("a b\tx y\t'=1+1\t-3\t'-x\r\n");
   });
 });

@@ -34,7 +34,7 @@ on the questionnaire's information page (`/<id>/info`).
   edition. `npm run validate` checks every text against the stored official document.
 - **PDF.** Answers are drawn onto the official PDF where one exists (`template.<lang>.pdf` with a
   map of positions); otherwise a report is generated. The PDF also carries the answers as an
-  embedded JSON file; `/read` shows them to a practice as a table (copy or CSV). Nothing is
+  embedded JSON file; `/read` shows them to a practice as a table (to copy, or as an Excel file). Nothing is
   scored or evaluated.
 - **Practices** can put several questionnaires into one link or QR code (`/compose`). Everything
   is in the part of the link after `#`, which browsers do not send to a server. The PDF goes

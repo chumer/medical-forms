@@ -1,9 +1,10 @@
-// For practices: the answers of a received PDF as a table, to copy or to save as CSV. The PDF
+// For practices: the answers of a received PDF as a table, to copy or to save for Excel. The PDF
 // carries them as an embedded file (see core/export.ts); it is read here, in the browser, and
 // goes nowhere. The table repeats what the PDF shows – nothing is added up or judged.
-import { delimited, exportTable, printedValue, type AnswerExport, type ExportedForm } from '../../core/export';
+import { exportTable, printedValue, TABLE_DATES, TABLE_NUMBERS, tabSeparated, type AnswerExport, type ExportedForm } from '../../core/export';
 import type { Lang } from '../../core/types';
 import { formatDate, fullName } from '../../core/values';
+import { xlsxFile } from '../../core/xlsx';
 import { STRINGS, type Strings } from '../../i18n';
 import { downloadFile, readAnswerData } from '../../output';
 import { PATHS } from '../../paths';
@@ -19,17 +20,20 @@ export function readPage(ctx: PageContext): HTMLElement {
   const results = h('div', {});
   let loaded: AnswerExport[] = [];
 
-  const table = (separator: ',' | ';' | '\t') => delimited(exportTable(loaded, S.readColumns), separator);
-  // Spreadsheets split columns at ";" where the decimal sign is a comma. The mark at the start says "UTF-8".
-  const saveCsv = () => downloadFile(new File(['\uFEFF', table(S.decimal === ',' ? ';' : ',')], S.readCsvFile, { type: 'text/csv' }));
+  const table = () => exportTable(loaded, S.readColumns);
+  // A workbook and not a text file (CSV): see core/xlsx.ts.
+  const saveWorkbook = () => downloadFile(new File(
+    [xlsxFile(table(), { name: S.readSheet, dates: TABLE_DATES, numbers: TABLE_NUMBERS }).buffer as ArrayBuffer], S.readExcelFile,
+    { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
   const copyLabel = h('span', { 'aria-live': 'polite' }, S.readCopy);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(table('\t')); } catch { showText(S, S.readCopy, table('\t')); return; }
+    const text = tabSeparated(table());
+    try { await navigator.clipboard.writeText(text); } catch { showText(S, S.readCopy, text); return; }
     copyLabel.textContent = S.readCopied;
     setTimeout(() => { copyLabel.textContent = S.readCopy; }, 2000);
   };
   const tools = h('div', { class: 'actions', hidden: true },
-    h('button', { type: 'button', class: 'btn', onclick: saveCsv }, icon('down'), S.readCsv),
+    h('button', { type: 'button', class: 'btn', onclick: saveWorkbook }, icon('down'), S.readExcel),
     h('button', { type: 'button', class: 'btn', onclick: copy }, copyLabel));
 
   const read = async (files: File[]) => {
