@@ -35,7 +35,7 @@ const de = {
   practiceCta: 'Link erstellen',
   questionnaires: 'Fragebögen',
   collections: 'Sammlungen',
-  fromPractice: 'Von Ihrer Praxis',
+  fromPractice: 'Für Sie zusammengestellt',
   mineAll: (n: number) => `${n} ausgefüllte Fragebögen als ein PDF`,
   mineTitle: 'Fragebögen',
   suggestQuestion: 'Fehlt ein Fragebogen?',
@@ -56,7 +56,7 @@ const de = {
   // My details
   me: 'Meine Angaben',
   meHint: 'Einmal eingeben – gilt für alle Fragebögen. Nur auf diesem Gerät gespeichert.',
-  meHintPractice: 'Damit Ihre Praxis das PDF zuordnen kann. Nur auf diesem Gerät gespeichert.',
+  meHintPractice: 'Damit das PDF Ihnen zugeordnet werden kann. Nur auf diesem Gerät gespeichert.',
   fillingFor: 'Für',
   change: 'Ändern',
   addDetails: 'Angaben eingeben',
@@ -87,6 +87,10 @@ const de = {
   numberInvalid: 'Bitte eine Zahl eingeben.',
   numberMin: (min: string) => `Bitte mindestens ${min} eingeben.`,
   numberMax: (max: string) => `Bitte höchstens ${max} eingeben.`,
+  // A question that does not apply stays in its place, pale; this says why ("Schwere – entfällt bei „Liegt nicht vor“").
+  notNeeded: (answer: string) => `entfällt bei „${answer}“`,
+  answerFirst: (question: string) => `erst „${question}“ wählen`,
+  dependsOnAnswer: 'hängt von einer anderen Antwort ab',
 
   // Filling in a questionnaire
   onlyIn: (langs: string) => `Nur auf ${langs} verfügbar – wir übersetzen nicht selbst.`,
@@ -106,21 +110,21 @@ const de = {
   deleteConfirm: 'Antworten dieses Fragebogens auf diesem Gerät löschen?',
 
   // Several questionnaires: bundles and collections from a practice
-  practiceCollection: 'Fragebögen Ihrer Praxis',
-  collectionIntro: (n: number) => `Bitte füllen Sie ${n === 1 ? 'diesen Fragebogen' : `diese ${n} Fragebögen`} aus und geben Sie am Ende ein PDF an Ihre Praxis weiter. Ihre Antworten bleiben auf diesem Gerät.`,
+  practiceCollection: 'Ihre Fragebögen',
+  collectionIntro: (n: number) => `Bitte füllen Sie ${n === 1 ? 'diesen Fragebogen' : `diese ${n} Fragebögen`} aus. Am Ende erstellen Sie daraus ein PDF. Ihre Antworten bleiben auf diesem Gerät.`,
   doneOf: (done: number, n: number) => `${done} von ${n} fertig`,
   formOf: (i: number, n: number) => `Fragebogen ${i} von ${n}`,
   allDoneSend: 'Alles ausgefüllt – jetzt PDF erstellen',
   bundleAll: 'Alle als ein PDF',
   sendEarly: (n: number) => `Noch ${n === 1 ? '1 Fragebogen' : `${n} Fragebögen`} offen. Sie können das PDF trotzdem schon erstellen.`,
   toSendAll: 'Fertig – zur Übersicht und zum PDF',
-  practiceNote: 'Hinweis Ihrer Praxis',
+  practiceNote: 'Hinweis zur Rückgabe',
   sendThisOnly: 'Nur diesen Fragebogen als PDF',
   missingForms: (ids: string) => `Hier nicht verfügbar: ${ids}`,
   removeCollection: 'Sammlung entfernen',
   removeCollectionConfirm: 'Sammlung von diesem Gerät entfernen? Antworten bleiben erhalten.',
   collectionMissing: 'Sammlung nicht auf diesem Gerät',
-  collectionMissingHint: 'Bitte öffnen Sie den Link Ihrer Praxis erneut.',
+  collectionMissingHint: 'Bitte öffnen Sie den Link, den Sie erhalten haben, noch einmal.',
 
   // Creating the PDF and passing it on
   checkPdf: 'Bitte prüfen Sie das PDF auf Fehler, bevor Sie es weitergeben. Für die Richtigkeit übernehmen wir keine Haftung.',
@@ -286,7 +290,7 @@ const en: Strings = {
   practiceCta: 'Create link',
   questionnaires: 'Questionnaires',
   collections: 'Collections',
-  fromPractice: 'From your practice',
+  fromPractice: 'Put together for you',
   mineAll: (n) => `${n} filled-in questionnaires as one PDF`,
   mineTitle: 'Questionnaires',
   suggestQuestion: 'Missing a questionnaire?',
@@ -306,7 +310,7 @@ const en: Strings = {
   // My details
   me: 'My details',
   meHint: 'Enter once – used for all questionnaires. Stored only on this device.',
-  meHintPractice: 'So your practice can file the PDF. Stored only on this device.',
+  meHintPractice: 'So the PDF can be matched to you. Stored only on this device.',
   fillingFor: 'For',
   change: 'Change',
   addDetails: 'Enter details',
@@ -337,6 +341,9 @@ const en: Strings = {
   numberInvalid: 'Please enter a number.',
   numberMin: (min) => `Please enter at least ${min}.`,
   numberMax: (max) => `Please enter at most ${max}.`,
+  notNeeded: (answer) => `not needed for "${answer}"`,
+  answerFirst: (question) => `choose "${question}" first`,
+  dependsOnAnswer: 'depends on another answer',
 
   // Filling in a questionnaire
   onlyIn: (langs) => `Only available in ${langs} – we do not translate ourselves.`,
@@ -355,21 +362,21 @@ const en: Strings = {
   deleteConfirm: 'Delete the answers of this questionnaire on this device?',
 
   // Several questionnaires: bundles and collections from a practice
-  practiceCollection: 'Questionnaires from your practice',
-  collectionIntro: (n) => `Please fill in ${n === 1 ? 'this questionnaire' : `these ${n} questionnaires`} and pass one PDF on to your practice at the end. Your answers stay on this device.`,
+  practiceCollection: 'Your questionnaires',
+  collectionIntro: (n) => `Please fill in ${n === 1 ? 'this questionnaire' : `these ${n} questionnaires`}. At the end you create one PDF from them. Your answers stay on this device.`,
   doneOf: (done, n) => `${done} of ${n} done`,
   formOf: (i, n) => `Questionnaire ${i} of ${n}`,
   allDoneSend: 'All filled in – create the PDF now',
   bundleAll: 'All as one PDF',
   sendEarly: (n) => `${n === 1 ? '1 questionnaire' : `${n} questionnaires`} still open. You can create the PDF already.`,
   toSendAll: 'Done – to the overview and the PDF',
-  practiceNote: 'Note from your practice',
+  practiceNote: 'How to return the PDF',
   sendThisOnly: 'Only this questionnaire as PDF',
   missingForms: (ids) => `Not available here: ${ids}`,
   removeCollection: 'Remove collection',
   removeCollectionConfirm: 'Remove this collection from this device? Answers are kept.',
   collectionMissing: 'Collection not on this device',
-  collectionMissingHint: "Please open your practice's link again.",
+  collectionMissingHint: 'Please open the link you received once more.',
 
   // Creating the PDF and passing it on
   checkPdf: 'Please check the PDF for errors before you pass it on. We accept no liability for its correctness.',

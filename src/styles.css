@@ -329,6 +329,17 @@ fieldset.question .options { clear: both; }
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
   box-shadow: 0 0 0 2px var(--surface);
 }
+/*
+ * A question that does not apply (yet) keeps its place, so nothing appears or moves when its
+ * neighbour is answered: pale, not selectable, with the reason after its label.
+ */
+.why { font-weight: 400; font-size: 0.875rem; color: var(--muted); }
+.why:not(:empty)::before { content: ' – '; }
+.question.inactive .options, .question.inactive .with-unit, .question.inactive > input, .question.inactive > textarea { opacity: 0.4; }
+.question.inactive .option { cursor: default; pointer-events: none; }
+.question.inactive .option:has(input:checked) { border-color: var(--line-strong); background: var(--surface); box-shadow: none; font-weight: inherit; }
+.question.inactive .option:has(input:checked)::after { display: none; }
+.question.inactive .option:has(input:checked) .mark { color: transparent; background: none; border-color: var(--line-strong); }
 /* Windows contrast themes replace the colours: keep the chosen tile recognisable */
 @media (forced-colors: active) {
   .option:has(input:checked) { outline: 3px solid Highlight; outline-offset: -3px; }

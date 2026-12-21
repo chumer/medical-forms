@@ -1,6 +1,6 @@
 // Renders the questions of a questionnaire as form controls, one function per item type.
 import { editionText as text, resolveOptions, whenHolds } from '../core/model';
-import type { Answers, ChoiceItem, FormSpec, InfoItem, Item, Lang, NumberItem, Option, TableItem, TextItem } from '../core/types';
+import type { Answers, ChoiceItem, Condition, FormSpec, InfoItem, Item, Lang, NumberItem, Option, TableItem, TextItem } from '../core/types';
 import { h, icon, nextId } from './dom';
 import { dateInput, describe, errorLine, parseNumber, setError, type DateLabels } from './inputs';
 
@@ -20,6 +20,10 @@ export interface InputMessages {
   numberInvalid: string;
   numberMin: (min: string) => string;
   numberMax: (max: string) => string;
+  /** Why a question is pale and cannot be answered: "entfällt bei „Liegt nicht vor“". */
+  notNeeded: (answer: string) => string;
+  answerFirst: (question: string) => string;
+  dependsOnAnswer: string;
 }
 
 /** Longest label (in characters) of a choice that is shown as a facet of its group, see renderItem. */
@@ -44,19 +48,71 @@ export function renderItems(ctx: FormViewContext, items: Item[], prefix = ''): H
     }
     const el = renderItem(ctx, item, prefix + item.id);
     if (item.when) {
-      el.dataset.when = JSON.stringify(item.when);
-      el.hidden = el.hidden || !whenHolds(item.when, ctx.answers);
+      const when = item.when;
+      const partner = 'any' in when ? undefined : partnerOf(item, when, items, prefix);
+      const emptyInThisEdition = el.hidden;
+      const update = partner
+        ? inactiveWhenNotNeeded(ctx, el, when as Condition, partner)
+        : (answers: Answers) => { el.hidden = emptyInThisEdition || !whenHolds(when, answers); };
+      el.dataset.when = '';
+      conditional.set(el, update);
+      update(ctx.answers);
     }
     out.push(el);
   }
   return out;
 }
 
-/** Show or hide conditional items after an answer changed. */
+/** What to do with a conditional item when the answers change (see renderItems). */
+const conditional = new WeakMap<HTMLElement, (answers: Answers) => void>();
+
+/** Bring conditional items up to date after an answer changed. */
 export function applyConditions(root: ParentNode, answers: Answers) {
-  for (const el of root.querySelectorAll<HTMLElement>('[data-when]')) {
-    el.hidden = !whenHolds(JSON.parse(el.dataset.when!), answers);
-  }
+  for (const el of root.querySelectorAll<HTMLElement>('[data-when]')) conditional.get(el)?.(answers);
+}
+
+/** Items a person answers directly (as opposed to instructions, groups and tables). */
+type Answerable = ChoiceItem | TextItem | NumberItem | Extract<Item, { type: 'date' }>;
+const isAnswerable = (item: Item): item is Answerable => ['choice', 'text', 'number', 'date'].includes(item.type);
+
+/**
+ * The question next to `item`, in the same group, that decides whether `item` applies: the
+ * "Frequency" above a "Severity", the box "No walking" after "___ days per week".
+ */
+function partnerOf(item: Item, when: Condition, siblings: Item[], prefix: string): Answerable | undefined {
+  if (!isAnswerable(item)) return undefined;
+  return siblings.filter(isAnswerable).find((sibling) => sibling !== item && prefix + sibling.id === when.field);
+}
+
+/**
+ * A question that depends on the one next to it is never hidden: it keeps its place, pale and
+ * not selectable, and says why ("entfällt bei „Liegt nicht vor“"). So answering its partner does
+ * not make anything appear or move. Questions that depend on something further away still
+ * appear only when they apply.
+ */
+function inactiveWhenNotNeeded(ctx: FormViewContext, el: HTMLElement, when: Condition, partner: Answerable) {
+  const { lang, messages: M } = ctx;
+  const why = h('span', { class: 'why', id: nextId('w') });
+  // The reason follows the question's label; a question without one gets it as a line of its own.
+  const label = el.querySelector('.q-label');
+  if (label) label.append(why);
+  else el.prepend(why);
+  const controls = () => (el instanceof HTMLFieldSetElement ? [el] : [...el.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')]);
+  const reason = (answers: Answers) => {
+    const given = answers[when.field] ?? '';
+    if (!given) return text(partner.label, lang) ? M.answerFirst(text(partner.label, lang)) : M.dependsOnAnswer;
+    if (partner.type !== 'choice') return M.notNeeded(given);
+    const option = resolveOptions(ctx.form, partner).find((o) => o.value === given);
+    return M.notNeeded(option ? text(option.description, lang) || text(option.label, lang) : given);
+  };
+  return (answers: Answers) => {
+    const needed = whenHolds(when, answers);
+    el.classList.toggle('inactive', !needed);
+    for (const control of controls()) control.disabled = !needed;
+    why.textContent = needed ? '' : reason(answers);
+    if (needed) el.removeAttribute('aria-describedby');
+    else el.setAttribute('aria-describedby', why.id);
+  };
 }
 
 function legend(ctx: FormViewContext, items: InfoItem[]) {
