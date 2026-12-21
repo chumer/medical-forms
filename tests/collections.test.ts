@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { collectionLink, decodeCollection, encodeCollection, makeCollection, MAX_FORMS } from '../src/core/collections';
+import { collectionLink, decodeCollection, encodeCollection, makeCollection, MAX_FORMS, MAX_NOTE } from '../src/core/collections';
 
 describe('practice collections', () => {
-  const input = { title: 'Vor Ihrem Termin', forms: ['dsq-pem', 'pcfs'], recipient: 'praxis@example.org', lang: 'de' as const };
+  const input = { title: 'Vor Ihrem Termin', forms: ['dsq-pem', 'pcfs'], note: 'Bitte im Patientenportal hochladen.', lang: 'de' as const };
 
   it('round-trips through the link fragment', () => {
     const link = collectionLink('https://medicalforms.org', input);
@@ -20,7 +20,7 @@ describe('practice collections', () => {
   it('gives the same link the same id and different links different ids', () => {
     expect(makeCollection(input).id).toBe(makeCollection({ ...input }).id);
     expect(makeCollection(input).id).not.toBe(makeCollection({ ...input, forms: ['pcfs'] }).id);
-    expect(makeCollection(input).id).not.toBe(makeCollection({ ...input, recipient: 'other@example.org' }).id);
+    expect(makeCollection(input).id).not.toBe(makeCollection({ ...input, note: 'Bitte zum Termin mitbringen.' }).id);
   });
 
   it('rejects links without questionnaires', () => {
@@ -29,21 +29,24 @@ describe('practice collections', () => {
     expect(decodeCollection('#f=,,')).toBeUndefined();
   });
 
-  it('drops invalid emails, languages, duplicate and malformed ids', () => {
-    const c = decodeCollection('#f=pcfs,pcfs,../x,BAD,dsq-pem&to=not-an-email&lang=fr');
+  it('drops invalid languages, duplicate and malformed ids', () => {
+    const c = decodeCollection('#f=pcfs,pcfs,../x,BAD,dsq-pem&lang=fr');
     expect(c?.forms).toEqual(['pcfs', 'dsq-pem']);
-    expect(c?.recipient).toBeUndefined();
     expect(c?.lang).toBeUndefined();
   });
 
-  it('rejects address lists that would add hidden recipients', () => {
-    expect(decodeCollection('#f=pcfs&to=a@example.org,b@evil.example')?.recipient).toBeUndefined();
+  it('carries no email address; earlier links that had one still open', () => {
+    const old = decodeCollection('#t=Termin&f=pcfs&to=praxis@example.org&lang=de');
+    expect(old).toEqual(decodeCollection('#t=Termin&f=pcfs&lang=de'));
+    expect(JSON.stringify(old)).not.toContain('@');
   });
 
-  it('bounds title length and number of questionnaires', () => {
+  it('bounds title, note and number of questionnaires; the note is one line', () => {
     const many = Array.from({ length: 100 }, (_, i) => `f${i}`);
-    const c = makeCollection({ title: 'x'.repeat(1000), forms: many });
+    const c = makeCollection({ title: 'x'.repeat(1000), forms: many, note: 'y'.repeat(1000) });
     expect(c.title.length).toBeLessThanOrEqual(120);
+    expect(c.note!.length).toBeLessThanOrEqual(MAX_NOTE);
     expect(c.forms.length).toBe(MAX_FORMS);
+    expect(makeCollection({ title: '', forms: ['pcfs'], note: ' Bitte\n hochladen ' }).note).toBe('Bitte hochladen');
   });
 });

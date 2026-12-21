@@ -8,13 +8,13 @@ export interface CoverRow {
   name: string;
   /** Full title as printed on the form. */
   title: string;
-  /** e.g. "9 von 10 beantwortet" or "nicht ausgefüllt". */
+  /** e.g. "9 von 10 beantwortet am 14.01.2026" or "nicht ausgefüllt". */
   state: string;
 }
 
 export interface CoverData {
   title: string;
-  /** "Name: …", "Geburtsdatum: …", "Ausgefüllt am: …" */
+  /** "Name: …", "Geburtsdatum: …", "PDF erstellt am: …" */
   lines: string[];
   heading: string;
   rows: CoverRow[];
@@ -56,11 +56,13 @@ export async function coverPage(data: CoverData, fonts?: UnicodeFonts, missing?:
   for (const row of data.rows) {
     rule();
     y -= 6;
-    // Name and state share a line; the title follows below the name.
-    const nameHeight = draw(row.name, bold, 11, MARGIN, nameWidth);
-    draw(row.state, regular, 10, stateX, STATE_WIDTH);
-    y -= nameHeight;
-    y -= draw(row.title, regular, 9, MARGIN, nameWidth, GREY) + 6;
+    // Name and state start on one line; the title follows below the name. The state may take
+    // several lines ("9 von 10 beantwortet vom 12.01.2026 bis 14.01.2026").
+    const top = y;
+    const stateHeight = draw(row.state, regular, 10, stateX, STATE_WIDTH);
+    y -= draw(row.name, bold, 11, MARGIN, nameWidth);
+    y -= draw(row.title, regular, 9, MARGIN, nameWidth, GREY);
+    y = Math.min(y, top - stateHeight) - 6;
   }
   rule();
 

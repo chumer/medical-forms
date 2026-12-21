@@ -36,7 +36,6 @@ const ICONS = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
   down: 'M12 5v14M6 13l6 6 6-6',
   share: 'M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6',
-  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1',
   reset: 'M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.5h4.5',
 } as const;

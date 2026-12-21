@@ -1,16 +1,18 @@
-// Turning answers into a PDF and handing it to the person to send. Nothing is sent by the app itself.
+// Turning answers into a PDF and handing it to the person. The app sends nothing itself and
+// names no channel: the PDF goes to the practice the way the practice provides for health data.
 import { appPath } from '../base';
 import { editionFor } from '../core/model';
 import type { FormSpec, Lang } from '../core/types';
-import { formatDate, formatDateLong, fullName, todayIso } from '../core/values';
+import { answerDays, formatDate, formatDateLong, fullName, isoDay, todayIso } from '../core/values';
 import { STRINGS, type Strings } from '../i18n';
-import { canShareFiles, coverPdf, downloadFile, formPdf, mailtoHref, mergePdfs, pdfFileName, shareFile, toFile } from '../output';
+import { canShareFiles, coverPdf, downloadFile, formPdf, mergePdfs, pdfFileName, shareFile, toFile } from '../output';
 import { profileHref } from '../paths';
-import { loadAnswers, loadProfile, saveProfile } from '../storage';
+import { answeredWhen, helpNote } from '../pdf/notes';
+import { deleteAnswers, loadAnswers, loadProfile, markPdfCreated } from '../storage';
 import { h, icon } from './dom';
-import { formName, isStarted, storedProgress } from './forms';
+import { formName, storedProgress } from './forms';
 import { showText } from './inputs';
-import { link, statusLine, type PageContext } from './page';
+import { confirmed, link, statusLine, type PageContext } from './page';
 
 /** Id of the section that holds the send buttons; `<path>#finish` leads to it (see showFinish). */
 export const FINISH_ID = 'finish';
@@ -38,7 +40,7 @@ export function showFinish() {
   }, inView ? 0 : 450);
 }
 
-/** "For Max Müller · 2 March 1975 · Change" – personal details are entered once and reused. */
+/** "For Max Müller · 2 March 1975 · with assistance · Change" – personal details are entered once and reused. */
 export function whoFor(ctx: PageContext) {
   const S = STRINGS[ctx.lang];
   const profile = loadProfile();
@@ -54,7 +56,8 @@ export function whoFor(ctx: PageContext) {
     icon('user'),
     h('span', {},
       `${S.fillingFor} `, h('strong', {}, name || '—'),
-      profile.birthdate ? ` · ${formatDateLong(profile.birthdate, ctx.lang)}` : ''),
+      profile.birthdate ? ` · ${formatDateLong(profile.birthdate, ctx.lang)}` : '',
+      profile.helped ? ` · ${S.withHelp}` : ''),
     link(ctx, edit, { class: 'link' }, S.change));
 }
 
@@ -71,33 +74,31 @@ export function copyLinkButton(S: Strings, url: string, cls = 'btn ghost small')
 }
 
 export interface SendOptions {
-  /** What is sent, for the subject and text of the email. */
+  /** What the PDF is called when it is shared. */
   title: string;
+  /** The questionnaires the PDF contains; they are marked as "PDF created". */
+  forms: FormSpec[];
   /**
    * Creates the PDF; undefined if nothing was filled in yet. `missing` collects the characters
    * that could not be written into the PDF.
    */
   make: (missing: Set<string>) => Promise<File | undefined>;
-  /** Practice address from a collection link; overrides the one in "My details". */
-  recipient?: string;
-  /** Is sending the main action at this point (highlighted button)? Default: yes. */
+  /** The practice's words on how it wants the PDF back, from its link. */
+  note?: string;
+  /** Is creating the PDF the main action at this point (highlighted button)? Default: yes. */
   primary?: boolean;
+  /** Called after a PDF was handed over. */
+  onCreated?: () => void;
 }
 
 /**
  * The buttons that create the PDF and hand it over, with the notice to check it first.
- * Phones and tablets: one tap opens the share sheet. Computers: download, then open an email.
+ * Where the device has a share sheet for files (phones, tablets) it is offered next to the download.
  */
 export function sendActions(S: Strings, o: SendOptions) {
   const status = statusLine();
-  const mainButton = (o.primary ?? true) ? 'btn primary' : 'btn';
-  // Read when needed: the address and the name may have been entered in the meantime.
-  const email = () => {
-    const profile = loadProfile();
-    return { to: o.recipient ?? profile.recipient, subject: S.emailSubject(o.title), body: S.emailBody(o.title, fullName(profile)) };
-  };
 
-  /** Click handler: create the PDF, hand it over with `deliver` and report the outcome. */
+  /** Click handler: create the PDF, hand it over with `deliver` and report the outcome ('' if cancelled). */
   const run = (deliver: (file: File) => Promise<string> | string) => async () => {
     status.textContent = S.generating;
     try {
@@ -108,95 +109,99 @@ export function sendActions(S: Strings, o: SendOptions) {
       // Characters no embedded font can write are printed as "?"; say so instead of failing silently.
       const warning = missing.size ? S.missingChars([...missing].slice(0, 8).join(' ')) : '';
       status.textContent = [warning, outcome].filter(Boolean).join(' ');
+      if (!outcome) return;
+      o.forms.forEach(markPdfCreated);
+      o.onCreated?.();
     } catch (e) {
       console.error(e);
       status.textContent = S.pdfFailed;
     }
   };
   const download = (file: File) => { downloadFile(file); return S.downloaded; };
-  const share = async (file: File) => {
-    const { subject, body } = email();
-    return (await shareFile(file, subject, body)) ? S.shared : '';
-  };
+  const share = async (file: File) => ((await shareFile(file, o.title)) ? S.shared : '');
 
-  const head = [
-    sendTo(S, o.recipient),
+  const canShare = canShareFiles();
+  const main = (o.primary ?? true) ? 'btn primary' : 'btn';
+  return h('div', {},
     // Shown wherever a PDF can be created: the site fills in forms, it does not vouch for the result.
     h('p', { class: 'notice check-pdf' }, S.checkPdf),
-  ];
-
-  if (canShareFiles()) {
-    // Phones and tablets: one tap hands the PDF to the mail app.
-    return h('div', {}, ...head,
-      h('div', { class: 'actions' },
-        h('button', { type: 'button', class: mainButton, onclick: run(share) }, icon('share'), S.share),
-        h('button', { type: 'button', class: 'btn', onclick: run(download) }, icon('down'), S.download)),
-      h('p', { class: 'muted small' }, S.shareHelp),
-      status);
-  }
-  // Computers without a share menu: two numbered steps, because the PDF has to be attached by hand.
-  const step = (n: number) => h('span', { class: 'step' }, String(n));
-  const openEmail = h('a', {
-    class: 'btn', href: 'mailto:',
-    onclick: (e: Event) => {
-      const { to: address, subject, body } = email();
-      (e.currentTarget as HTMLAnchorElement).href = mailtoHref(address, subject, body);
-    },
-  }, step(2), S.email);
-  return h('div', {}, ...head,
     h('div', { class: 'actions' },
-      h('button', { type: 'button', class: mainButton, onclick: run(download) }, step(1), S.download),
-      openEmail),
-    h('p', { class: 'muted small' }, S.attachHint),
+      canShare ? h('button', { type: 'button', class: main, onclick: run(share) }, icon('share'), S.share) : null,
+      h('button', { type: 'button', class: canShare ? 'btn' : main, onclick: run(download) }, icon('down'), S.download)),
+    // How the PDF gets to the practice: in the practice's own words, or a general reminder.
+    o.note
+      ? h('p', { class: 'small practice-note' }, h('strong', {}, `${S.practiceNote}: `), o.note)
+      : h('p', { class: 'muted small' }, S.handOver),
     status);
 }
 
 /**
- * "Send to: praxis@example.org" – the address a practice put into its link. The app cannot send
- * anything itself; the address only prefills the email. One that came with a single link (not a
- * collection) is remembered for later questionnaires, so it can be removed here.
+ * "Am 20. Dezember 2026 als PDF erstellt. Erneut ausfüllen? Neu beginnen" – questionnaires are
+ * often filled in again after some weeks. Stays hidden until a PDF with all started `forms` was
+ * created; `refresh` reads the state again.
  */
-function sendTo(S: Strings, fromCollection: string | undefined) {
-  const to = fromCollection ?? loadProfile().recipient;
-  if (!to) return null;
-  const line = h('p', { class: 'muted small' }, `${S.sendTo}: `, h('strong', {}, to));
-  if (!fromCollection) {
-    const remove = () => { saveProfile({ ...loadProfile(), recipient: undefined }); line.remove(); };
-    line.append(' · ', h('button', { type: 'button', class: 'link', onclick: remove }, S.sendToRemove));
-  }
-  return line;
+export function pdfMade(ctx: PageContext, forms: FormSpec[]) {
+  const S = STRINGS[ctx.lang];
+  const el = h('p', { class: 'notice pdf-made' });
+  const restart = () => {
+    forms.forEach(deleteAnswers);
+    ctx.go(appPath());
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  const several = forms.length > 1;
+  const refresh = () => {
+    const started = forms.map(loadAnswers).filter((stored) => !!stored);
+    const made = started.length > 0 && started.every((stored) => stored.pdfAt);
+    el.hidden = !made;
+    if (!made) return;
+    const latest = started.map((stored) => stored.pdfAt!).sort().at(-1)!;
+    const changed = started.some((stored) => stored.updatedAt > stored.pdfAt!);
+    el.replaceChildren(
+      [S.pdfMade(formatDateLong(isoDay(new Date(latest)), ctx.lang)), changed ? S.pdfMadeChanged : '', S.restartQuestion].filter(Boolean).join(' '),
+      ' ',
+      h('button', {
+        type: 'button', class: 'link',
+        onclick: confirmed(S, several ? S.restartAllConfirm : S.restartConfirm, several ? S.restartAll : S.restart, restart),
+      }, several ? S.restartAll : S.restart));
+  };
+  refresh();
+  return { el, refresh };
 }
 
 /**
- * One PDF for several questionnaires: a cover page that lists them with their completeness,
- * followed by every questionnaire that was started. Undefined if none was started.
+ * One PDF for several questionnaires: a cover page that lists them with their completeness and
+ * the days they were answered, followed by every questionnaire that was started. Undefined if
+ * none was started.
  */
 export async function combinedPdf(lang: Lang, title: string, members: FormSpec[], missing: Set<string>): Promise<File | undefined> {
   const S = STRINGS[lang];
   const profile = loadProfile();
-  const started = members.filter(isStarted);
+  const entries = members.map((form) => ({ form, stored: loadAnswers(form) }));
+  const started = entries.filter((entry) => !!entry.stored);
   if (started.length === 0) return undefined;
 
   const name = fullName(profile);
+  const help = helpNote(S, profile);
   const cover = await coverPdf({
     title,
     lines: [
       ...(name ? [`${S.coverName}: ${name}`] : []),
       ...(profile.birthdate ? [`${S.birthdate}: ${formatDate(profile.birthdate, lang)}`] : []),
       `${S.coverDate}: ${formatDate(todayIso(), lang)}`,
+      ...(help ? [help] : []),
     ],
     heading: S.coverContents,
-    rows: members.map((form) => {
+    rows: entries.map(({ form, stored }) => {
       const p = storedProgress(form, lang);
       return {
         name: formName(form),
         title: editionFor(form, lang).edition.title,
-        state: p ? S.coverAnswered(p.answered, p.total) : S.coverNotFilled,
+        state: stored && p ? `${S.coverAnswered(p.answered, p.total)} ${answeredWhen(lang, answerDays(stored))}` : S.coverNotFilled,
       };
     }),
     footer: [S.coverNote, S.pdfFooter],
   }, missing);
-  const parts = await Promise.all(started.map((form) =>
-    formPdf(form, editionFor(form, lang).lang, loadAnswers(form)!.answers, profile, S.pdfFooter, missing)));
+  const parts = await Promise.all(started.map(({ form, stored }) =>
+    formPdf(form, editionFor(form, lang).lang, stored!, profile, lang, missing)));
   return toFile(await mergePdfs([cover, ...parts]), pdfFileName(title, profile));
 }

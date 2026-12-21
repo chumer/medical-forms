@@ -4,9 +4,11 @@ import regularFontUrl from 'dejavu-fonts-ttf/ttf/DejaVuSans.ttf?url';
 import boldFontUrl from 'dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf?url';
 import { templateFor } from './catalog';
 import { editionView, shownAnswers } from './core/model';
-import type { Answers, FormSpec, Lang, Profile } from './core/types';
-import { todayIso } from './core/values';
+import type { FormSpec, Lang, Profile } from './core/types';
+import { answerDays, todayIso } from './core/values';
 import type { CoverData } from './pdf/cover';
+import { pdfFooter } from './pdf/notes';
+import type { StoredAnswers } from './storage';
 
 const fetchBytes = async (url: string) => new Uint8Array(await (await fetch(url)).arrayBuffer());
 
@@ -18,15 +20,18 @@ const fonts = { regular: () => fetchBytes(regularFontUrl), bold: () => fetchByte
 /**
  * PDF of one form in one edition language: the original template with the
  * answers drawn on it if the edition has one, otherwise a generated report.
+ * `stored`: the answers with the times they were given. `uiLang`: language of the footer line.
  * `missing` receives the characters that could not be written into the PDF.
  */
 export async function formPdf(
-  form: FormSpec, lang: Lang, answers: Answers, profile: Profile, footer: string, missing?: Set<string>,
+  form: FormSpec, lang: Lang, stored: StoredAnswers, profile: Profile, uiLang: Lang, missing?: Set<string>,
 ): Promise<Uint8Array> {
   const [{ fillTemplate }, { generateReport }] = await Promise.all([import('./pdf/fill'), import('./pdf/report')]);
   // Answers of questions that are currently not shown (unmet condition) are left out.
   const view = editionView(form, lang);
-  const ctx = { form: view, answers: shownAnswers(view, answers), profile, lang, date: todayIso() };
+  const answered = answerDays(stored);
+  const ctx = { form: view, answers: shownAnswers(view, stored.answers), profile, lang, answered };
+  const footer = pdfFooter(uiLang, answered, profile);
   const template = templateFor(form, lang);
   if (!template) return generateReport(ctx, [footer], fonts, missing);
   const attribution = form.editions[lang]!.attribution;
@@ -68,9 +73,9 @@ export function canShareFiles(): boolean {
 }
 
 /** Hands the file to the device's share sheet. False if the person closed it without sharing. */
-export async function shareFile(file: File, title: string, text?: string): Promise<boolean> {
+export async function shareFile(file: File, title: string): Promise<boolean> {
   try {
-    await navigator.share({ files: [file], title, ...(text ? { text } : {}) });
+    await navigator.share({ files: [file], title });
     return true;
   } catch (e) {
     if ((e as DOMException).name !== 'AbortError') throw e;
@@ -89,8 +94,7 @@ export function downloadFile(file: File) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-/** A mailto: link. An attachment cannot be passed this way; the person attaches the PDF. */
-export function mailtoHref(to: string | undefined, subject: string, body: string) {
-  const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return `mailto:${encodeURIComponent(to ?? '').replace(/%40/g, '@')}?${query}`;
+/** A mailto: link with a subject, for writing to the operator of the site. */
+export function mailtoHref(to: string, subject: string) {
+  return `mailto:${encodeURIComponent(to).replace(/%40/g, '@')}?subject=${encodeURIComponent(subject)}`;
 }

@@ -2,6 +2,9 @@
 import { validateCatalog, type CatalogInput } from '../src/core/validate';
 import { loadCatalog } from '../scripts/catalog-fs';
 
+/** The day the sample answers were given, as printed on sample PDFs. */
+export const ANSWERED = { from: '2026-01-20', to: '2026-01-20' };
+
 /** The real catalog as found on disk. Clone it before changing anything. */
 export const catalog = await loadCatalog();
 export const clone = (c: CatalogInput): CatalogInput => structuredClone(c);

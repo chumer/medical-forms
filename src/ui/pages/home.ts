@@ -41,11 +41,11 @@ export function homePage(ctx: PageContext): HTMLElement {
     h('h2', { id: QUESTIONNAIRES_ID, tabindex: -1 }, S.questionnaires),
     h('ul', { class: 'rows' }, ...all.map((form) => formRow(ctx, form, `/${form.id}`))),
     suggestLine(S),
-    // Several questionnaires filled in without a practice link: send them together.
+    // Several questionnaires filled in without a practice link: one PDF for all of them.
     mine.length > 1 ? h('section', { class: 'finish' },
       h('h2', {}, S.mineAll(mine.length)),
       whoFor(ctx),
-      sendActions(S, { title: S.mineTitle, make: (missing) => combinedPdf(lang, S.mineTitle, mine, missing), primary: false })) : null,
+      sendActions(S, { title: S.mineTitle, forms: mine, make: (missing) => combinedPdf(lang, S.mineTitle, mine, missing), primary: false })) : null,
     curated.length ? [h('h2', {}, S.collections), groupRows(ctx, curated)] : null);
 }
 
@@ -55,11 +55,10 @@ function groupRows(ctx: PageContext, groups: Group[]) {
   return h('ul', { class: 'rows' }, ...groups.map((group) => {
     const total = group.forms.length;
     const done = group.forms.filter((form) => isDone(form, ctx.lang)).length;
-    const count = S.formCount(total);
     return h('li', {}, link(ctx, group.path, { class: 'row' },
       h('span', { class: 'row-main' },
         h('span', { class: 'row-title' }, group.title),
-        h('span', { class: 'row-sub' }, group.recipient ? `${count} · ${group.recipient}` : count)),
+        h('span', { class: 'row-sub' }, S.formCount(total))),
       h('span', { class: 'row-meta' },
         done ? h('span', { class: done === total ? 'chip done' : 'chip progress' }, `${done}/${total}`) : null,
         icon('arrow'))));

@@ -80,7 +80,7 @@ export function formRow(ctx: PageContext, form: FormSpec, href: string) {
 export function suggestLine(S: Strings) {
   return h('p', { class: 'muted small suggest' },
     `${S.suggestQuestion} `,
-    h('a', { href: mailtoHref(SITE.operator.email, S.suggestSubject, '') }, S.suggestLink));
+    h('a', { href: mailtoHref(SITE.operator.email, S.suggestSubject) }, S.suggestLink));
 }
 
 /** Dev server and preview builds: marks an edition that production builds leave out. */

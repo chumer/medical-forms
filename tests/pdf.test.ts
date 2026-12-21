@@ -8,6 +8,7 @@ import { generateReport } from '../src/pdf/report';
 import { formIds, loadForm, loadTemplate } from '../scripts/catalog-fs';
 import { fonts } from '../scripts/fonts-fs';
 import { sampleAnswers } from '../scripts/sample-answers';
+import { ANSWERED } from './helpers';
 
 describe('pdf output', () => {
   for (const id of formIds()) {
@@ -16,7 +17,7 @@ describe('pdf output', () => {
       const answers = shownAnswers(form, sampleAnswers(form));
       const profile = { firstName: 'Zoë', lastName: 'Ünal – Test ☺', birthdate: '1980-04-12' };
       for (const lang of formLangs(form)) {
-        const ctx = { form: editionView(form, lang), answers, profile, lang, date: '2026-01-20' };
+        const ctx = { form: editionView(form, lang), answers, profile, lang, answered: ANSWERED };
         const t = loadTemplate(form, lang);
         if (t) {
           const out = await fillTemplate(t.pdf, t.map, ctx, { footer: [form.editions[lang]!.attribution], fonts });
@@ -34,7 +35,7 @@ describe('characters beyond Western European', () => {
     const form = loadForm('mbsq');
     const t = loadTemplate(form, 'de')!;
     const ctx = {
-      form, lang: 'de' as const, date: '2026-01-20',
+      form, lang: 'de' as const, answered: ANSWERED,
       profile: { firstName: 'Łukasz Иван', lastName: 'Şahin-Őri' },
       answers: { 's1.q1.frequency': '0', 'main.symptoms.t1': 'Ból głowy · Ελένη' },
     };
@@ -57,7 +58,7 @@ describe('characters beyond Western European', () => {
     const form = loadForm('phq-9');
     const t = loadTemplate(form, 'en')!;
     const missing = new Set<string>();
-    await fillTemplate(t.pdf, t.map, { form, lang: 'en', date: '2026-01-20', profile: { firstName: '李', lastName: 'محمد' }, answers: {} }, { fonts, missing });
+    await fillTemplate(t.pdf, t.map, { form, lang: 'en', answered: ANSWERED, profile: { firstName: '李', lastName: 'محمد' }, answers: {} }, { fonts, missing });
     expect(missing.has('李')).toBe(true);
     expect(missing.has('م')).toBe(true);
   });

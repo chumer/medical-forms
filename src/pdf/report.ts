@@ -137,10 +137,13 @@ export async function generateReport(
   para(`${L.source}: ${edition.attribution}`, regular, 7.5, 0, rgb(0.35, 0.35, 0.35));
 
   const pages = doc.getPages();
+  // Centred below the bottom margin; a long footer (dates, who helped) takes a second line.
   pages.forEach((p, i) => {
-    const line = sanitize(regular, [...footer, `${L.page} ${i + 1}/${pages.length}`].join(' · '));
-    const width = regular.widthOfTextAtSize(line, 7);
-    p.drawText(line, { x: Math.max(MARGIN, (A4.width - width) / 2), y: 20, size: 7, font: regular, color: FOOTER_GREY });
+    const lines = wrap(regular, sanitize(regular, [...footer, `${L.page} ${i + 1}/${pages.length}`].join(' · ')), 7, WIDTH);
+    lines.forEach((line, n) => {
+      const width = regular.widthOfTextAtSize(line, 7);
+      p.drawText(line, { x: (A4.width - width) / 2, y: 20 + (lines.length - 1 - n) * 9, size: 7, font: regular, color: FOOTER_GREY });
+    });
   });
   return doc.save();
 }

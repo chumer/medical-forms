@@ -14,7 +14,7 @@ import { applyConditions, renderItems } from '../form-view';
 import { formName, unclearedNotice } from '../forms';
 import type { Group } from '../groups';
 import { confirmed, link, pageHead, type PageContext } from '../page';
-import { BOTTOM_BAR_HEIGHT, copyLinkButton, FINISH_ID, sendActions, showFinish, whoFor } from '../send';
+import { BOTTOM_BAR_HEIGHT, copyLinkButton, FINISH_ID, pdfMade, sendActions, showFinish, whoFor } from '../send';
 
 /** `group`: the bundle or collection the questionnaire is filled in as part of, if any. */
 export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { page: HTMLElement; bar: HTMLElement } {
@@ -29,7 +29,7 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
   const path = group ? `${group.path}/${form.id}` : `/${form.id}`;
 
   // In a group the step after this questionnaire is the next one or, after the last, the overview
-  // where one PDF for all is sent. A single questionnaire is sent from its own page.
+  // where one PDF for all is created. A single questionnaire gets its PDF on its own page.
   const index = group ? group.forms.indexOf(form) : -1;
   const nextForm = group && index >= 0 ? group.forms[index + 1] : undefined;
   const nextHref = group && (nextForm ? `${group.path}/${nextForm.id}` : `${group.path}#${FINISH_ID}`);
@@ -51,7 +51,7 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     }, S.finish);
   const bar = bottomBar(S, { saved: !!stored, onNextOpen: scrollToFirstOpen, nextStep });
 
-  // ----- the section below the questions: what is still open, and sending
+  // ----- the section below the questions: what is still open, and the PDF
   const finishStatus = h('p', { class: 'muted' });
   const scores = scoreBox(form, view, formLang);
   let finishInView = false;
@@ -72,6 +72,7 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     saveAnswers(form, answers);
     applyConditions(questions, answers);
     bar.showSaved();
+    made.refresh();
     refresh();
   };
   const questions = h('form', { class: 'questions', lang: formLang, onsubmit: (e: Event) => e.preventDefault() },
@@ -79,9 +80,17 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
 
   const makePdf = async (missing: Set<string>) => {
     const profile = loadProfile();
-    return toFile(await formPdf(form, formLang, answers, profile, S.pdfFooter, missing), pdfFileName(formName(form), profile));
+    // Every answer is stored at once, with its time; an untouched questionnaire gives an empty form.
+    const current = loadAnswers(form) ?? { answers: {}, updatedAt: new Date().toISOString() };
+    return toFile(await formPdf(form, formLang, current, profile, lang, missing), pdfFileName(formName(form), profile));
   };
-  const sendThis = sendActions(S, { title: formName(form), make: makePdf, recipient: group?.recipient });
+  // "Made into a PDF on …, start again?": on top, where a later visit starts; once a PDF is
+  // created during this visit it moves next to the buttons.
+  const made = pdfMade(ctx, [form]);
+  const sendThis = sendActions(S, {
+    title: formName(form), forms: [form], make: makePdf, note: group?.note,
+    onCreated: () => { made.refresh(); finish.append(made.el); },
+  });
   const finish = h('section', { class: 'finish', id: FINISH_ID },
     h('h2', {}, S.finish),
     finishStatus,
@@ -111,6 +120,7 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     edition.title === formName(form) ? null : h('p', { class: 'form-title', lang: formLang }, edition.title),
     exact ? null : h('p', { class: 'notice' }, S.onlyIn(formLangs(form).map((l) => S.langNames[l]).join(', '))),
     unclearedNotice(S, edition),
+    made.el,
     questions,
     finish,
     h('footer', { class: 'page-foot' },

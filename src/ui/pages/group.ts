@@ -9,7 +9,7 @@ import { h, icon } from '../dom';
 import { formRow, isDone, isStarted } from '../forms';
 import type { Group } from '../groups';
 import { confirmed, link, pageHead, type PageContext } from '../page';
-import { combinedPdf, copyLinkButton, FINISH_ID, sendActions, whoFor } from '../send';
+import { combinedPdf, copyLinkButton, FINISH_ID, pdfMade, sendActions, whoFor } from '../send';
 
 export function groupPage(ctx: PageContext, group: Group): HTMLElement {
   const { lang } = ctx;
@@ -24,6 +24,8 @@ export function groupPage(ctx: PageContext, group: Group): HTMLElement {
   const nextOpen = members.find((form) => !isDone(form, lang));
   const nextPath = nextOpen && `${group.path}/${nextOpen.id}`;
   const startHref = nextPath && (hasName ? nextPath : profileHref(nextPath));
+  // A practice may send the same link again weeks later: offer to start all over.
+  const made = pdfMade(ctx, members);
 
   return h('main', {},
     pageHead(ctx, {
@@ -34,20 +36,23 @@ export function groupPage(ctx: PageContext, group: Group): HTMLElement {
       sub: group.fromPractice ? S.collectionIntro(members.length) : group.description,
     }),
     group.missing.length ? h('p', { class: 'notice' }, S.missingForms(group.missing.join(', '))) : null,
+    made.el,
     started || hasName ? whoFor(ctx) : null,
     h('div', { class: 'group-progress' },
       h('span', { class: 'muted' }, S.doneOf(doneCount, members.length)),
       startHref ? link(ctx, startHref, { class: 'btn primary' }, started ? S.next : S.start, icon('arrow')) : null),
     h('ul', { class: 'rows' }, ...members.map((form) => formRow(ctx, form, `${group.path}/${form.id}`))),
-    // Sending is offered once there is something to send, and becomes the main action when all is done.
+    // The PDF is offered once there is something to put into it, and becomes the main action when all is done.
     started ? h('section', { class: allDone ? 'finish ready' : 'finish', id: FINISH_ID },
       h('h2', {}, allDone ? S.allDoneSend : S.bundleAll),
       allDone ? null : h('p', { class: 'muted small' }, S.sendEarly(members.length - doneCount)),
       sendActions(S, {
         title: group.title,
+        forms: members,
         make: (missing) => combinedPdf(lang, group.title, members, missing),
-        recipient: group.recipient,
+        note: group.note,
         primary: allDone,
+        onCreated: made.refresh,
       })) : null,
     group.onRemove ? h('footer', { class: 'page-foot' },
       h('button', {

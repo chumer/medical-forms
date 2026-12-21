@@ -1,4 +1,4 @@
-// Sets of questionnaires that are filled in together and sent as one PDF.
+// Sets of questionnaires that are filled in together and become one PDF.
 import { forms } from '../catalog';
 import { COLLECTION_PATH, type Collection } from '../core/collections';
 import { tr } from '../core/model';
@@ -14,8 +14,8 @@ export interface Group {
   forms: FormSpec[];
   /** Ids from the link that this site does not offer (any more). */
   missing: string[];
-  /** Practice address from the link; overrides the one in "My details". */
-  recipient?: string;
+  /** The practice's words on how it wants the PDF back, from its link. */
+  note?: string;
   fromPractice?: boolean;
   /** Removes the group from this device; only collections can be removed. */
   onRemove?: () => void;
@@ -39,7 +39,7 @@ export function collectionGroup(collection: Collection, lang: Lang): Group {
     title: collection.title || STRINGS[lang].practiceCollection,
     forms: offered(collection.forms),
     missing: collection.forms.filter((id) => !forms.has(id)),
-    recipient: collection.recipient,
+    note: collection.note,
     fromPractice: true,
     onRemove: () => deleteCollection(collection.id),
   };

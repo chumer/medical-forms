@@ -2,11 +2,11 @@ import '@fontsource-variable/atkinson-hyperlegible-next';
 import './styles.css';
 import { appPath, withBase } from './base';
 import { bundles, forms } from './catalog';
-import { COLLECTION_PATH, decodeCollection, isEmail } from './core/collections';
+import { COLLECTION_PATH, decodeCollection } from './core/collections';
 import { isLang, LANGS, type Lang } from './core/types';
 import { STRINGS } from './i18n';
 import { INFO_SEGMENT, PATHS, profileHref } from './paths';
-import { loadCollections, loadLang, loadProfile, requestPersistence, saveCollection, saveLang, saveProfile } from './storage';
+import { loadCollections, loadLang, requestPersistence, saveCollection, saveLang } from './storage';
 import { h, icon, logo } from './ui/dom';
 import { bundleGroup, collectionGroup, type Group } from './ui/groups';
 import { link, type PageContext } from './ui/page';
@@ -26,10 +26,10 @@ const root = document.getElementById('app')!;
 
 /**
  * Link parameters live in the URL fragment, which browsers never send to a server:
- *   /dsq-pem#to=praxis@example.org   preset the practice's email address
  *   /phq-9#lang=de                   preset the language
- *   /c#t=…&f=dsq-pem,pcfs&to=…        collection composed by a practice (see core/collections.ts)
- * They are stored on this device and then removed from the address bar.
+ *   /c#t=…&f=dsq-pem,pcfs&n=…         collection composed by a practice (see core/collections.ts)
+ * They are stored on this device and then removed from the address bar. Parameters that are
+ * not known (any more) are dropped, such as the email address earlier links carried.
  */
 function applyLinkParams() {
   if (!location.hash.includes('=')) return;
@@ -42,10 +42,7 @@ function applyLinkParams() {
       return;
     }
   }
-  const params = new URLSearchParams(location.hash.slice(1));
-  const to = params.get('to');
-  if (to && isEmail(to)) saveProfile({ ...loadProfile(), recipient: to });
-  const preset = params.get('lang');
+  const preset = new URLSearchParams(location.hash.slice(1)).get('lang');
   if (isLang(preset)) setLang(preset);
   history.replaceState(null, '', location.pathname + location.search);
 }

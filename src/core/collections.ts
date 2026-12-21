@@ -2,7 +2,9 @@
 // everything lives in the URL fragment (never sent to any server) and, once opened,
 // in the patient's browser only.
 //
-//   /c#t=<title>&f=<id>,<id>&to=<practice email>&lang=<de|en>
+//   /c#t=<title>&f=<id>,<id>&n=<note on how to return the PDF>&lang=<de|en>
+//
+// Earlier links carried the practice's email address (to=…); it is ignored.
 
 import { isLang, type Lang } from './types';
 
@@ -11,17 +13,16 @@ export interface Collection {
   id: string;
   title: string;
   forms: string[];
-  recipient?: string;
+  /** The practice's words on how it wants the PDF back ("upload it to our patient portal"). */
+  note?: string;
   lang?: Lang;
 }
 
 export const COLLECTION_PATH = 'c';
 export const MAX_TITLE = 120;
+export const MAX_NOTE = 200;
 export const MAX_FORMS = 30;
-const EMAIL = /^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/;
 const FORM_ID = /^[a-z0-9][a-z0-9-]*$/;
-
-export const isEmail = (s: string) => EMAIL.test(s);
 
 /** FNV-1a 32 bit, base36. Not security relevant; only to deduplicate the same link. */
 function hash(s: string): string {
@@ -34,12 +35,13 @@ function hash(s: string): string {
 }
 
 export function makeCollection(input: Omit<Collection, 'id'>): Collection {
-  const title = input.title.replace(/\s+/g, ' ').trim().slice(0, MAX_TITLE);
+  const oneLine = (text: string | undefined, max: number) => (text ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+  const title = oneLine(input.title, MAX_TITLE);
   const forms = [...new Set(input.forms)].filter((f) => FORM_ID.test(f)).slice(0, MAX_FORMS);
-  const recipient = input.recipient?.trim() && isEmail(input.recipient.trim()) ? input.recipient.trim() : undefined;
+  const note = oneLine(input.note, MAX_NOTE) || undefined;
   const lang = isLang(input.lang) ? input.lang : undefined;
-  const c: Omit<Collection, 'id'> = { title, forms, ...(recipient ? { recipient } : {}), ...(lang ? { lang } : {}) };
-  return { id: hash(JSON.stringify([title, forms, recipient ?? '', lang ?? ''])), ...c };
+  const c: Omit<Collection, 'id'> = { title, forms, ...(note ? { note } : {}), ...(lang ? { lang } : {}) };
+  return { id: hash(JSON.stringify([title, forms, note ?? '', lang ?? ''])), ...c };
 }
 
 /** Fragment part of the link, without '#'. */
@@ -47,10 +49,10 @@ export function encodeCollection(c: Omit<Collection, 'id'>): string {
   const p = new URLSearchParams();
   if (c.title) p.set('t', c.title);
   p.set('f', c.forms.join(','));
-  if (c.recipient) p.set('to', c.recipient);
+  if (c.note) p.set('n', c.note);
   if (c.lang) p.set('lang', c.lang);
-  // ',' and '@' are safe in a fragment; keep the link readable.
-  return p.toString().replace(/%2C/g, ',').replace(/%40/g, '@');
+  // ',' is safe in a fragment; keep the link readable.
+  return p.toString().replace(/%2C/g, ',');
 }
 
 /** Parses a link fragment ('#…' or '…'); undefined if it names no questionnaire. */
@@ -60,7 +62,7 @@ export function decodeCollection(fragment: string): Collection | undefined {
   const c = makeCollection({
     title: p.get('t') ?? '',
     forms,
-    recipient: p.get('to') ?? undefined,
+    note: p.get('n') ?? undefined,
     lang: (p.get('lang') ?? undefined) as Lang | undefined,
   });
   return c.forms.length ? c : undefined;

@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { editionView, formLangs, shownAnswers } from '../src/core/model';
 import { fillTemplate } from '../src/pdf/fill';
+import { pdfFooter } from '../src/pdf/notes';
 import { generateReport } from '../src/pdf/report';
 import { formIds, loadForm, loadTemplate, ROOT } from './catalog-fs';
 import { sampleAnswers } from './sample-answers';
@@ -16,14 +17,16 @@ const target = args.find((a) => !a.startsWith('--')) ?? 'all';
 const ids = target === 'all' ? formIds() : [target];
 const outDir = join(ROOT, 'out');
 mkdirSync(outDir, { recursive: true });
-const profile = { firstName: 'Erika', lastName: 'Mustermann', birthdate: '1980-04-12' };
-const footer = 'Digital ausgefüllt mit medicalforms.org';
+const profile = { firstName: 'Erika', lastName: 'Mustermann', birthdate: '1980-04-12', helped: true, helper: 'Tochter' };
+// The longest texts the app adds: answered over several days, with someone's help.
+const ANSWERED = { from: '2026-01-18', to: '2026-01-20' };
+const footer = pdfFooter('de', ANSWERED, profile, '2026-01-27');
 
 for (const id of ids) {
   const form = loadForm(id);
   const answers = shownAnswers(form, sampleAnswers(form));
   for (const lang of formLangs(form)) {
-    const ctx = { form: editionView(form, lang), answers, profile, lang, date: '2026-01-20' };
+    const ctx = { form: editionView(form, lang), answers, profile, lang, answered: ANSWERED };
     const t = loadTemplate(form, lang);
     if (t) {
       const footerLines = [form.editions[lang]!.attribution, footer];

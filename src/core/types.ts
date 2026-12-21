@@ -259,6 +259,7 @@ export interface TemplateMap {
    *   score.<scoreId>      computed score
    *   meta.name | meta.firstName | meta.lastName | meta.birthdate | meta.date
    *   meta.stamp (name, birth date and date as a block)
+   * The date is the day the answers were given (see AnswerDays), not the day the PDF is made.
    */
   fields: Record<string, Target>;
 }
@@ -269,5 +270,8 @@ export interface Profile {
   firstName?: string;
   lastName?: string;
   birthdate?: string;
-  recipient?: string;
+  /** Someone helps with filling in; noted on every PDF. */
+  helped?: boolean;
+  /** Who helps, in the person's own words ("my daughter"). */
+  helper?: string;
 }

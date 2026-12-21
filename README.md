@@ -35,8 +35,9 @@ on the questionnaire's information page (`/<id>/info`).
   edition. `npm run validate` checks every text against the stored official document.
 - **PDF.** Answers are drawn onto the official PDF where one exists (`template.<lang>.pdf` with a
   map of positions); otherwise a report is generated. Nothing is scored or evaluated.
-- **Practices** can put several questionnaires and their email address into one link (`/compose`).
-  Everything is in the part of the link after `#`, which browsers do not send to a server.
+- **Practices** can put several questionnaires into one link (`/compose`). Everything is in the
+  part of the link after `#`, which browsers do not send to a server. The PDF goes back on the
+  channel the practice provides for health data; the site sends nothing and names no channel.
 
 ## Development
 

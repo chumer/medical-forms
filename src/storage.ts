@@ -15,7 +15,12 @@ const KEYS = {
 
 export interface StoredAnswers {
   answers: Answers;
+  /** ISO time of the first answer; entries stored before this was recorded lack it. */
+  startedAt?: string;
+  /** ISO time of the latest change. */
   updatedAt: string;
+  /** ISO time a PDF with these answers was last created. */
+  pdfAt?: string;
 }
 
 function read<T>(key: string): T | undefined {
@@ -40,10 +45,18 @@ export function loadAnswers(form: FormSpec): StoredAnswers | undefined {
 /** Stores the non-empty answers; a questionnaire without any is forgotten. */
 export function saveAnswers(form: FormSpec, answers: Answers): StoredAnswers {
   const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => v !== ''));
-  const stored = { answers: clean, updatedAt: new Date().toISOString() };
+  const before = loadAnswers(form);
+  const now = new Date().toISOString();
+  const stored: StoredAnswers = { ...before, answers: clean, startedAt: before ? before.startedAt : now, updatedAt: now };
   if (Object.keys(clean).length === 0) deleteAnswers(form);
   else write(KEYS.answers(form), stored);
   return stored;
+}
+
+/** Remembers that a PDF with the stored answers was created now. */
+export function markPdfCreated(form: FormSpec) {
+  const stored = loadAnswers(form);
+  if (stored) write(KEYS.answers(form), { ...stored, pdfAt: new Date().toISOString() });
 }
 
 export function deleteAnswers(form: FormSpec) {

@@ -6,7 +6,7 @@ import { valueFor } from '../src/core/values';
 import { fillTemplate } from '../src/pdf/fill';
 import { formIds, loadForm, loadTemplate } from '../scripts/catalog-fs';
 import { editionLeftover, editionSource, leftover } from '../scripts/coverage';
-import { catalog, clone, errorsOf, spec } from './helpers';
+import { ANSWERED, catalog, clone, errorsOf, spec } from './helpers';
 
 describe('scores', () => {
   const all = (form: FormSpec, value: string) => Object.fromEntries(
@@ -18,7 +18,7 @@ describe('scores', () => {
     expect(computeScores(form, answers)).toEqual({});
     const t = loadTemplate(form, 'de')!;
     expect(t.map.fields['score.total']).toBeDefined();
-    const ctx = { form, answers, profile: {}, lang: 'de' as const, date: '2026-01-20' };
+    const ctx = { form, answers, profile: {}, lang: 'de' as const, answered: ANSWERED };
     expect(valueFor('score.total', ctx)).toBe('');
     const withAnswers = await fillTemplate(t.pdf, t.map, ctx);
     expect(withAnswers.length).toBeGreaterThan(0);

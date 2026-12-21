@@ -1,9 +1,9 @@
 import { answerText, computeScores, fieldMap } from './model';
 import type { Answers, FormSpec, Lang, Profile } from './types';
 
-const META_LABELS: Record<Lang, { name: string; birthdate: string; date: string }> = {
-  de: { name: 'Name', birthdate: 'Geburtsdatum', date: 'Ausgefüllt am' },
-  en: { name: 'Name', birthdate: 'Date of birth', date: 'Completed on' },
+const META_LABELS: Record<Lang, { name: string; birthdate: string; date: string; dates: string }> = {
+  de: { name: 'Name', birthdate: 'Geburtsdatum', date: 'Ausgefüllt am', dates: 'Ausgefüllt' },
+  en: { name: 'Name', birthdate: 'Date of birth', date: 'Completed on', dates: 'Completed' },
 };
 
 export function formatDate(iso: string | undefined, lang: Lang): string {
@@ -22,9 +22,27 @@ export function formatDateLong(iso: string | undefined, lang: Lang): string {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
 }
 
-export function todayIso(now = new Date()): string {
+/** The calendar day of a moment, in the device's time zone: "2026-01-20". */
+export function isoDay(time: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  return `${time.getFullYear()}-${pad(time.getMonth() + 1)}-${pad(time.getDate())}`;
+}
+
+export const todayIso = () => isoDay(new Date());
+
+/**
+ * The days on which a questionnaire was answered: the first and the latest answer (ISO dates).
+ * A PDF can be made much later; what it says about the person holds for these days.
+ */
+export interface AnswerDays {
+  from: string;
+  to: string;
+}
+
+/** `times`: ISO moments as stored with the answers; older entries only know the latest change. */
+export function answerDays(times: { startedAt?: string; updatedAt: string }): AnswerDays {
+  const to = isoDay(new Date(times.updatedAt));
+  return { from: times.startedAt ? isoDay(new Date(times.startedAt)) : to, to };
 }
 
 export interface ValueContext {
@@ -33,8 +51,8 @@ export interface ValueContext {
   profile: Profile;
   /** Edition language of the output document. */
   lang: Lang;
-  /** ISO date printed as completion date. */
-  date: string;
+  /** Printed as the completion date; a form's own date field gets the day of the latest answer. */
+  answered: AnswerDays;
 }
 
 export function fullName(profile: Profile): string {
@@ -47,7 +65,10 @@ export function stampLines(ctx: ValueContext): string[] {
   const name = fullName(ctx.profile);
   if (name) lines.push(`${l.name}: ${name}`);
   if (ctx.profile.birthdate) lines.push(`${l.birthdate}: ${formatDate(ctx.profile.birthdate, ctx.lang)}`);
-  lines.push(`${l.date}: ${formatDate(ctx.date, ctx.lang)}`);
+  const { from, to } = ctx.answered;
+  lines.push(from === to
+    ? `${l.date}: ${formatDate(to, ctx.lang)}`
+    : `${l.dates}: ${formatDate(from, ctx.lang)} – ${formatDate(to, ctx.lang)}`);
   return lines;
 }
 
@@ -59,7 +80,7 @@ export function valueFor(key: string, ctx: ValueContext): string {
       case 'meta.firstName': return ctx.profile.firstName?.trim() ?? '';
       case 'meta.lastName': return ctx.profile.lastName?.trim() ?? '';
       case 'meta.birthdate': return formatDate(ctx.profile.birthdate, ctx.lang);
-      case 'meta.date': return formatDate(ctx.date, ctx.lang);
+      case 'meta.date': return formatDate(ctx.answered.to, ctx.lang);
       case 'meta.stamp': return stampLines(ctx).join('\n');
       default: throw new Error(`unknown meta key ${key}`);
     }
