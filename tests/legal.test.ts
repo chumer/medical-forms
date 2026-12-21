@@ -65,9 +65,12 @@ describe('legal notice and privacy policy', () => {
     for (const needle of [
       'Verantwortlicher', 'Art. 6 Abs. 1 lit. f', 'berechtigtes Interesse', 'Auftragsverarbeiter', 'außerhalb der EU', 'nach 7 Tagen gelöscht',
       'Auskunft', 'Berichtigung', 'Löschung', 'Einschränkung', 'Datenübertragbarkeit', 'widersprechen', 'Art. 77 DSGVO, § 24 DSG', 'Österreichische Datenschutzbehörde',
-      'nicht verpflichtet', 'keine automatisierte Entscheidungsfindung', '§ 165 Abs. 3 TKG 2021',
+      '§ 165 Abs. 3 TKG 2021',
     ]) expect(p).toContain(needle);
     expect(text(privacy('de', complete('DE')))).toContain('§ 25 Abs. 2 Nr. 2 TDDDG');
+    // Nothing is said about what does not exist: no data protection officer, no automated decisions.
+    expect(p).not.toMatch(/Datenschutzbeauftragte|automatisiert/);
+    expect(text(privacy('de', { ...complete('AT'), dataProtectionOfficer: 'Dr. Muster' }))).toContain('Datenschutzbeauftragter: Dr. Muster');
     // An Austrian site names no German statutes.
     expect(p + text(imprint('de', complete('AT', false)))).not.toMatch(/TDDDG|DDG|MStV/);
     // A mailbox at a provider is named, with the transfer outside the EU.

@@ -7,8 +7,9 @@
 //   of the site, place of residence; § 5 ECG: name, address, contact incl. email.
 // - Privacy policy, Art. 13 GDPR: controller and contact, purposes and legal basis of each
 //   processing (with the legitimate interest pursued), recipients, transfers to third countries,
-//   storage period, rights of the data subject, right to lodge a complaint, whether providing data is
-//   required, automated decision-making. Storage on the user's device: § 25 TDDDG (DE),
+//   storage period, rights of the data subject, right to lodge a complaint. Left out because there
+//   is nothing to say: a data protection officer (none is required or appointed), automated
+//   decision-making (there is none). Storage on the user's device: § 25 TDDDG (DE),
 //   § 165 Abs. 3 TKG 2021 (AT).
 // The texts describe what this site actually does; change them when the site changes.
 import { formatDateLong } from './core/values';
@@ -196,6 +197,7 @@ export function privacy(lang: Lang, site: SiteConfig): Block[] {
     : { de: 'Art. 77 DSGVO', en: 'Art. 77 GDPR' };
   const mail = mailboxSentence(lang, site);
   const transfer = hostTransferSentence(lang, site);
+  const dpo = site.dataProtectionOfficer;
   if (lang === 'de') {
     return [
       { h: 'Kurz gesagt' },
@@ -206,29 +208,22 @@ export function privacy(lang: Lang, site: SiteConfig): Block[] {
         'Beim Aufruf der Seiten verarbeitet der Webserver technisch notwendige Verbindungsdaten.',
       ] },
       { h: 'Verantwortlicher' },
-      { lines: [...operatorLines(site, lang), `E-Mail: ${o.email || t.missing('E-Mail-Adresse')}`] },
-      { p: site.dataProtectionOfficer ? `Datenschutzbeauftragter: ${site.dataProtectionOfficer}` : 'Ein Datenschutzbeauftragter ist nicht benannt.' },
-      { h: 'Fragebögen und persönliche Angaben' },
-      { p: 'Antworten mit dem Zeitpunkt der Eingabe, Name, Geburtsdatum, die Angabe, ob Ihnen jemand beim Ausfüllen hilft, die gewählte Sprache und von Ihrer Praxis erhaltene Zusammenstellungen werden im lokalen Speicher Ihres Browsers auf Ihrem Gerät abgelegt. Diese Daten werden nicht an uns oder an Dritte übertragen; wir können sie weder einsehen noch löschen. Eine Verarbeitung durch uns findet insoweit nicht statt.' },
-      { p: `Die Speicherung auf Ihrem Gerät ist unbedingt erforderlich, um die von Ihnen gewünschte Funktion bereitzustellen (${storageLaw}); eine Einwilligung ist dafür nicht nötig.` },
-      { p: 'Sie löschen die Daten unter „Meine Angaben“ → „Daten verwalten“ → „Alle Daten löschen“ oder über die Einstellungen Ihres Browsers. Browser können lokale Daten auch von sich aus löschen.' },
-      { h: 'PDF erstellen und weitergeben' },
-      { p: 'Das PDF wird in Ihrem Browser erzeugt. Es enthält die Antworten zusätzlich als eingebettete Datei, damit Ihre Praxis sie ohne Abtippen übernehmen kann. Sie laden das PDF herunter oder übergeben es über die Teilen-Funktion Ihres Geräts an eine App Ihrer Wahl; wir sind daran nicht beteiligt und erhalten das PDF nicht. Geben Sie es auf dem Weg weiter, den Ihre Praxis für Gesundheitsdaten vorsieht. Unverschlüsselte E-Mails sind dafür in der Regel nicht geeignet. Für den Umgang mit dem PDF nach dem Empfang ist Ihre Praxis verantwortlich.' },
-      { p: 'Die Seite „PDF auslesen“ zeigt Praxen die Antworten eines solchen PDF als Tabelle. Das PDF wird dabei nur im Browser gelesen und nicht übertragen.' },
-      { h: 'Links von Praxen' },
-      { p: 'Ein Link Ihrer Praxis enthält Titel, Auswahl der Fragebögen und gegebenenfalls einen Hinweis der Praxis zur Rückgabe des PDF im Teil nach dem Zeichen „#“. Browser senden diesen Teil nicht an den Webserver.' },
+      { lines: [...operatorLines(site, lang), `E-Mail: ${o.email || t.missing('E-Mail-Adresse')}`, ...(dpo ? [`Datenschutzbeauftragter: ${dpo}`] : [])] },
+      { h: 'Ihre Antworten und Angaben' },
+      { p: 'Ihre Antworten mit dem Zeitpunkt der Eingabe, Name, Geburtsdatum, die Angabe, ob Ihnen jemand beim Ausfüllen hilft, die gewählte Sprache und Zusammenstellungen Ihrer Praxis liegen nur im Speicher Ihres Browsers auf Ihrem Gerät. Wir erhalten diese Daten nicht und können sie weder einsehen noch löschen.' },
+      { p: `Diese Speicherung ist nötig, damit die Seite funktioniert, und braucht deshalb keine Einwilligung (${storageLaw}). Sie löschen die Daten unter „Meine Angaben“ → „Daten verwalten“ → „Alle Daten löschen“ oder in den Einstellungen Ihres Browsers.` },
+      { h: 'PDF' },
+      { p: 'Das PDF entsteht in Ihrem Browser. Es enthält die Antworten zusätzlich als eingebettete Datei, damit Ihre Praxis sie ohne Abtippen übernehmen kann. Sie geben das PDF selbst weiter; wir erhalten es nicht. Nutzen Sie dafür den Weg, den Ihre Praxis für Gesundheitsdaten vorsieht – unverschlüsselte E-Mails sind dafür in der Regel nicht geeignet.' },
+      { p: 'Auch „PDF auslesen“ arbeitet nur in Ihrem Browser. Ein Link Ihrer Praxis trägt Titel, Auswahl der Fragebögen und gegebenenfalls einen Hinweis der Praxis im Teil nach dem Zeichen „#“; diesen Teil senden Browser nicht an den Webserver.' },
       { h: 'Aufruf der Website' },
-      { p: `${host} Bei jedem Aufruf verarbeitet der Webserver: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, Statuscode, Browser und Betriebssystem, gegebenenfalls die zuvor besuchte Seite.` },
-      { p: `Zweck ist die Auslieferung der Seiten sowie Stabilität und Sicherheit des Betriebs. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist der sichere Betrieb der Website. ${log} ${transfer}` },
-      { h: 'Cookies, Analyse, Dienste Dritter' },
-      { p: 'Die Website setzt keine Cookies, enthält keine Analyse- oder Werbedienste und lädt keine Inhalte von fremden Servern. Schriften und Skripte werden von dieser Website selbst ausgeliefert.' },
-      { h: 'Kontakt per E-Mail' },
-      { p: 'Wenn Sie uns schreiben, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht, um sie zu beantworten (Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Beantwortung Ihrer Anfrage). Die Nachricht wird gelöscht, sobald das Anliegen erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht.' + mail },
+      { p: `${host} Beim Aufruf verarbeitet der Webserver die technisch nötigen Verbindungsdaten, insbesondere IP-Adresse, Zeitpunkt, aufgerufene Adresse sowie Browser und Betriebssystem. Das dient der Auslieferung und dem sicheren Betrieb der Website; darin liegt unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).` },
+      { p: `${log} ${transfer}` },
+      { p: 'Die Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt nichts von fremden Servern.' },
+      { h: 'E-Mail an uns' },
+      { p: 'Wenn Sie uns schreiben, verwenden wir Ihre Nachricht nur, um sie zu beantworten (Art. 6 Abs. 1 lit. f DSGVO), und löschen sie, sobald das Anliegen erledigt ist.' + mail },
       { h: 'Ihre Rechte' },
-      { p: 'Soweit wir personenbezogene Daten von Ihnen verarbeiten (Verbindungsdaten, E-Mails), haben Sie das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Einer Verarbeitung auf Grundlage berechtigter Interessen können Sie widersprechen (Art. 21). Dazu genügt eine E-Mail an die oben genannte Adresse.' },
-      { p: `Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren (${complaintLaw.de}), zum Beispiel bei: ${authority.name || t.missing('Aufsichtsbehörde')}, ${authority.url || t.missing('Internetadresse der Aufsichtsbehörde')}.` },
-      { h: 'Weitere Angaben' },
-      { p: 'Sie sind nicht verpflichtet, Daten bereitzustellen. Ohne die Verarbeitung der Verbindungsdaten kann die Website jedoch nicht angezeigt werden. Es gibt keine automatisierte Entscheidungsfindung und kein Profiling.' },
+      { p: `Für Daten, die wir von Ihnen verarbeiten (Verbindungsdaten, E-Mails), haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit; der Verarbeitung können Sie widersprechen (Art. 15 bis 21 DSGVO). Eine E-Mail an die Adresse oben genügt.` },
+      { p: `Sie können sich außerdem bei einer Datenschutzbehörde beschweren (${complaintLaw.de}), zum Beispiel bei: ${authority.name || t.missing('Aufsichtsbehörde')}, ${authority.url || t.missing('Internetadresse der Aufsichtsbehörde')}.` },
       { p: `Stand: ${updated}` },
     ];
   }
@@ -241,29 +236,22 @@ export function privacy(lang: Lang, site: SiteConfig): Block[] {
       'When you open the pages, the web server processes the connection data that is technically necessary.',
     ] },
     { h: 'Controller' },
-    { lines: [...operatorLines(site, lang), `Email: ${o.email || t.missing('email address')}`] },
-    { p: site.dataProtectionOfficer ? `Data protection officer: ${site.dataProtectionOfficer}` : 'No data protection officer has been appointed.' },
-    { h: 'Questionnaires and personal details' },
-    { p: "Answers with the time they were entered, name, date of birth, whether someone helps you fill in the forms, the chosen language and collections received from your practice are kept in your browser's local storage on your device. This data is not transmitted to us or to third parties; we can neither see nor delete it. To that extent we do not process it." },
-    { p: `Storing it on your device is strictly necessary to provide the function you asked for (${storageLaw}); consent is not required for this.` },
-    { p: 'You delete the data under "My details" → "Manage data" → "Delete all data" or in your browser settings. Browsers may also delete local data on their own.' },
-    { h: 'Creating the PDF and passing it on' },
-    { p: "The PDF is generated in your browser. It also holds the answers as an embedded file, so that your practice can use them without retyping. You download the PDF or hand it to an app of your choice with your device's share function; we are not involved and do not receive the PDF. Pass it on in the way your practice provides for health data. Unencrypted email is usually not suitable for this. Your practice is responsible for how the PDF is handled after it arrives." },
-    { p: 'The page "Read a PDF" shows practices the answers of such a PDF as a table. The PDF is only read in the browser and not transmitted.' },
-    { h: 'Links from practices' },
-    { p: 'A link from your practice carries the title, the selected questionnaires and, if given, a note from the practice on how to return the PDF in the part after the "#" sign. Browsers do not send this part to the web server.' },
+    { lines: [...operatorLines(site, lang), `Email: ${o.email || t.missing('email address')}`, ...(dpo ? [`Data protection officer: ${dpo}`] : [])] },
+    { h: 'Your answers and details' },
+    { p: "Your answers with the time they were entered, name, date of birth, whether someone helps you fill in the forms, the chosen language and collections from your practice are kept only in your browser's storage on your device. We do not receive this data and can neither see nor delete it." },
+    { p: `This storage is needed for the site to work and therefore requires no consent (${storageLaw}). You delete the data under "My details" → "Manage data" → "Delete all data" or in your browser settings.` },
+    { h: 'PDF' },
+    { p: 'The PDF is created in your browser. It also holds the answers as an embedded file, so that your practice can use them without retyping. You pass the PDF on yourself; we do not receive it. Use the channel your practice provides for health data – unencrypted email is usually not suitable for this.' },
+    { p: '"Read a PDF" works only in your browser, too. A link from your practice carries the title, the selected questionnaires and, if given, a note from the practice in the part after the "#" sign; browsers do not send this part to the web server.' },
     { h: 'Visiting the website' },
-    { p: `${host} With every request the web server processes: IP address, date and time, requested address, amount of data transferred, status code, browser and operating system, and possibly the page visited before.` },
-    { p: `The purpose is to deliver the pages and to keep the service stable and secure. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is the secure operation of the website. ${log} ${transfer}` },
-    { h: 'Cookies, analytics, third-party services' },
-    { p: 'The website sets no cookies, contains no analytics or advertising services and loads nothing from other servers. Fonts and scripts are delivered by this website itself.' },
-    { h: 'Contact by email' },
-    { p: 'If you write to us, we process your email address and the content of your message in order to answer it (Art. 6(1)(f) GDPR; our legitimate interest is answering your enquiry). The message is deleted once the matter is settled and no legal retention period applies.' + mail },
+    { p: `${host} When you open a page, the web server processes the connection data that is technically necessary, in particular IP address, time, requested address, browser and operating system. This serves to deliver the website and to run it securely; that is our legitimate interest (Art. 6(1)(f) GDPR).` },
+    { p: `${log} ${transfer}` },
+    { p: 'The website sets no cookies, uses no analytics or advertising services and loads nothing from other servers.' },
+    { h: 'Email to us' },
+    { p: 'If you write to us, we use your message only to answer it (Art. 6(1)(f) GDPR) and delete it once the matter is settled.' + mail },
     { h: 'Your rights' },
-    { p: 'Where we process personal data about you (connection data, emails), you have the right of access (Art. 15 GDPR), to rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You may object to processing based on legitimate interests (Art. 21). An email to the address above is sufficient.' },
-    { p: `You may also lodge a complaint with a data protection supervisory authority (${complaintLaw.en}), for example: ${authority.name || t.missing('supervisory authority')}, ${authority.url || t.missing('web address of the supervisory authority')}.` },
-    { h: 'Further information' },
-    { p: 'You are not obliged to provide data. Without processing the connection data, however, the website cannot be displayed. There is no automated decision-making and no profiling.' },
+    { p: 'For data we process about you (connection data, emails) you have the right of access, to rectification, erasure, restriction of processing and data portability; you may object to the processing (Art. 15 to 21 GDPR). An email to the address above is sufficient.' },
+    { p: `You may also lodge a complaint with a data protection authority (${complaintLaw.en}), for example: ${authority.name || t.missing('supervisory authority')}, ${authority.url || t.missing('web address of the supervisory authority')}.` },
     { p: `Last updated: ${updated}` },
   ];
 }
