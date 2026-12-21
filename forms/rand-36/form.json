@@ -1,0 +1,754 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "rand-36",
+  "version": 1,
+  "instrument": {
+    "name": "RAND-36",
+    "developers": "Ron D. Hays, Cathy Donald Sherbourne, Rebecca M. Mazel",
+    "year": 1993,
+    "url": "https://doi.org/10.1002/hec.4730020305",
+    "citation": "Hays RD, Sherbourne CD, Mazel RM. The RAND 36-Item Health Survey 1.0. Health Econ. 1993;2(3):217-227. doi:10.1002/hec.4730020305"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "RAND 36-Item Health Survey 1.0",
+      "citation": "36-Item Short Form Survey Instrument (SF-36): RAND 36-Item Health Survey 1.0 Questionnaire Items, English, official document from rand.org (RAND Corporation).",
+      "url": "https://www.rand.org/content/dam/rand/www/external/health/surveys_tools/mos/mos_core_36item_survey.pdf",
+      "retrieved": "2026-12-20",
+      "source": {
+        "file": "sources/en.rand-36-item-survey.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "RAND Corporation",
+        "statement": "RAND hereby grants permission to use RAND 36-Item Short Form Health Survey in accordance with the following conditions, which shall be assumed by all to have been agreed to as a consequence of accepting and using this document: [...] No further written permission is needed for use of this Health Survey.",
+        "statementUrl": "https://www.rand.org/health/surveys/mos/36-item-short-form/terms.html",
+        "evidence": "Terms and Conditions for Using the 36-Item Short Form Survey (SF-36) on rand.org.",
+        "notes": "Conditions: changes must be clearly identified as made by the recipient; the user accepts full responsibility and agrees to indemnify and hold RAND harmless for translations and for any consequences of use; a credit line must acknowledge that the survey was developed at RAND as part of the Medical Outcomes Study. This is the RAND version, not the licensed SF-36 of QualityMetric/Optum."
+      },
+      "attribution": "RAND 36-Item Health Survey 1.0. Developed at RAND as part of the Medical Outcomes Study. Presented as a digital form by medicalforms.org, not by RAND; wording unchanged.",
+      "notes": "The official PDF is protected against modification and carries the RAND logo, so the answers are printed as a generated report instead of on the RAND document. RAND offers the survey in English and Arabic only; other language versions are not offered here."
+    }
+  },
+  "optionSets": {
+    "limited": [
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "Yes, limited a lot"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "Yes, limited a little"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "No, not limited at all"
+        }
+      }
+    ],
+    "yes-no": [
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "Yes"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "No"
+        }
+      }
+    ],
+    "time": [
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "All of the time"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "Most of the time"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "A good bit of the time"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "Some of the time"
+        }
+      },
+      {
+        "value": "5",
+        "label": "5",
+        "description": {
+          "en": "A little of the time"
+        }
+      },
+      {
+        "value": "6",
+        "label": "6",
+        "description": {
+          "en": "None of the time"
+        }
+      }
+    ],
+    "truth": [
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "Definitely true"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "Mostly true"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "Don't know"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "Mostly false"
+        }
+      },
+      {
+        "value": "5",
+        "label": "5",
+        "description": {
+          "en": "Definitely false"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "instructions",
+      "type": "info",
+      "text": {
+        "en": "Choose one option for each questionnaire item."
+      }
+    },
+    {
+      "id": "q1",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "Excellent"
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "Very good"
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "Good"
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "Fair"
+          }
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "description": {
+            "en": "Poor"
+          }
+        }
+      ],
+      "label": {
+        "en": "1. In general, would you say your health is:"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "Much better now than one year ago"
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "Somewhat better now than one year ago"
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "About the same"
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "Somewhat worse now than one year ago"
+          }
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "description": {
+            "en": "Much worse now than one year ago"
+          }
+        }
+      ],
+      "label": {
+        "en": "2. Compared to one year ago, how would you rate your health in general now?"
+      }
+    },
+    {
+      "id": "activities",
+      "type": "info",
+      "text": {
+        "en": "The following items are about activities you might do during a typical day. Does your health now limit you in these activities? If so, how much?"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "3. Vigorous activities, such as running, lifting heavy objects, participating in strenuous sports"
+      }
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "4. Moderate activities, such as moving a table, pushing a vacuum cleaner, bowling, or playing golf"
+      }
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "5. Lifting or carrying groceries"
+      }
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "6. Climbing several flights of stairs"
+      }
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "7. Climbing one flight of stairs"
+      }
+    },
+    {
+      "id": "q8",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "8. Bending, kneeling, or stooping"
+      }
+    },
+    {
+      "id": "q9",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "9. Walking more than a mile"
+      }
+    },
+    {
+      "id": "q10",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "10. Walking several blocks"
+      }
+    },
+    {
+      "id": "q11",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "11. Walking one block"
+      }
+    },
+    {
+      "id": "q12",
+      "type": "choice",
+      "layout": "row",
+      "options": "limited",
+      "label": {
+        "en": "12. Bathing or dressing yourself"
+      }
+    },
+    {
+      "id": "physical-health",
+      "type": "info",
+      "text": {
+        "en": "During the past 4 weeks, have you had any of the following problems with your work or other regular daily activities as a result of your physical health?"
+      }
+    },
+    {
+      "id": "q13",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "13. Cut down the amount of time you spent on work or other activities"
+      }
+    },
+    {
+      "id": "q14",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "14. Accomplished less than you would like"
+      }
+    },
+    {
+      "id": "q15",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "15. Were limited in the kind of work or other activities"
+      }
+    },
+    {
+      "id": "q16",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "16. Had difficulty performing the work or other activities (for example, it took extra effort)"
+      }
+    },
+    {
+      "id": "emotional-problems",
+      "type": "info",
+      "text": {
+        "en": "During the past 4 weeks, have you had any of the following problems with your work or other regular daily activities as a result of any emotional problems (such as feeling depressed or anxious)?"
+      }
+    },
+    {
+      "id": "q17",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "17. Cut down the amount of time you spent on work or other activities"
+      }
+    },
+    {
+      "id": "q18",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "18. Accomplished less than you would like"
+      }
+    },
+    {
+      "id": "q19",
+      "type": "choice",
+      "layout": "row",
+      "options": "yes-no",
+      "label": {
+        "en": "19. Didn't do work or other activities as carefully as usual"
+      }
+    },
+    {
+      "id": "q20",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "Not at all"
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "Slightly"
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "Moderately"
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "Quite a bit"
+          }
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "description": {
+            "en": "Extremely"
+          }
+        }
+      ],
+      "label": {
+        "en": "20. During the past 4 weeks, to what extent has your physical health or emotional problems interfered with your normal social activities with family, friends, neighbors, or groups?"
+      }
+    },
+    {
+      "id": "q21",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "None"
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "Very mild"
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "Mild"
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "Moderate"
+          }
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "description": {
+            "en": "Severe"
+          }
+        },
+        {
+          "value": "6",
+          "label": "6",
+          "description": {
+            "en": "Very severe"
+          }
+        }
+      ],
+      "label": {
+        "en": "21. How much bodily pain have you had during the past 4 weeks?"
+      }
+    },
+    {
+      "id": "q22",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "Not at all"
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "A little bit"
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "Moderately"
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "Quite a bit"
+          }
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "description": {
+            "en": "Extremely"
+          }
+        }
+      ],
+      "label": {
+        "en": "22. During the past 4 weeks, how much did pain interfere with your normal work (including both work outside the home and housework)?"
+      }
+    },
+    {
+      "id": "feelings",
+      "type": "info",
+      "text": {
+        "en": "These questions are about how you feel and how things have been with you during the past 4 weeks. For each question, please give the one answer that comes closest to the way you have been feeling."
+      }
+    },
+    {
+      "id": "how-much-time",
+      "type": "info",
+      "text": {
+        "en": "How much of the time during the past 4 weeks..."
+      }
+    },
+    {
+      "id": "q23",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "23. Did you feel full of pep?"
+      }
+    },
+    {
+      "id": "q24",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "24. Have you been a very nervous person?"
+      }
+    },
+    {
+      "id": "q25",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "25. Have you felt so down in the dumps that nothing could cheer you up?"
+      }
+    },
+    {
+      "id": "q26",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "26. Have you felt calm and peaceful?"
+      }
+    },
+    {
+      "id": "q27",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "27. Did you have a lot of energy?"
+      }
+    },
+    {
+      "id": "q28",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "28. Have you felt downhearted and blue?"
+      }
+    },
+    {
+      "id": "q29",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "29. Did you feel worn out?"
+      }
+    },
+    {
+      "id": "q30",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "30. Have you been a happy person?"
+      }
+    },
+    {
+      "id": "q31",
+      "type": "choice",
+      "layout": "row",
+      "options": "time",
+      "label": {
+        "en": "31. Did you feel tired?"
+      }
+    },
+    {
+      "id": "q32",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "All of the time"
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "Most of the time"
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "Some of the time"
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "A little of the time"
+          }
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "description": {
+            "en": "None of the time"
+          }
+        }
+      ],
+      "label": {
+        "en": "32. During the past 4 weeks, how much of the time has your physical health or emotional problems interfered with your social activities (like visiting with friends, relatives, etc.)?"
+      }
+    },
+    {
+      "id": "true-false",
+      "type": "info",
+      "text": {
+        "en": "How TRUE or FALSE is each of the following statements for you."
+      }
+    },
+    {
+      "id": "q33",
+      "type": "choice",
+      "layout": "row",
+      "options": "truth",
+      "label": {
+        "en": "33. I seem to get sick a little easier than other people"
+      }
+    },
+    {
+      "id": "q34",
+      "type": "choice",
+      "layout": "row",
+      "options": "truth",
+      "label": {
+        "en": "34. I am as healthy as anybody I know"
+      }
+    },
+    {
+      "id": "q35",
+      "type": "choice",
+      "layout": "row",
+      "options": "truth",
+      "label": {
+        "en": "35. I expect my health to get worse"
+      }
+    },
+    {
+      "id": "q36",
+      "type": "choice",
+      "layout": "row",
+      "options": "truth",
+      "label": {
+        "en": "36. My health is excellent"
+      }
+    }
+  ]
+}

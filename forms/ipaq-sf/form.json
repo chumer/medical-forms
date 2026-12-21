@@ -1,0 +1,378 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "ipaq-sf",
+  "version": 1,
+  "instrument": {
+    "name": "IPAQ-SF",
+    "developers": "IPAQ Group (Craig CL, Marshall AL, Sjöström M, Bauman AE, Booth ML, Ainsworth BE, Pratt M, Ekelund U, Yngve A, Sallis JF, Oja P)",
+    "year": 2002,
+    "url": "https://doi.org/10.1249/01.MSS.0000078924.61453.FB",
+    "citation": "Craig CL, Marshall AL, Sjöström M, Bauman AE, Booth ML, Ainsworth BE, Pratt M, Ekelund U, Yngve A, Sallis JF, Oja P. International physical activity questionnaire: 12-country reliability and validity. Med Sci Sports Exerc. 2003;35(8):1381-1395. doi:10.1249/01.MSS.0000078924.61453.FB"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "International Physical Activity Questionnaire (August 2002) Short Last 7 Days Self-Administered Format",
+      "citation": "IPAQ, short last 7 days self-administered format, English, revised August 2002; official file IPAQ_English_self-admin_short.pdf from the IPAQ website.",
+      "url": "https://sites.google.com/view/ipaq/download",
+      "retrieved": "2026-12-20",
+      "source": {
+        "file": "sources/en.ipaq-english-self-admin-short.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "IPAQ Group",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "IPAQ website, FAQ \"Who may use the IPAQ?\": 'It is available under the Creative Commons license \"CC BY 4.0\"' (https://sites.google.com/view/ipaq/faq)."
+      },
+      "template": {
+        "pdf": "sources/en.ipaq-english-self-admin-short.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "International Physical Activity Questionnaire (IPAQ), short last 7 days self-administered format, August 2002. IPAQ Group, sites.google.com/view/ipaq, CC BY 4.0 (creativecommons.org/licenses/by/4.0). Cover page omitted; answers entered digitally; wording unchanged.",
+      "notes": "The cover page (background on IPAQ; 'for use with young and middle-aged adults (15-69 years)') is not part of the filled PDF. 'Skip to question …' is implemented as a condition: the next question is hidden when the box is ticked. The IPAQ website also offers a German short form; it is not offered here."
+    }
+  },
+  "items": [
+    {
+      "id": "intro",
+      "type": "info",
+      "text": {
+        "en": "We are interested in finding out about the kinds of physical activities that people do as part of their everyday lives. The questions will ask you about the time you spent being physically active in the last 7 days. Please answer each question even if you do not consider yourself to be an active person. Please think about the activities you do at work, as part of your house and yard work, to get from place to place, and in your spare time for recreation, exercise or sport."
+      }
+    },
+    {
+      "id": "vigorous",
+      "type": "info",
+      "text": {
+        "en": "Think about all the vigorous activities that you did in the last 7 days. Vigorous physical activities refer to activities that take hard physical effort and make you breathe much harder than normal. Think only about those physical activities that you did for at least 10 minutes at a time."
+      }
+    },
+    {
+      "id": "q1",
+      "type": "group",
+      "label": {
+        "en": "1. During the last 7 days, on how many days did you do vigorous physical activities like heavy lifting, digging, aerobics, or fast bicycling?"
+      },
+      "items": [
+        {
+          "id": "days",
+          "type": "number",
+          "min": 0,
+          "max": 7,
+          "label": {
+            "en": "days per week"
+          },
+          "when": {
+            "field": "q1.none",
+            "notIn": [
+              "none"
+            ]
+          }
+        },
+        {
+          "id": "none",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "none",
+              "label": {
+                "en": "No vigorous physical activities"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "group",
+      "label": {
+        "en": "2. How much time did you usually spend doing vigorous physical activities on one of those days?"
+      },
+      "items": [
+        {
+          "id": "hours",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "label": {
+            "en": "hours per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "minutes",
+          "type": "number",
+          "min": 0,
+          "max": 1440,
+          "label": {
+            "en": "minutes per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "unsure",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "unsure",
+              "label": {
+                "en": "Don’t know/Not sure"
+              }
+            }
+          ]
+        }
+      ],
+      "when": {
+        "field": "q1.none",
+        "notIn": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "moderate",
+      "type": "info",
+      "text": {
+        "en": "Think about all the moderate activities that you did in the last 7 days. Moderate activities refer to activities that take moderate physical effort and make you breathe somewhat harder than normal. Think only about those physical activities that you did for at least 10 minutes at a time."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "group",
+      "label": {
+        "en": "3. During the last 7 days, on how many days did you do moderate physical activities like carrying light loads, bicycling at a regular pace, or doubles tennis? Do not include walking."
+      },
+      "items": [
+        {
+          "id": "days",
+          "type": "number",
+          "min": 0,
+          "max": 7,
+          "label": {
+            "en": "days per week"
+          },
+          "when": {
+            "field": "q3.none",
+            "notIn": [
+              "none"
+            ]
+          }
+        },
+        {
+          "id": "none",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "none",
+              "label": {
+                "en": "No moderate physical activities"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "group",
+      "label": {
+        "en": "4. How much time did you usually spend doing moderate physical activities on one of those days?"
+      },
+      "items": [
+        {
+          "id": "hours",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "label": {
+            "en": "hours per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "minutes",
+          "type": "number",
+          "min": 0,
+          "max": 1440,
+          "label": {
+            "en": "minutes per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "unsure",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "unsure",
+              "label": {
+                "en": "Don’t know/Not sure"
+              }
+            }
+          ]
+        }
+      ],
+      "when": {
+        "field": "q3.none",
+        "notIn": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "walking",
+      "type": "info",
+      "text": {
+        "en": "Think about the time you spent walking in the last 7 days. This includes at work and at home, walking to travel from place to place, and any other walking that you have done solely for recreation, sport, exercise, or leisure."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "group",
+      "label": {
+        "en": "5. During the last 7 days, on how many days did you walk for at least 10 minutes at a time?"
+      },
+      "items": [
+        {
+          "id": "days",
+          "type": "number",
+          "min": 0,
+          "max": 7,
+          "label": {
+            "en": "days per week"
+          },
+          "when": {
+            "field": "q5.none",
+            "notIn": [
+              "none"
+            ]
+          }
+        },
+        {
+          "id": "none",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "none",
+              "label": {
+                "en": "No walking"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "group",
+      "label": {
+        "en": "6. How much time did you usually spend walking on one of those days?"
+      },
+      "items": [
+        {
+          "id": "hours",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "label": {
+            "en": "hours per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "minutes",
+          "type": "number",
+          "min": 0,
+          "max": 1440,
+          "label": {
+            "en": "minutes per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "unsure",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "unsure",
+              "label": {
+                "en": "Don’t know/Not sure"
+              }
+            }
+          ]
+        }
+      ],
+      "when": {
+        "field": "q5.none",
+        "notIn": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "sitting",
+      "type": "info",
+      "text": {
+        "en": "The last question is about the time you spent sitting on weekdays during the last 7 days. Include time spent at work, at home, while doing course work and during leisure time. This may include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to watch television."
+      }
+    },
+    {
+      "id": "q7",
+      "type": "group",
+      "label": {
+        "en": "7. During the last 7 days, how much time did you spend sitting on a week day?"
+      },
+      "items": [
+        {
+          "id": "hours",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "label": {
+            "en": "hours per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "minutes",
+          "type": "number",
+          "min": 0,
+          "max": 1440,
+          "label": {
+            "en": "minutes per day"
+          },
+          "optional": true
+        },
+        {
+          "id": "unsure",
+          "type": "choice",
+          "optional": true,
+          "options": [
+            {
+              "value": "unsure",
+              "label": {
+                "en": "Don’t know/Not sure"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "info",
+      "text": {
+        "en": "This is the end of the questionnaire, thank you for participating."
+      }
+    }
+  ]
+}

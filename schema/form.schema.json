@@ -1,0 +1,897 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://medicalforms.org/schema/form.schema.json",
+  "title": "Form specification (forms/<id>/form.json)",
+  "description": "Content of one questionnaire. Every text of a language must be copied verbatim from that language's official edition (editions.<lang>.source); there are no own translations. Answer paths: item ids joined by '.', group children 'group.child', table cells 'table.row.column'. Never change ids or option values of a published version; bump 'version' instead.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "instrument",
+    "editions",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/$defs/slug"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "developers",
+        "year",
+        "citation"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Short name used everywhere in the app, the same in every language, e.g. PHQ-9. The full title of each edition is shown on the information page."
+        },
+        "developers": {
+          "type": "string",
+          "description": "Who developed the instrument (people and/or institution), as named in the original publication."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Year of the original publication."
+        },
+        "citation": {
+          "type": "string",
+          "description": "Citation of the original publication."
+        },
+        "url": {
+          "type": "string",
+          "description": "Link to the original publication (DOI link preferred)."
+        }
+      }
+    },
+    "editions": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "de": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "title",
+            "citation",
+            "url",
+            "retrieved",
+            "source",
+            "rights",
+            "attribution"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "original",
+                "translation"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "description": "Document title, verbatim"
+            },
+            "citation": {
+              "type": "string"
+            },
+            "translators": {
+              "type": "string",
+              "description": "Who translated this edition (translations only), as named in the source."
+            },
+            "url": {
+              "type": "string"
+            },
+            "retrieved": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "transcription": {
+                  "type": "string"
+                },
+                "transcriptionVerifiedBy": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "For sources that contain more than the questionnaire (an article): the text where the questionnaire starts and the text that follows it. Used by the completeness check (npm run coverage)."
+                }
+              }
+            },
+            "rights": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "holder"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open-license",
+                    "free-to-use-statement",
+                    "permission-granted",
+                    "reported-free",
+                    "unknown"
+                  ]
+                },
+                "holder": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                },
+                "licenseUrl": {
+                  "type": "string"
+                },
+                "statement": {
+                  "type": "string"
+                },
+                "statementUrl": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            },
+            "template": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pdf",
+                "map"
+              ],
+              "properties": {
+                "pdf": {
+                  "type": "string"
+                },
+                "map": {
+                  "type": "string"
+                }
+              }
+            },
+            "attribution": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "en": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "title",
+            "citation",
+            "url",
+            "retrieved",
+            "source",
+            "rights",
+            "attribution"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "original",
+                "translation"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "description": "Document title, verbatim"
+            },
+            "citation": {
+              "type": "string"
+            },
+            "translators": {
+              "type": "string",
+              "description": "Who translated this edition (translations only), as named in the source."
+            },
+            "url": {
+              "type": "string"
+            },
+            "retrieved": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "transcription": {
+                  "type": "string"
+                },
+                "transcriptionVerifiedBy": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "For sources that contain more than the questionnaire (an article): the text where the questionnaire starts and the text that follows it. Used by the completeness check (npm run coverage)."
+                }
+              }
+            },
+            "rights": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "holder"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open-license",
+                    "free-to-use-statement",
+                    "permission-granted",
+                    "reported-free",
+                    "unknown"
+                  ]
+                },
+                "holder": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                },
+                "licenseUrl": {
+                  "type": "string"
+                },
+                "statement": {
+                  "type": "string"
+                },
+                "statementUrl": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            },
+            "template": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pdf",
+                "map"
+              ],
+              "properties": {
+                "pdf": {
+                  "type": "string"
+                },
+                "map": {
+                  "type": "string"
+                }
+              }
+            },
+            "attribution": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "optionSets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/options"
+      }
+    },
+    "items": {
+      "$ref": "#/$defs/items"
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "method",
+          "items"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/localId"
+          },
+          "label": {
+            "$ref": "#/$defs/i18n"
+          },
+          "method": {
+            "enum": [
+              "sum",
+              "value"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "requireAll": {
+            "type": "boolean"
+          },
+          "note": {
+            "$ref": "#/$defs/i18n"
+          },
+          "factor": {
+            "type": "number",
+            "description": "Multiply the result (only when the instrument defines it, e.g. WHO-5 percentage score = raw score × 4)."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Global, URL-safe id"
+    },
+    "localId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+    },
+    "lang": {
+      "enum": [
+        "de",
+        "en"
+      ]
+    },
+    "i18n": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "de": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/$defs/i18n"
+          },
+          "description": {
+            "$ref": "#/$defs/i18n"
+          },
+          "score": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "item": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "text"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "info"
+            },
+            "text": {
+              "$ref": "#/$defs/i18n"
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "options"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "choice"
+            },
+            "options": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/options"
+                }
+              ]
+            },
+            "layout": {
+              "enum": [
+                "row",
+                "list",
+                "scale"
+              ],
+              "description": "row = tiles with label and description; list = one option per line; scale = number tiles only, the chosen option's description is shown below (for long scales whose legend is printed once in the source)."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "Not required for the questionnaire to count as complete (free-text lines)."
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "text"
+            },
+            "multiline": {
+              "type": "boolean"
+            },
+            "placeholder": {
+              "$ref": "#/$defs/i18n"
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "Not required for the questionnaire to count as complete (free-text lines)."
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/$defs/i18n"
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "Not required for the questionnaire to count as complete (free-text lines)."
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "date"
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "Not required for the questionnaire to count as complete (free-text lines)."
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "columns",
+            "rows"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "table"
+            },
+            "rowHeader": {
+              "$ref": "#/$defs/i18n"
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "label",
+                  "input"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                  },
+                  "label": {
+                    "$ref": "#/$defs/i18n"
+                  },
+                  "input": {
+                    "enum": [
+                      "text",
+                      "number"
+                    ]
+                  },
+                  "unit": {
+                    "$ref": "#/$defs/i18n"
+                  },
+                  "placeholder": {
+                    "$ref": "#/$defs/i18n"
+                  }
+                }
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "label"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                      },
+                      "label": {
+                        "$ref": "#/$defs/i18n"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "heading"
+                    ],
+                    "properties": {
+                      "heading": {
+                        "$ref": "#/$defs/i18n"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "Not required for the questionnaire to count as complete (free-text lines)."
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "items"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "label": {
+              "$ref": "#/$defs/i18n"
+            },
+            "help": {
+              "$ref": "#/$defs/i18n"
+            },
+            "type": {
+              "const": "group"
+            },
+            "items": {
+              "$ref": "#/$defs/items"
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/lang"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The item exists only in these editions (e.g. a question that only the German form has). Default: all editions."
+            }
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "Answer path of a choice item, e.g. q1.frequency"
+        },
+        "in": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "notIn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "description": "True if the answer of `field` is one of `in` / none of `notIn`. An unanswered field satisfies `notIn` and fails `in`."
+    },
+    "when": {
+      "description": "Show and count the item only while the condition holds (e.g. severity only if the symptom is present). Only for conditions the source itself states.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/condition"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

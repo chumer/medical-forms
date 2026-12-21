@@ -1,0 +1,262 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "phq-9",
+  "version": 1,
+  "instrument": {
+    "name": "PHQ-9",
+    "developers": "Kurt Kroenke, Robert L. Spitzer, Janet B.W. Williams",
+    "year": 2001,
+    "url": "https://doi.org/10.1046/j.1525-1497.2001.016009606.x",
+    "citation": "Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med. 2001;16(9):606-613. doi:10.1046/j.1525-1497.2001.016009606.x"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "Patient Health Questionnaire-9 (PHQ-9)",
+      "citation": "PHQ-9, English (USA), official form from phqscreeners.com (Pfizer Inc.).",
+      "url": "https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/PHQ-9_English.pdf",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/en.phq-9-english.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "Pfizer Inc. (developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues)",
+        "statement": "No permission required to reproduce, translate, display or distribute.",
+        "statementUrl": "https://www.phqscreeners.com/select-screener/",
+        "evidence": "Statement printed on the official form (sources/) and on phqscreeners.com: 'All PHQ, GAD-7 screeners and translations are downloadable from this website and no permission is required to reproduce, translate, display or distribute them.' (https://www.phqscreeners.com/select-screener/)."
+      },
+      "template": {
+        "pdf": "sources/en.phq-9-english.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "PHQ-9. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. Answers marked digitally; wording unchanged."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "Gesundheitsfragebogen für Patienten-9 (PHQ-9)",
+      "citation": "PHQ-9, German for Germany, official translation from phqscreeners.com (Pfizer Inc.).",
+      "url": "https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/PHQ9_German%20for%20Germany.pdf",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/de.phq9-german-for-germany.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "Pfizer Inc. (developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues)",
+        "statement": "Für die Vervielfältigung, Übersetzung, Darstellung oder Verteilung ist keine Genehmigung erforderlich.",
+        "statementUrl": "https://www.phqscreeners.com/select-screener/",
+        "evidence": "Statement printed on the official form (sources/) and on phqscreeners.com: 'All PHQ, GAD-7 screeners and translations are downloadable from this website and no permission is required to reproduce, translate, display or distribute them.' (https://www.phqscreeners.com/select-screener/)."
+      },
+      "template": {
+        "pdf": "sources/de.phq9-german-for-germany.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "PHQ-9, deutsche Version (German for Germany). Entwickelt von Dr. Robert L. Spitzer, Dr. Janet B.W. Williams, Dr. Kurt Kroenke und Kollegen, mit Forschungsbeihilfe von Pfizer Inc. Antworten digital markiert; Wortlaut unverändert."
+    }
+  },
+  "optionSets": {
+    "freq": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "Not at all",
+          "de": "Überhaupt nicht"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "Several days",
+          "de": "An einzelnen Tagen"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "More than half the days",
+          "de": "An mehr als der Hälfte der Tage"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "Nearly every day",
+          "de": "Beinahe jeden Tag"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "instructions",
+      "type": "info",
+      "text": {
+        "en": "Over the last 2 weeks, how often have you been bothered by any of the following problems?",
+        "de": "Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?"
+      }
+    },
+    {
+      "id": "marking",
+      "type": "info",
+      "text": {
+        "en": "(Use “✔” to indicate your answer)",
+        "de": "(Bitte markieren Sie die zutreffende Antwort mit “✔” )"
+      }
+    },
+    {
+      "id": "q1",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "1. Little interest or pleasure in doing things",
+        "de": "1. Wenig Interesse oder Freude an Ihren Tätigkeiten"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "2. Feeling down, depressed, or hopeless",
+        "de": "2. Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "3. Trouble falling or staying asleep, or sleeping too much",
+        "de": "3. Schwierigkeiten, ein- oder durchzuschlafen,oder vermehrter Schlaf"
+      }
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "4. Feeling tired or having little energy",
+        "de": "4. Müdigkeit oder Gefühl, keine Energie zu haben"
+      }
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "5. Poor appetite or overeating",
+        "de": "5. Verminderter Appetit oder übermäßiges Bedürfnis zu essen"
+      }
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "6. Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+        "de": "6. Schlechte Meinung von sich selbst; Gefühl, ein Versager zu sein oder die Familie enttäuscht zu haben"
+      }
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "7. Trouble concentrating on things, such as reading the newspaper or watching television",
+        "de": "7. Schwierigkeiten, sich auf etwas zu konzentrieren, z. B. beim Zeitungslesen oder Fernsehen"
+      }
+    },
+    {
+      "id": "q8",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "8. Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+        "de": "8. Waren Ihre Bewegungen oder Ihre Sprache so verlangsamt, dass es auch anderen auffallen würde? Oder waren Sie im Gegenteil „zappelig“ oder ruhelos und hatten dadurch einen stärkeren Bewegungsdrang als sonst?"
+      }
+    },
+    {
+      "id": "q9",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "9. Thoughts that you would be better off dead or of hurting yourself in some way",
+        "de": "9. Gedanken, dass Sie lieber tot wären oder sich Leid zufügen möchten"
+      }
+    },
+    {
+      "id": "difficulty",
+      "type": "choice",
+      "layout": "row",
+      "label": {
+        "en": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+        "de": "Wenn eines oder mehrere der bisher in diesem Fragebogen beschriebenen Probleme bei Ihnen vorliegen, geben Sie bitte an, wie sehr diese Probleme es Ihnen erschwert haben, Ihre Arbeit zu tun, Ihren Haushalt zu regeln oder mit anderen Menschen zurecht zu kommen:"
+      },
+      "options": [
+        {
+          "value": "not",
+          "label": {
+            "en": "Not difficult at all",
+            "de": "Überhaupt nicht erschwert"
+          }
+        },
+        {
+          "value": "somewhat",
+          "label": {
+            "en": "Somewhat difficult",
+            "de": "Etwas erschwert"
+          }
+        },
+        {
+          "value": "very",
+          "label": {
+            "en": "Very difficult",
+            "de": "Stark erschwert"
+          }
+        },
+        {
+          "value": "extremely",
+          "label": {
+            "en": "Extremely difficult",
+            "de": "Extrem erschwert"
+          }
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "id": "total",
+      "label": {
+        "en": "Total Score",
+        "de": "Total Score"
+      },
+      "method": "sum",
+      "items": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9"
+      ]
+    }
+  ]
+}

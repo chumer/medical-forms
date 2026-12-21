@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "gad-7",
+  "version": 1,
+  "instrument": {
+    "name": "GAD-7",
+    "developers": "Robert L. Spitzer, Kurt Kroenke, Janet B.W. Williams, Bernd Löwe",
+    "year": 2006,
+    "url": "https://doi.org/10.1001/archinte.166.10.1092",
+    "citation": "Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med. 2006;166(10):1092-1097. doi:10.1001/archinte.166.10.1092"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "GAD-7",
+      "citation": "GAD-7, English (USA), official form from phqscreeners.com (Pfizer Inc.).",
+      "url": "https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/GAD-7_English.pdf",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/en.gad-7-english.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "Pfizer Inc. (developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues)",
+        "statement": "No permission required to reproduce, translate, display or distribute.",
+        "statementUrl": "https://www.phqscreeners.com/select-screener/",
+        "evidence": "Statement printed on the official form (sources/) and on phqscreeners.com: 'All PHQ, GAD-7 screeners and translations are downloadable from this website and no permission is required to reproduce, translate, display or distribute them.' (https://www.phqscreeners.com/select-screener/)."
+      },
+      "template": {
+        "pdf": "sources/en.gad-7-english.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "GAD-7. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. Answers marked digitally; wording unchanged."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "GAD-7",
+      "citation": "GAD-7, German for Austria, official translation from phqscreeners.com (Pfizer Inc.).",
+      "url": "https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/GAD7_German%20for%20Austria.pdf",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/de.gad7-german-for-austria.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "Pfizer Inc. (developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues)",
+        "statement": "Die Vervielfältigung, Übersetzung, Abbildung oder Verbreitung bedarf keiner Genehmigung.",
+        "statementUrl": "https://www.phqscreeners.com/select-screener/",
+        "evidence": "Statement printed on the official form (sources/) and on phqscreeners.com: 'All PHQ, GAD-7 screeners and translations are downloadable from this website and no permission is required to reproduce, translate, display or distribute them.' (https://www.phqscreeners.com/select-screener/)."
+      },
+      "template": {
+        "pdf": "sources/de.gad7-german-for-austria.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "GAD-7, deutsche Version (German for Austria). Entwickelt von Dr. Robert L. Spitzer, Dr. Janet B.W. Williams, Dr. Kurt Kroenke und Kollegen, unterstützt durch eine Forschungsförderung von Pfizer Inc. Antworten digital markiert; Wortlaut unverändert.",
+      "notes": "phqscreeners.com offers the GAD-7 in German only as 'German for Austria' and 'German for Switzerland' (no 'German for Germany'). The Austrian version is used; it uses standard German spelling (ß)."
+    }
+  },
+  "optionSets": {
+    "freq": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "Not at all",
+          "de": "Nie"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "Several days",
+          "de": "An manchen Tagen"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "More than half the days",
+          "de": "An mehr als der Hälfte der Tage"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "Nearly every day",
+          "de": "Beinahe jeden Tag"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "instructions",
+      "type": "info",
+      "text": {
+        "en": "Over the last 2 weeks, how often have you been bothered by the following problems?",
+        "de": "Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch folgende Beschwerden beeinträchtigt?"
+      }
+    },
+    {
+      "id": "marking",
+      "type": "info",
+      "text": {
+        "en": "(Use “✔” to indicate your answer)",
+        "de": "(Bitte markieren Sie die zutreffende Antwort mit “✔” )"
+      }
+    },
+    {
+      "id": "q1",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "1. Feeling nervous, anxious or on edge",
+        "de": "1. Gefühle der Nervosität, Ängstlichkeit oder Anspannung"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "2. Not being able to stop or control worrying",
+        "de": "2. Unfähigkeit, Sorgen zu stoppen oder zu kontrollieren"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "3. Worrying too much about different things",
+        "de": "3. Übermäßige Sorgen bezüglich verschiedener Angelegenheiten"
+      }
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "4. Trouble relaxing",
+        "de": "4. Schwierigkeiten, sich zu entspannen"
+      }
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "5. Being so restless that it is hard to sit still",
+        "de": "5. So rastlos sein, dass das Stillsitzen schwer fällt"
+      }
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "6. Becoming easily annoyed or irritable",
+        "de": "6. Schnelle Verärgerung oder Gereiztheit"
+      }
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "layout": "row",
+      "options": "freq",
+      "label": {
+        "en": "7. Feeling afraid as if something awful might happen",
+        "de": "7. Angstgefühle, so als könnte etwas Schreckliches passieren"
+      }
+    }
+  ],
+  "scores": [
+    {
+      "id": "total",
+      "label": {
+        "en": "Total Score",
+        "de": "Total Score"
+      },
+      "method": "sum",
+      "items": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ]
+    }
+  ]
+}

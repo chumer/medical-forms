@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/template-map.schema.json",
+  "pages": 4,
+  "keepPages": [3],
+  "fontSize": 10,
+  "fields": {
+    "grade": {
+      "kind": "choice",
+      "options": {
+        "0": {"page": 3, "rect": [616.6, 171.4, 626.2, 181.1]},
+        "1": {"page": 3, "rect": [616.6, 200.8, 626.2, 210.5]},
+        "2": {"page": 3, "rect": [616.6, 241.2, 626.2, 250.8]},
+        "3": {"page": 3, "rect": [616.6, 301.6, 626.2, 311.2]},
+        "4": {"page": 3, "rect": [616.6, 341.9, 626.2, 351.5]}
+      }
+    },
+    "meta.stamp": {
+      "kind": "text",
+      "page": 3,
+      "rect": [500.0, 40.0, 790.0, 75.0],
+      "fontSize": 8
+    }
+  }
+}

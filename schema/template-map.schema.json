@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://medicalforms.org/schema/template-map.schema.json",
+  "title": "Template map (forms/<id>/template.<lang>.map.json)",
+  "description": "Where answers are drawn onto the original PDF. Field keys: answer path, 'score.<id>', or 'meta.name' | 'meta.firstName' | 'meta.lastName' | 'meta.birthdate' | 'meta.date' | 'meta.stamp'. Coordinates come from tools/pdf_layout.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pages",
+    "fields"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "keepPages": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "0-based pages that make up the questionnaire; other pages (cover, licence, manual) are left out of the filled PDF. Default: all pages."
+    },
+    "fontSize": {
+      "type": "number"
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "page",
+              "rect"
+            ],
+            "properties": {
+              "kind": {
+                "const": "text"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rect": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "[x0,y0,x1,y1] in PDF points, origin top-left"
+              },
+              "fontSize": {
+                "type": "number"
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "options"
+            ],
+            "properties": {
+              "kind": {
+                "const": "choice"
+              },
+              "mark": {
+                "enum": [
+                  "cross",
+                  "check",
+                  "circle"
+                ]
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "page",
+                    "rect"
+                  ],
+                  "properties": {
+                    "page": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "rect": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "description": "[x0,y0,x1,y1] in PDF points, origin top-left"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

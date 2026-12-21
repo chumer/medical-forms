@@ -1,0 +1,236 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "phq-15",
+  "version": 1,
+  "instrument": {
+    "name": "PHQ-15",
+    "developers": "Kurt Kroenke, Robert L. Spitzer, Janet B.W. Williams",
+    "year": 2002,
+    "url": "https://doi.org/10.1097/00006842-200203000-00008",
+    "citation": "Kroenke K, Spitzer RL, Williams JBW. The PHQ-15: validity of a new measure for evaluating the severity of somatic symptoms. Psychosom Med. 2002;64(2):258-266. doi:10.1097/00006842-200203000-00008"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "Physical Symptoms (PHQ-15)",
+      "citation": "PHQ-15, English, official form from phqscreeners.com (Pfizer Inc.).",
+      "url": "https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/English_0%20(1).pdf",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/en.phq-15-english.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "Pfizer Inc. (developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues)",
+        "statement": "No permission required to reproduce, translate, display or distribute.",
+        "statementUrl": "https://www.phqscreeners.com/select-screener/",
+        "evidence": "Statement printed on the official form (sources/) and on phqscreeners.com (https://www.phqscreeners.com/select-screener/)."
+      },
+      "template": {
+        "pdf": "sources/en.phq-15-english.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "PHQ-15. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. Answers marked digitally; wording unchanged.",
+      "notes": "phqscreeners.com offers the PHQ-15 as a separate form in English only; there is no German PHQ-15 form there."
+    }
+  },
+  "optionSets": {
+    "bother": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "Not bothered at all"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "Bothered a little"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "Bothered a lot"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "instructions",
+      "type": "info",
+      "text": {
+        "en": "During the past 4 weeks, how much have you been bothered by any of the following problems?"
+      }
+    },
+    {
+      "id": "a",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "a. Stomach pain"
+      }
+    },
+    {
+      "id": "b",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "b. Back pain"
+      }
+    },
+    {
+      "id": "c",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "c. Pain in your arms, legs, or joints (knees, hips, etc.)"
+      }
+    },
+    {
+      "id": "d",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "d. Menstrual cramps or other problems with your periods"
+      },
+      "help": {
+        "en": "WOMEN ONLY"
+      },
+      "optional": true
+    },
+    {
+      "id": "e",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "e. Headaches"
+      }
+    },
+    {
+      "id": "f",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "f. Chest pain"
+      }
+    },
+    {
+      "id": "g",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "g. Dizziness"
+      }
+    },
+    {
+      "id": "h",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "h. Fainting spells"
+      }
+    },
+    {
+      "id": "i",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "i. Feeling your heart pound or race"
+      }
+    },
+    {
+      "id": "j",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "j. Shortness of breath"
+      }
+    },
+    {
+      "id": "k",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "k. Pain or problems during sexual intercourse"
+      }
+    },
+    {
+      "id": "l",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "l. Constipation, loose bowels, or diarrhea"
+      }
+    },
+    {
+      "id": "m",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "m. Nausea, gas, or indigestion"
+      }
+    },
+    {
+      "id": "n",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "n. Feeling tired or having low energy"
+      }
+    },
+    {
+      "id": "o",
+      "type": "choice",
+      "layout": "row",
+      "options": "bother",
+      "label": {
+        "en": "o. Trouble sleeping"
+      }
+    }
+  ],
+  "scores": [
+    {
+      "id": "total",
+      "label": {
+        "en": "Total Score"
+      },
+      "method": "sum",
+      "items": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o"
+      ]
+    }
+  ]
+}

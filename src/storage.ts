@@ -1,0 +1,128 @@
+// Local-only persistence in the browser's localStorage. Nothing here ever leaves the device.
+import type { Collection } from './core/collections';
+import { isLang, type Answers, type FormSpec, type Lang, type Profile } from './core/types';
+
+/** Every key of this app starts with this; backup, restore and "delete all" go by it. */
+const PREFIX = 'mf:v1:';
+const KEYS = {
+  profile: `${PREFIX}profile`,
+  lang: `${PREFIX}lang`,
+  collections: `${PREFIX}collections`,
+  composeDraft: `${PREFIX}compose`,
+  /** Answers are kept per form version: a new version starts empty, the old answers stay. */
+  answers: (form: Pick<FormSpec, 'id' | 'version'>) => `${PREFIX}answers:${form.id}@${form.version}`,
+};
+
+export interface StoredAnswers {
+  answers: Answers;
+  updatedAt: string;
+}
+
+function read<T>(key: string): T | undefined {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function write(key: string, value: unknown) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+// ---------------------------------------------------------------- answers
+
+export function loadAnswers(form: FormSpec): StoredAnswers | undefined {
+  return read<StoredAnswers>(KEYS.answers(form));
+}
+
+/** Stores the non-empty answers; a questionnaire without any is forgotten. */
+export function saveAnswers(form: FormSpec, answers: Answers): StoredAnswers {
+  const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => v !== ''));
+  const stored = { answers: clean, updatedAt: new Date().toISOString() };
+  if (Object.keys(clean).length === 0) deleteAnswers(form);
+  else write(KEYS.answers(form), stored);
+  return stored;
+}
+
+export function deleteAnswers(form: FormSpec) {
+  localStorage.removeItem(KEYS.answers(form));
+}
+
+// ---------------------------------------------------------------- personal details and language
+
+export function loadProfile(): Profile {
+  return read<Profile>(KEYS.profile) ?? {};
+}
+
+export function saveProfile(profile: Profile) {
+  write(KEYS.profile, profile);
+}
+
+/** The chosen language; before any choice, the browser's language decides. */
+export function loadLang(): Lang {
+  const stored = read<unknown>(KEYS.lang);
+  if (isLang(stored)) return stored;
+  return navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en';
+}
+
+export function saveLang(lang: Lang) {
+  write(KEYS.lang, lang);
+}
+
+// ---------------------------------------------------------------- collections from practices
+
+/** Collections received via a practice link, newest first. */
+export function loadCollections(): Collection[] {
+  return read<Collection[]>(KEYS.collections) ?? [];
+}
+
+export function saveCollection(collection: Collection) {
+  write(KEYS.collections, [collection, ...loadCollections().filter((c) => c.id !== collection.id)]);
+}
+
+export function deleteCollection(id: string) {
+  write(KEYS.collections, loadCollections().filter((c) => c.id !== id));
+}
+
+/** The practice's last composition, so the link can be adjusted later. */
+export function loadComposeDraft(): Omit<Collection, 'id'> | undefined {
+  return read<Omit<Collection, 'id'>>(KEYS.composeDraft);
+}
+
+export function saveComposeDraft(draft: Omit<Collection, 'id'>) {
+  write(KEYS.composeDraft, draft);
+}
+
+// ---------------------------------------------------------------- everything at once
+
+export function deleteAll() {
+  for (const key of Object.keys(localStorage)) if (key.startsWith(PREFIX)) localStorage.removeItem(key);
+}
+
+/** Backup of everything this app stored, as a JSON document. */
+export function exportAll(): string {
+  const data: Record<string, unknown> = {};
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith(PREFIX)) data[key] = read(key);
+  }
+  return JSON.stringify({ format: 'medicalforms-backup', version: 1, data }, null, 2);
+}
+
+export function importAll(json: string) {
+  const parsed = JSON.parse(json) as { format?: string; data?: Record<string, unknown> };
+  if (parsed.format !== 'medicalforms-backup' || !parsed.data) throw new Error('not a backup file');
+  for (const [key, value] of Object.entries(parsed.data)) {
+    if (key.startsWith(PREFIX)) write(key, value);
+  }
+}
+
+/** Ask the browser not to evict our storage (best effort). */
+export async function requestPersistence() {
+  try {
+    if (navigator.storage?.persisted && !(await navigator.storage.persisted())) await navigator.storage.persist();
+  } catch {
+    /* not supported */
+  }
+}

@@ -1,0 +1,226 @@
+// Renders the questions of a questionnaire as form controls, one function per item type.
+import { editionText as text, resolveOptions, whenHolds } from '../core/model';
+import type { Answers, ChoiceItem, FormSpec, InfoItem, Item, Lang, NumberItem, Option, TableItem, TextItem } from '../core/types';
+import { h, icon, nextId } from './dom';
+import { dateInput, errorLine, parseNumber, setError, type DateLabels } from './inputs';
+
+export interface FormViewContext {
+  form: FormSpec;
+  /** Edition language: texts are shown in exactly this language. */
+  lang: Lang;
+  answers: Answers;
+  onChange: (path: string, value: string) => void;
+  /** App texts for the inputs' own messages, in the UI language. */
+  messages: InputMessages;
+}
+
+export interface InputMessages {
+  date: DateLabels;
+  decimal: string;
+  numberInvalid: string;
+  numberMin: (min: string) => string;
+  numberMax: (max: string) => string;
+}
+
+/** Longest label (in characters) of a choice that is shown as a facet of its group, see renderItem. */
+const FACET_LABEL = 24;
+/** Longest option description that still counts as short, see renderChoice. */
+const SHORT_DESCRIPTION = 18;
+
+/** Render the questions of a form. Inputs write through ctx.onChange. */
+export function renderItems(ctx: FormViewContext, items: Item[], prefix = ''): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    // Consecutive labelled info items ("Frequency: …", "Severity: …") form one legend.
+    if (item.type === 'info' && item.label) {
+      const group: InfoItem[] = [];
+      while (i < items.length && items[i].type === 'info' && items[i].label) group.push(items[i++] as InfoItem);
+      i--;
+      out.push(legend(ctx, group));
+      continue;
+    }
+    const el = renderItem(ctx, item, prefix + item.id);
+    if (item.when) {
+      el.dataset.when = JSON.stringify(item.when);
+      el.hidden = el.hidden || !whenHolds(item.when, ctx.answers);
+    }
+    out.push(el);
+  }
+  return out;
+}
+
+/** Show or hide conditional items after an answer changed. */
+export function applyConditions(root: ParentNode, answers: Answers) {
+  for (const el of root.querySelectorAll<HTMLElement>('[data-when]')) {
+    el.hidden = !whenHolds(JSON.parse(el.dataset.when!), answers);
+  }
+}
+
+function legend(ctx: FormViewContext, items: InfoItem[]) {
+  const rows = items.filter((it) => text(it.text, ctx.lang));
+  return h('dl', { class: 'legend', hidden: rows.length === 0 },
+    ...rows.map((it) => [h('dt', {}, text(it.label, ctx.lang)), h('dd', {}, text(it.text, ctx.lang))]));
+}
+
+function renderItem(ctx: FormViewContext, item: Item, path: string): HTMLElement {
+  const { lang } = ctx;
+  const help = text(item.help, lang) ? h('p', { class: 'help' }, text(item.help, lang)) : null;
+  switch (item.type) {
+    case 'info': {
+      // Instructions may exist in only some editions; never fall back to another language.
+      const t = text(item.text, lang);
+      return h('div', { class: 'instructions', hidden: !t }, ...t.split(/\n{2,}/).map((p) => h('p', {}, p)));
+    }
+    case 'group': {
+      // A group of short-labelled choices is one question with facets ("Frequency", "Severity");
+      // otherwise it is a section whose children are questions of their own.
+      const facets = item.items.every((c) => c.type === 'choice' && text(c.label, lang).length <= FACET_LABEL);
+      return h('fieldset', { class: facets ? 'group facets' : 'group' },
+        item.label ? h('legend', {}, text(item.label, lang)) : null, help, ...renderItems(ctx, item.items, path + '.'));
+    }
+    case 'choice':
+      return renderChoice(ctx, item, path, help);
+    case 'table':
+      return renderTable(ctx, item, path, help);
+    case 'text':
+      return renderText(ctx, item, path, help);
+    case 'number':
+      return renderNumber(ctx, item, path, help);
+    case 'date': {
+      const date = dateInput(ctx.messages.date, ctx.answers[path] ?? '', (iso) => ctx.onChange(path, iso));
+      return h('div', { class: 'question', 'data-path': path }, h('div', { class: 'q-label' }, text(item.label, lang)), help, date.el);
+    }
+  }
+}
+
+function renderText(ctx: FormViewContext, item: TextItem, path: string, help: HTMLElement | null) {
+  const { lang } = ctx;
+  const id = nextId('f');
+  const attrs = {
+    id, name: path, placeholder: text(item.placeholder, lang) || undefined,
+    oninput: (e: Event) => ctx.onChange(path, (e.target as HTMLInputElement).value),
+  };
+  const input = item.multiline ? h('textarea', { ...attrs, rows: 4 }) : h('input', { ...attrs, type: 'text' });
+  input.value = ctx.answers[path] ?? '';
+  return h('div', { class: 'question', 'data-path': path },
+    h('label', { for: id, class: 'q-label' }, text(item.label, lang)), help, input);
+}
+
+/**
+ * A text field with our own check: <input type="number"> rejects "36,6" or "36.6" depending on the
+ * browser's locale and reports errors in the browser's language. Only valid numbers are stored.
+ */
+function renderNumber(ctx: FormViewContext, item: NumberItem, path: string, help: HTMLElement | null) {
+  const { lang, messages: M } = ctx;
+  const id = nextId('f');
+  const error = errorLine();
+  const input = h('input', { id, name: path, type: 'text', inputmode: 'decimal', autocomplete: 'off' });
+  input.value = ctx.answers[path] ?? '';
+  const format = (n: number) => String(n).replace('.', M.decimal);
+  const problem = (raw: string): string => {
+    if (!raw) return '';
+    const n = parseNumber(raw);
+    if (n === undefined) return M.numberInvalid;
+    if (item.min !== undefined && n < item.min) return M.numberMin(format(item.min));
+    if (item.max !== undefined && n > item.max) return M.numberMax(format(item.max));
+    return '';
+  };
+  input.addEventListener('input', () => {
+    const raw = input.value.trim();
+    const message = problem(raw);
+    setError(input, error, message);
+    ctx.onChange(path, message ? '' : raw);
+  });
+  const unit = item.unit ? h('span', { class: 'unit' }, text(item.unit, lang)) : null;
+  return h('div', { class: 'question', 'data-path': path },
+    h('label', { for: id, class: 'q-label' }, text(item.label, lang)), help,
+    h('div', { class: 'with-unit' }, input, unit), error);
+}
+
+function renderChoice(ctx: FormViewContext, item: ChoiceItem, path: string, help: HTMLElement | null) {
+  const { lang } = ctx;
+  const options = resolveOptions(ctx.form, item);
+  const layout = item.layout ?? 'list';
+  // scale: tiles show the label only; the chosen option's description is spelled out below.
+  const scale = layout === 'scale';
+  const described = options.some((o) => text(o.description, lang));
+  // Short descriptions ("mild", "always") stay side by side on narrow screens.
+  const short = described && options.every((o) => text(o.description, lang).length <= SHORT_DESCRIPTION);
+  const name = `${nextId('c')}-${path}`;
+  const classes = [
+    'question', 'choice', `layout-${layout}`,
+    described && !scale ? 'described' : '',
+    short ? 'short' : '',
+    options.length <= 3 ? 'few' : '',
+    // A single option is a box to tick ("Don't know", one line of a checklist).
+    options.length === 1 ? 'tick' : '',
+  ];
+  const fieldset = h('fieldset', {
+    class: classes.filter(Boolean).join(' '), 'data-path': path, 'data-answered': String(!!ctx.answers[path]),
+  });
+  const chosen = scale ? h('p', { class: 'opt-chosen', 'aria-live': 'polite' }) : null;
+  const showChosen = (value: string) => {
+    if (!chosen) return;
+    const o = options.find((x) => x.value === value);
+    chosen.textContent = o && text(o.description, lang) ? `${text(o.label, lang)}: ${text(o.description, lang)}` : '';
+  };
+  const setValue = (value: string) => {
+    fieldset.dataset.answered = String(!!value);
+    showChosen(value);
+    ctx.onChange(path, value);
+  };
+  const option = (o: Option) => {
+    const input = h('input', { type: 'radio', name, value: o.value, onchange: () => setValue(o.value) });
+    input.checked = ctx.answers[path] === o.value;
+    // Tapping the selected answer again clears it; Delete/Backspace does the same from the keyboard.
+    let wasChecked = false;
+    const clear = () => { input.checked = false; setValue(''); };
+    input.addEventListener('keydown', (e) => { if ((e.key === 'Delete' || e.key === 'Backspace') && input.checked) clear(); });
+    const desc = text(o.description, lang);
+    return h('label', {
+      class: 'option', title: scale && desc ? desc : undefined,
+      onpointerdown: () => { wasChecked = input.checked; },
+      onclick: (e: Event) => {
+        if (wasChecked && e.target === input) { clear(); wasChecked = false; }
+      },
+    }, input,
+      h('span', { class: 'mark' }, icon('check')),
+      h('span', { class: 'opt-label' }, text(o.label, lang)),
+      desc && !scale ? h('span', { class: 'opt-desc' }, desc) : null);
+  };
+  fieldset.append(
+    ...[item.label ? h('legend', { class: 'q-label' }, text(item.label, lang)) : null, help].filter((x): x is HTMLElement => !!x),
+    h('div', { class: 'options' }, ...options.map(option)),
+    ...(chosen ? [chosen] : []));
+  showChosen(ctx.answers[path] ?? '');
+  return fieldset;
+}
+
+function renderTable(ctx: FormViewContext, item: TableItem, path: string, help: HTMLElement | null) {
+  const { lang } = ctx;
+  const colLabel = (c: TableItem['columns'][number]) => text(c.label, lang) + (c.unit ? ` (${text(c.unit, lang)})` : '');
+  const head = h('tr', {},
+    h('th', { scope: 'col' }, text(item.rowHeader, lang)),
+    ...item.columns.map((c) => h('th', { scope: 'col' }, colLabel(c))));
+  const body = item.rows.map((row) => {
+    if ('heading' in row) {
+      return h('tr', { class: 'heading' },
+        h('th', { colspan: item.columns.length + 1, scope: 'rowgroup' }, text(row.heading, lang)));
+    }
+    const rowLabel = text(row.label, lang);
+    return h('tr', {}, h('th', { scope: 'row' }, rowLabel), ...item.columns.map((c) => {
+      const cellPath = `${path}.${row.id}.${c.id}`;
+      const input = h('input', {
+        type: 'text', inputmode: c.input === 'number' ? 'decimal' : undefined, name: cellPath,
+        placeholder: text(c.placeholder, lang) || undefined, 'aria-label': `${rowLabel} – ${colLabel(c)}`,
+        oninput: (e: Event) => ctx.onChange(cellPath, (e.target as HTMLInputElement).value),
+      });
+      input.value = ctx.answers[cellPath] ?? '';
+      return h('td', { 'data-label': colLabel(c) }, input);
+    }));
+  });
+  return h('div', { class: 'question table-q', 'data-path': path },
+    item.label ? h('div', { class: 'q-label' }, text(item.label, lang)) : null, help,
+    h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, head), h('tbody', {}, ...body))));
+}

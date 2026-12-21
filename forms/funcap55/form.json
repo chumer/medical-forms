@@ -1,0 +1,851 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "funcap55",
+  "version": 1,
+  "instrument": {
+    "name": "FUNCAP55",
+    "developers": "Kristian Sommerfelt, Trude Schei, Katharine A. Seton, Simon R. Carding",
+    "year": 2024,
+    "url": "https://doi.org/10.3390/jcm13123486",
+    "citation": "Sommerfelt K, Schei T, Seton KA, Carding SR. Assessing Functional Capacity in Myalgic Encephalopathy/Chronic Fatigue Syndrome: A Patient-Informed Questionnaire. J Clin Med. 2024;13(12):3486. doi:10.3390/jcm13123486"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "FUNCAP55. Questionnaire on functional capacity",
+      "citation": "FUNCAP55, English, funcap.no (FUNCAP_English_55).",
+      "url": "https://www.funcap.no/translations-2/funcap-in-english/",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/en.funcap55-english.txt"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Sommerfelt K, Schei T, Seton KA, Carding SR (FUNCAP authors)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "funcap.no: 'FUNCAP is distributed under a Creative Commons Attribution (CC BY) license, and can be used free of charge.' (link to CC BY 4.0) and 'The versions on this page has been approved by the FUNCAP authors.' (https://www.funcap.no/)"
+      },
+      "template": {
+        "pdf": "template.en.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "FUNCAP55, Sommerfelt K et al., funcap.no, CC BY 4.0 (doi:10.3390/jcm13123486). Answers marked digitally; wording unchanged.",
+      "notes": "The official PDF's text layer has broken ligatures; the wording check uses the text of the official DOCX (sources/en.funcap55-english.docx), exported with LibreOffice. The filled PDF uses the official PDF."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "FUNCAP55 – Fragebogen zur funktionellen Kapazität",
+      "citation": "FUNCAP55, Deutsch, funcap.no (FUNCAP55-deutsch), approved by the FUNCAP authors.",
+      "url": "https://www.funcap.no/translations-2/funcap-auf-deutch/",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/de.funcap55-deutsch.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Sommerfelt K, Schei T, Seton KA, Carding SR (FUNCAP authors)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "funcap.no: 'FUNCAP is distributed under a Creative Commons Attribution (CC BY) license, and can be used free of charge.' (link to CC BY 4.0) and 'The versions on this page has been approved by the FUNCAP authors.' (https://www.funcap.no/)"
+      },
+      "template": {
+        "pdf": "sources/de.funcap55-deutsch.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "FUNCAP55, deutsche Version, funcap.no, CC BY 4.0; Original: Sommerfelt K et al., doi:10.3390/jcm13123486. Antworten digital markiert; Wortlaut unverändert."
+    }
+  },
+  "optionSets": {
+    "capacity": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "I cannot do this",
+          "de": "Ich kann das nicht tun"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "My capacity will be severely reduced for at least three days",
+          "de": "Meine Kapazität wird für mindestens 3 Tage stark reduziert sein"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "I can do little else on the same day and for one to two days afterwards",
+          "de": "Ich kann am selben Tag und für 1 bis 2 Tage danach wenig anderes tun"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "I can do little else on the same day",
+          "de": "Ich kann am selben Tag wenig anderes tun"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "I must limit other activities on the same day",
+          "de": "Ich muss am selben Tag andere Aktivitäten einschränken"
+        }
+      },
+      {
+        "value": "5",
+        "label": "5",
+        "description": {
+          "en": "This rarely affects other activities",
+          "de": "Dies beeinflusst andere Aktivitäten kaum"
+        }
+      },
+      {
+        "value": "6",
+        "label": "6",
+        "description": {
+          "en": "Unproblematic – does not affect other activities",
+          "de": "Unproblematisch – beeinflusst andere Aktivitäten nicht"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "intro",
+      "type": "info",
+      "text": {
+        "en": "This questionnaire evaluates your functional capacity for a range of activities. No days are the same. Base your response on an average day during the last month – not the worst nor the best. If a question concerns an activity that you have not performed, such as showering while seated because you always shower standing up, then score as you think this activity would have affected you.",
+        "de": "Dieser Fragebogen bewertet Ihre funktionelle Kapazität für eine Reihe von Aktivitäten. Jedoch ist kein Tag wie der andere. Daher beziehen Sie Ihre Antwort bitte auf einen durchschnittlichen Tag im letzten Monat – nicht auf den schlechtesten oder besten. Wenn sich eine Frage auf eine Aktivität bezieht, die Sie nicht ausführen, wie z.B. sitzend duschen, weil Sie immer im Stehen duschen, dann bewerten Sie so, wie Sie glauben, dass diese Aktivität Sie beeinflusst hätte."
+      }
+    },
+    {
+      "id": "includes",
+      "type": "info",
+      "text": {
+        "en": "Items described include necessary activities to perform them. Example: “Going to a shop for groceries” includes getting dressed and as necessary travelling.",
+        "de": "Zu den beschriebenen Aktivitäten gehören alle zu ihrer Ausführung erforderlichen Tätigkeiten. Zum Beispiel: „Einkaufen gehen“ schließt das Anziehen und notwendige Fahrten/Wege mit ein."
+      }
+    },
+    {
+      "id": "together",
+      "type": "info",
+      "text": {
+        "en": "It is a good idea to answer the questionnaire together with someone who sees you in everyday life.",
+        "de": "Es empfiehlt sich, den Fragebogen zusammen mit jemanden zu beantworten, der Sie im Alltag kennt."
+      }
+    },
+    {
+      "id": "question",
+      "type": "info",
+      "text": {
+        "en": "What are the consequences for you if you perform the activities described below? To what extent does this affect how much else you can do?",
+        "de": "Welche Folgen hat es für Sie, wenn Sie die unten beschriebenen Aktivitäten ausführen? Inwieweit beeinflusst dies, wie viel Sie sonst noch tun können?"
+      }
+    },
+    {
+      "id": "scored",
+      "type": "info",
+      "text": "A to H: Scored 0-6:"
+    },
+    {
+      "id": "legend0",
+      "type": "info",
+      "label": "0",
+      "text": {
+        "en": "I cannot do this",
+        "de": "Ich kann das nicht tun"
+      }
+    },
+    {
+      "id": "legend1",
+      "type": "info",
+      "label": "1",
+      "text": {
+        "en": "My capacity will be severely reduced for at least three days",
+        "de": "Meine Kapazität wird für mindestens 3 Tage stark reduziert sein"
+      }
+    },
+    {
+      "id": "legend2",
+      "type": "info",
+      "label": "2",
+      "text": {
+        "en": "I can do little else on the same day and for one to two days afterwards",
+        "de": "Ich kann am selben Tag und für 1 bis 2 Tage danach wenig anderes tun"
+      }
+    },
+    {
+      "id": "legend3",
+      "type": "info",
+      "label": "3",
+      "text": {
+        "en": "I can do little else on the same day",
+        "de": "Ich kann am selben Tag wenig anderes tun"
+      }
+    },
+    {
+      "id": "legend4",
+      "type": "info",
+      "label": "4",
+      "text": {
+        "en": "I must limit other activities on the same day",
+        "de": "Ich muss am selben Tag andere Aktivitäten einschränken"
+      }
+    },
+    {
+      "id": "legend5",
+      "type": "info",
+      "label": "5",
+      "text": {
+        "en": "This rarely affects other activities",
+        "de": "Dies beeinflusst andere Aktivitäten kaum"
+      }
+    },
+    {
+      "id": "legend6",
+      "type": "info",
+      "label": "6",
+      "text": {
+        "en": "Unproblematic – does not affect other activities",
+        "de": "Unproblematisch – beeinflusst andere Aktivitäten nicht"
+      }
+    },
+    {
+      "id": "a",
+      "type": "group",
+      "label": {
+        "en": "A Personal hygiene / basic functions",
+        "de": "A Körperpflege / Grundfunktionen"
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "1 Using the toilet (not bedpan or bedside commode)",
+            "de": "1 Benutzung der Toilette (nicht Bettpfanne oder Toilettenstuhl)"
+          }
+        },
+        {
+          "id": "q2",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "2 Brushing your teeth without assistance",
+            "de": "2 Zähneputzen ohne Hilfe"
+          }
+        },
+        {
+          "id": "q3",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "3 Showering seated, with assistance",
+            "de": "3 Sitzend duschen, mit Hilfe"
+          }
+        },
+        {
+          "id": "q4",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "4 Showering seated, without assistance",
+            "de": "4 Sitzend duschen, ohne Hilfe"
+          }
+        },
+        {
+          "id": "q5",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "5 Showering standing up",
+            "de": "5 Stehend duschen"
+          }
+        },
+        {
+          "id": "q6",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "6 Getting up and staying out of bed for approx. 1 hour",
+            "de": "6 Aufstehen und für ca. 1 Stunde außerhalb des Bettes bleiben"
+          }
+        },
+        {
+          "id": "q7",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "7 Getting dressed in regular clothes",
+            "de": "7 Anziehen von Alltagsbekleidung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "type": "group",
+      "label": {
+        "en": "B Walking – moving around",
+        "de": "B Gehen / sich bewegen"
+      },
+      "items": [
+        {
+          "id": "q8",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "8 Walking a short distance indoors, from one room to another",
+            "de": "8 Eine kurze Strecke drinnen gehen, von einem Raum zum anderen"
+          }
+        },
+        {
+          "id": "q9",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "9 Walking a short continuous distance, approx. 100 m (length of a football field), in- or outdoors",
+            "de": "9 Eine kurze zusammenhängende Strecke von ca. 100 m (Länge eines Fußballfeldes) gehen, drinnen oder draußen"
+          }
+        },
+        {
+          "id": "q10",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "10 Walking between approx. 100 m and 1 km on level ground (length of 1 to 10 football fields)",
+            "de": "10 Zwischen ca. 100 m und 1 km auf ebenem Gelände gehen (Länge von 1 bis 10 Fußballfeldern)"
+          }
+        },
+        {
+          "id": "q11",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "11 Going for a longer walk. Approx. 1 km (0.6 mile), mostly level ground",
+            "de": "11 Einen längeren Spaziergang machen. Ca. 1 km, meist ebenes Gelände"
+          }
+        },
+        {
+          "id": "q12",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "12 Going for a longer walk. Approx. 1 km (0.6 mile), hilly or varied terrain",
+            "de": "12 Einen längeren Spaziergang machen. Ca. 1 km, hügeliges oder abwechslungsreiches Gelände"
+          }
+        },
+        {
+          "id": "q13",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "13 Physical activity with increased heart rate, for approx. 15 min",
+            "de": "13 Körperliche Aktivität mit erhöhter Herzfrequenz, für ca. 15 Minuten"
+          }
+        },
+        {
+          "id": "q14",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "14 Physical activity with increased heart rate, for approx. ½ hour",
+            "de": "14 Körperliche Aktivität mit erhöhter Herzfrequenz, für ca. ½ Stunde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "type": "group",
+      "label": {
+        "en": "C Being upright",
+        "de": "C Aufgerichtet sein"
+      },
+      "items": [
+        {
+          "id": "q15",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "15 Sitting in bed for approx. ½ hour",
+            "de": "15 Sitzen im Bett für ca. ½ Stunde"
+          }
+        },
+        {
+          "id": "q16",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "16 Sitting in an upright chair (dining chair) with feet on floor for approx. 10 minutes",
+            "de": "16 Sitzen in einem aufrechten Stuhl (Esszimmerstuhl) mit den Füßen auf dem Boden für ca. 10 Minuten"
+          }
+        },
+        {
+          "id": "q17",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "17 Sitting in an upright chair (dining chair) with feet on floor for approx. 2 hours",
+            "de": "17 Sitzen in einem aufrechten Stuhl (Esszimmerstuhl) mit den Füßen auf dem Boden für ca. 2 Stunden"
+          }
+        },
+        {
+          "id": "q18",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "18 Standing up for approx. 5 minutes, e.g. while queuing or while cooking",
+            "de": "18 Aufrecht stehen für ca. 5 Minuten, z.B. beim Anstehen oder während des Kochens"
+          }
+        },
+        {
+          "id": "q19",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "19 Standing up for a long time – approx. ½ hour",
+            "de": "19 Langes aufrechtes Stehen – ca. ½ Stunde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "type": "group",
+      "label": {
+        "en": "D Activities in the home",
+        "de": "D Aktivitäten zu Hause"
+      },
+      "items": [
+        {
+          "id": "q20",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "20 Light housework (dusting, tidying etc.) for approx. 1/2 hour continuously",
+            "de": "20 Leichte Hausarbeit (Abstauben, Aufräumen usw.) für ca. ½ Stunde durchgehend"
+          }
+        },
+        {
+          "id": "q21",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "21 Heavier housework (washing floors, vacuuming etc.) for approx. 1/2 hour continuously",
+            "de": "21 Schwere Hausarbeit (Böden wischen, Staubsaugen usw.) für ca. ½ Stunde durchgehend"
+          }
+        },
+        {
+          "id": "q22",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "22 Laundry (sorting, hanging up to dry and folding)",
+            "de": "22 Wäsche (sortieren, zum Trocknen aufhängen und falten)"
+          }
+        },
+        {
+          "id": "q23",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "23 Making a simple cold meal, such as a sandwich or cereal",
+            "de": "23 Zubereitung einer einfachen kalten Mahlzeit, z.B. eines Sandwichs oder Müsli"
+          }
+        },
+        {
+          "id": "q24",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "24 Cooking a simple hot meal",
+            "de": "24 Kochen einer einfachen warmen Mahlzeit"
+          }
+        },
+        {
+          "id": "q25",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "25 Cooking a complicated meal from scratch, approx. 1 hour of preparation",
+            "de": "25 Kochen einer komplizierten Mahlzeit von Grund auf, ca. 1 Stunde Zubereitung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "type": "group",
+      "label": {
+        "en": "E Communication",
+        "de": "E Kommunikation"
+      },
+      "items": [
+        {
+          "id": "q26",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "26 Speaking a few words",
+            "de": "26 Ein paar Worte sprechen"
+          }
+        },
+        {
+          "id": "q27",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "27 Having a conversation for approx. 5 minutes",
+            "de": "27 Ein Gespräch führen für ca. 5 Minuten"
+          }
+        },
+        {
+          "id": "q28",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "28 Having a conversation for approx. ½ hour",
+            "de": "28 Ein Gespräch führen für ca. ½ Stunde"
+          }
+        },
+        {
+          "id": "q29",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "29 Writing a short message by hand",
+            "de": "29 Eine kurze Nachricht mit der Hand schreiben"
+          }
+        },
+        {
+          "id": "q30",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "30 Participating in a conversation with three people for approx. 1/2 hour",
+            "de": "30 An einem Gespräch mit drei Personen für ca. ½ Stunde teilnehmen"
+          }
+        },
+        {
+          "id": "q31",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "31 Socializing with friends for approx. 1 hour",
+            "de": "31 Sich mit Freund:innen treffen für ca. 1 Stunde"
+          }
+        },
+        {
+          "id": "q32",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "32 Participating in a dinner party, party or family event",
+            "de": "32 An einer Abendgesellschaft, einer Party oder einer Familienveranstaltung teilnehmen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "type": "group",
+      "label": {
+        "en": "F Activities outside your home",
+        "de": "F Aktivitäten außerhalb Ihres Zuhauses"
+      },
+      "items": [
+        {
+          "id": "q33",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "33 Stepping right outside your home",
+            "de": "33 Vor die Haustüre treten"
+          }
+        },
+        {
+          "id": "q34",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "34 Going on a necessary errand, such as a doctor’s appointment",
+            "de": "34 Eine notwendige Erledigung durchführen, z.B. einen Arzttermin"
+          }
+        },
+        {
+          "id": "q35",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "35 Going to a shop for groceries",
+            "de": "35 In ein Geschäft gehen, um Lebensmittel einzukaufen"
+          }
+        },
+        {
+          "id": "q36",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "36 Doing enjoyable leisure activities, such as going to a café, non-essential shopping etc",
+            "de": "36 Freudevollen Freizeitaktivitäten nachgehen, z.B. ein Cafébesuch, nicht-essenzielle Einkäufe usw."
+          }
+        },
+        {
+          "id": "q37",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "37 Riding as a passenger in a car for approx. 15 minutes",
+            "de": "37 Als Beifahrer:in in einem Auto mitfahren, für ca. 15 Minuten"
+          }
+        },
+        {
+          "id": "q38",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "38 Using public transport (bus or train)",
+            "de": "38 Öffentliche Verkehrsmittel benutzen (Bus oder Bahn)"
+          }
+        },
+        {
+          "id": "q39",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "39 Participating in organized leisure activities such as classes, sports etc",
+            "de": "39 An organisierten Freizeitaktivitäten wie Kursen, Sport usw. teilnehmen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g",
+      "type": "group",
+      "label": {
+        "en": "G Reactions to light and sound",
+        "de": "G Reaktionen auf Licht und Geräusche"
+      },
+      "items": [
+        {
+          "id": "q40",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "40 Staying in a room with dim lighting for approx. 1/2 hour",
+            "de": "40 Sich in einem Raum mit gedimmtem Licht für ca. ½ Stunde aufhalten"
+          }
+        },
+        {
+          "id": "q41",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "41 Staying in a room with normal lighting, without sunglasses, for approx. 1 hour",
+            "de": "41 Sich in einem Raum mit normaler Beleuchtung, ohne Sonnenbrille, für ca. 1 Stunde aufhalten"
+          }
+        },
+        {
+          "id": "q42",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "42 Staying outdoors in daylight without sunglasses for approx. 2 hours",
+            "de": "42 Sich im Freien bei Tageslicht, ohne Sonnenbrille für ca. 2 Stunden aufhalten"
+          }
+        },
+        {
+          "id": "q43",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "43 Staying in an environment with the sound of a few people in quiet conversation",
+            "de": "43 Sich in einer Umgebung mit dem Geräusch einiger Menschen, die sich leise unterhalten für ca. 1 Stunde aufhalten"
+          }
+        },
+        {
+          "id": "q44",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "44 Staying in a noisy environment, (shopping mall, café or open plan office) for approx. 1 hour",
+            "de": "44 Sich in einer lauten Umgebung (Einkaufszentrum, Café oder Großraumbüro) für ca. 1 Stunde aufhalten"
+          }
+        },
+        {
+          "id": "q45",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "45 Going to a cinema, concert etc. with high noise levels",
+            "de": "45 Kinobesuch, Konzertbesuch usw. mit hohem Lärmpegel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "type": "group",
+      "label": {
+        "en": "H Concentration",
+        "de": "H Konzentration"
+      },
+      "items": [
+        {
+          "id": "q46",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "46 Reading a short text, such as a mobile phone text message",
+            "de": "46 Lesen eines kurzen Textes, z.B. einer Textnachricht auf dem Handy"
+          }
+        },
+        {
+          "id": "q47",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "47 Reading fiction/light reading",
+            "de": "47 Lesen von Belletristik/ leichter Lektüre"
+          }
+        },
+        {
+          "id": "q48",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "48 Reading and understanding a non-fiction text, such as an official document one A4 page long",
+            "de": "48 Lesen und Verstehen eines Sachtextes, z.B. eines offiziellen Dokuments, eine A4-Seite"
+          }
+        },
+        {
+          "id": "q49",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "49 Performing simple mental arithmetic",
+            "de": "49 Einfache Kopfrechnungen durchführen"
+          }
+        },
+        {
+          "id": "q50",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "50 Writing short messages on a smartphone or tablet",
+            "de": "50 Schreiben von Kurznachrichten auf einem Smartphone oder Tablet"
+          }
+        },
+        {
+          "id": "q51",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "51 Using social media to stay in touch with others",
+            "de": "51 Soziale Medien nutzen, um mit anderen in Kontakt zu bleiben"
+          }
+        },
+        {
+          "id": "q52",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "52 Watching TV (series, news)",
+            "de": "52 Fernsehen (Serien, Nachrichten)"
+          }
+        },
+        {
+          "id": "q53",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "53 Focusing on a task for approx. 10 minutes continuously",
+            "de": "53 Sich auf eine Aufgabe für ca. 10 Minuten durchgehend fokussieren"
+          }
+        },
+        {
+          "id": "q54",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "54 Focusing on a task for approx. 2 hours continuously",
+            "de": "54 Sich auf eine Aufgabe für ca. 2 Stunden durchgehend fokussieren"
+          }
+        },
+        {
+          "id": "q55",
+          "type": "choice",
+          "layout": "scale",
+          "options": "capacity",
+          "label": {
+            "en": "55 Managing a full working day (non-physical work such as office work, classes or lectures)",
+            "de": "55 Bewältigung eines vollen Arbeitstages (nicht-körperliche Arbeit wie Büroarbeit, Unterricht oder Vorlesungen)"
+          }
+        }
+      ]
+    }
+  ]
+}

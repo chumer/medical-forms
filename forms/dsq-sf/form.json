@@ -1,0 +1,521 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "dsq-sf",
+  "version": 1,
+  "instrument": {
+    "name": "DSQ-SF",
+    "developers": "Madison Sunnquist, Stephanie Lazarus, Leonard A. Jason (DePaul University)",
+    "year": 2019,
+    "url": "https://doi.org/10.1037/rep0000285",
+    "citation": "Sunnquist M, Lazarus S, Jason LA. The development of a short form of the DePaul Symptom Questionnaire. Rehabil Psychol. 2019;64(4):453-462. doi:10.1037/rep0000285"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "DePaul Symptom Questionnaire – Short Form",
+      "citation": "DePaul Symptom Questionnaire – Short Form (DSQ-SF), English hard copy from the website of Leonard A. Jason (DePaul University); the same form as in Jason LA, Sunnquist M. Front Pediatr. 2018;6:330, Data Sheet 3.",
+      "url": "https://www.leonardjason.com/wp-content/uploads/2021/05/DSQ-SF.pdf",
+      "retrieved": "2026-12-20",
+      "source": {
+        "file": "sources/en.dsq-sf.pdf"
+      },
+      "rights": {
+        "status": "free-to-use-statement",
+        "holder": "Leonard A. Jason and colleagues, Center for Community Research, DePaul University",
+        "statement": "All instruments are free to use.",
+        "statementUrl": "https://csh.depaul.edu/academics/centers-and-institutes/ccr/myalgic-encephalomyelitis-cfs/measures",
+        "evidence": "Measures page of the Center for Community Research, DePaul University; the same statement is on the author's own measures page https://www.leonardjason.com/cfsme_measures-2/.",
+        "notes": "The same hard copy is part of Data Sheet 3 of Jason LA, Sunnquist M. The Development of the DePaul Symptom Questionnaire: Original, Expanded, Brief, and Pediatric Versions. Front Pediatr. 2018;6:330, doi:10.3389/fped.2018.00330, an open-access article under CC BY (sources/en.jason-sunnquist-2018-data-sheet-3.docx)."
+      },
+      "template": {
+        "pdf": "sources/en.dsq-sf.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "DePaul Symptom Questionnaire – Short Form (DSQ-SF). Sunnquist M, Lazarus S, Jason LA. Rehabil Psychol. 2019;64(4):453-462; Center for Community Research, DePaul University. Answers marked digitally; wording unchanged.",
+      "notes": "The official file appends the SF-36 (\"To Measure Substantial Reduction Requirement in the Case Definitions\", pages 2-4); only the DSQ-SF page is offered here. German versions are linked on the DePaul page (ResearchGate); they are not offered here."
+    }
+  },
+  "optionSets": {
+    "frequency": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "none of the time"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "a little of the time"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "about half the time"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "most of the time"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "all of the time"
+        }
+      }
+    ],
+    "severity": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "symptom not present"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "mild"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "moderate"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "severe"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "very severe"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "intro",
+      "type": "info",
+      "text": {
+        "en": "For each symptom below, please circle one number for frequency and one number for severity: Please complete the chart from left to right."
+      }
+    },
+    {
+      "id": "frequency-question",
+      "type": "info",
+      "label": {
+        "en": "Frequency"
+      },
+      "text": {
+        "en": "Throughout the past 6 months, how often have you had this symptom?\nFor each symptom listed below, circle a number from:\n0 = none of the time\n1 = a little of the time\n2 = about half the time\n3 = most of the time\n4 = all of the time"
+      }
+    },
+    {
+      "id": "severity-question",
+      "type": "info",
+      "label": {
+        "en": "Severity"
+      },
+      "text": {
+        "en": "Throughout the past 6 months, how much has this symptom bothered you?\nFor each symptom listed below, circle a number from:\n0 = symptom not present\n1 = mild\n2 = moderate\n3 = severe\n4 = very severe"
+      }
+    },
+    {
+      "id": "q1",
+      "type": "group",
+      "label": {
+        "en": "1. Fatigue/extreme tiredness"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "group",
+      "label": {
+        "en": "2. Next day soreness or fatigue after non-strenuous, everyday activities"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "group",
+      "label": {
+        "en": "3. Minimum exercise makes you physically tired"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "group",
+      "label": {
+        "en": "4. Feeling unrefreshed after you wake up in the morning"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "group",
+      "label": {
+        "en": "5. Pain or aching in your muscles"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "group",
+      "label": {
+        "en": "6. Bloating"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "group",
+      "label": {
+        "en": "7. Problems remembering things"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "type": "group",
+      "label": {
+        "en": "8. Difficulty paying attention for a long period of time"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "type": "group",
+      "label": {
+        "en": "9. Irritable bowel problems"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "group",
+      "label": {
+        "en": "10. Feeling unsteady on your feet, like you might fall"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "group",
+      "label": {
+        "en": "11. Cold limbs (e.g. arms, legs, hands)"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "group",
+      "label": {
+        "en": "12. Feeling hot or cold for no reason"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "group",
+      "label": {
+        "en": "13. Flu-like symptoms"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "group",
+      "label": {
+        "en": "14. Some smells, foods, medications, or chemicals make you feel sick"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity"
+          }
+        }
+      ]
+    }
+  ]
+}

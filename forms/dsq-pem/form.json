@@ -1,0 +1,460 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "dsq-pem",
+  "version": 1,
+  "instrument": {
+    "name": "DSQ-PEM",
+    "developers": "Joseph Cotler, Carly Holtzman, Catherine Dudun, Leonard A. Jason (DePaul University)",
+    "year": 2018,
+    "url": "https://doi.org/10.3390/diagnostics8030066",
+    "citation": "Cotler J, Holtzman C, Dudun C, Jason LA. A Brief Questionnaire to Assess Post-Exertional Malaise. Diagnostics. 2018;8(3):66. doi:10.3390/diagnostics8030066"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "DSQ-PEM",
+      "citation": "Cotler J, Holtzman C, Dudun C, Jason LA. A Brief Questionnaire to Assess Post-Exertional Malaise. Diagnostics. 2018;8(3):66, Appendix A.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6165517/",
+      "retrieved": "2026-12-18",
+      "source": {
+        "file": "sources/en.cotler2018.html",
+        "section": {
+          "from": "For each symptom below, please circle one number",
+          "to": "DSQ-PEM Scoring"
+        }
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Cotler J, Holtzman C, Dudun C, Jason LA",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "notes": "DePaul University (Center for Community Research) also states: 'All instruments are free to use.' https://csh.depaul.edu/academics/centers-and-institutes/ccr/myalgic-encephalomyelitis-cfs/measures"
+      },
+      "attribution": "DSQ-PEM: Cotler J, Holtzman C, Dudun C, Jason LA. Diagnostics 2018;8(3):66, doi:10.3390/diagnostics8030066, CC BY 4.0. Presented as a digital form; wording unchanged."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "DSQ-PEM",
+      "translators": "Charlotte Kuczyk, Mariel Nöhre, Christoph Herrmann-Lingen, Maike Stolz, Christian Krauth, Elmar Brähler, Leonard A. Jason, Martina de Zwaan",
+      "citation": "Kuczyk C, Nöhre M, Herrmann-Lingen C, Stolz M, Krauth C, et al. Reliability and validity of the German version of the DePaul Symptom Questionnaire Post-Exertional Malaise (DSQ-PEM). Front. Psychiatry. 2025;16:1647040, Supplementary File 1.",
+      "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2025.1647040/full#supplementary-material",
+      "retrieved": "2026-12-18",
+      "source": {
+        "file": "sources/de.kuczyk2025-supplementary-file-1.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Kuczyk C et al.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "notes": "Supplementary File 1 (DOCX) of an article published under CC BY 4.0."
+      },
+      "template": {
+        "pdf": "template.de.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "Deutsche Version des DSQ-PEM: Kuczyk C et al. Front. Psychiatry 2025, doi:10.3389/fpsyt.2025.1647040, CC BY 4.0; Original: Cotler J et al. 2018, doi:10.3390/diagnostics8030066. Änderungen: als PDF gesetzt (LibreOffice), Antworten digital markiert; Wortlaut unverändert.",
+      "notes": "Source and template are a LibreOffice PDF rendering of the original DOCX (sources/de.kuczyk2025-supplementary-file-1.docx). The last question ('Wurde bei Ihnen ein Post-COVID-Syndrom diagnostiziert?') is on the German form only; it is not part of the original DSQ-PEM (Cotler et al. 2018)."
+    }
+  },
+  "optionSets": {
+    "frequency": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "none of the time",
+          "de": "nie"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "a little of the time",
+          "de": "manchmal"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "about half the time",
+          "de": "etwa die Hälfte der Zeit"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "most of the time",
+          "de": "meistens"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "all of the time",
+          "de": "immer"
+        }
+      }
+    ],
+    "severity": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "symptom not present",
+          "de": "Symptom nicht vorhanden"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "mild",
+          "de": "leicht"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "moderate",
+          "de": "mittel"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "severe",
+          "de": "stark"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "very severe",
+          "de": "sehr stark"
+        }
+      }
+    ],
+    "yesno": [
+      {
+        "value": "yes",
+        "label": {
+          "en": "Yes",
+          "de": "ja"
+        }
+      },
+      {
+        "value": "no",
+        "label": {
+          "en": "No",
+          "de": "nein"
+        }
+      }
+    ],
+    "duration": [
+      {
+        "value": "lt1",
+        "label": {
+          "en": "< 1 h",
+          "de": "< 1 Stunde"
+        }
+      },
+      {
+        "value": "2-3",
+        "label": {
+          "en": "2–3 h",
+          "de": "2-3 Stunden"
+        }
+      },
+      {
+        "value": "4-10",
+        "label": {
+          "en": "4–10 h",
+          "de": "4-10 Stunden"
+        }
+      },
+      {
+        "value": "11-13",
+        "label": {
+          "en": "11–13 h",
+          "de": "11-13 Stunden"
+        }
+      },
+      {
+        "value": "14-23",
+        "label": {
+          "en": "14–23 h",
+          "de": "14-23 Stunden"
+        }
+      },
+      {
+        "value": "24plus",
+        "label": {
+          "en": "≥ 24 h",
+          "de": ">24 Stunden"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "intro",
+      "type": "info",
+      "text": {
+        "en": "For each symptom below, please circle one number for frequency and one number for severity: Please complete the chart from left to right.",
+        "de": "Markieren Sie bitte jedes der nachstehend aufgeführten Symptome. Füllen Sie bitte die Tabelle von links nach rechts aus. Bitte machen Sie in jeder Zeile zwei Kreuze."
+      }
+    },
+    {
+      "id": "frequency-question",
+      "type": "info",
+      "label": {
+        "en": "Frequency",
+        "de": "Häufigkeit"
+      },
+      "text": {
+        "en": "Throughout the past 6 months, how often have you had this symptom?\nFor each symptom listed below, circle a number from:\n0 = none of the time\n1 = a little of the time\n2 = about half the time\n3 = most of the time\n4 = all of the time",
+        "de": "Wie häufig hatten Sie dieses Symptom in den vergangenen sechs Monaten?"
+      }
+    },
+    {
+      "id": "severity-question",
+      "type": "info",
+      "label": {
+        "en": "Severity",
+        "de": "Schweregrad"
+      },
+      "text": {
+        "en": "Throughout the past 6 months, how much has this symptom bothered you?\nFor each symptom listed below, circle a number from:\n0 = symptom not present\n1 = mild\n2 = moderate\n3 = severe\n4 = very severe",
+        "de": "Wie stark hat Sie dieses Symptom in den vergangenen sechs Monaten beeinträchtigt?"
+      }
+    },
+    {
+      "id": "q1",
+      "type": "group",
+      "label": {
+        "en": "1. Dead, heavy feeling after starting to exercise",
+        "de": "Schweres, erschlagendes Gefühl nach Beginn körperlicher Betätigung"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency",
+            "de": "Häufigkeit"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity",
+            "de": "Schweregrad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "group",
+      "label": {
+        "en": "2. Next day soreness or fatigue after non-strenuous, everyday activities",
+        "de": "Schmerzen oder Erschöpfung am Tag nach nicht anstrengenden alltäglichen Aktivitäten"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency",
+            "de": "Häufigkeit"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity",
+            "de": "Schweregrad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "group",
+      "label": {
+        "en": "3. Mentally tired after the slightest effort",
+        "de": "Geistig ermüdet nach geringster Anstrengung"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency",
+            "de": "Häufigkeit"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity",
+            "de": "Schweregrad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "group",
+      "label": {
+        "en": "4. Minimum exercise makes you physically tired",
+        "de": "Körperliche Erschöpfung nach minimaler Bewegung"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency",
+            "de": "Häufigkeit"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity",
+            "de": "Schweregrad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "group",
+      "label": {
+        "en": "5. Physically drained or sick after mild activity",
+        "de": "Körperlich ausgelaugt oder krank nach leichter Aktivität"
+      },
+      "items": [
+        {
+          "id": "frequency",
+          "type": "choice",
+          "layout": "row",
+          "options": "frequency",
+          "label": {
+            "en": "Frequency",
+            "de": "Häufigkeit"
+          }
+        },
+        {
+          "id": "severity",
+          "type": "choice",
+          "layout": "row",
+          "options": "severity",
+          "label": {
+            "en": "Severity",
+            "de": "Schweregrad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "type": "info",
+      "text": {
+        "en": "For each question below, choose the answer which best describes your PEM symptoms.",
+        "de": "Wählen Sie bitte für jede der nachstehenden Fragen diejenige Antwort aus, die Ihren Zustand am besten beschreibt."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "layout": "row",
+      "options": "yesno",
+      "label": {
+        "en": "6. If you were to become exhausted after actively participating in extracurricular activities, sports, or outings with friends, would you recover within an hour or two after the activity ended?",
+        "de": "Wenn Sie nach der aktiven Teilnahme an Freizeitaktivitäten, Sport oder Ausflügen mit Freunden erschöpft sind, würden Sie sich innerhalb von 1-2 Stunden nach Ende der Aktivität erholen"
+      }
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "layout": "row",
+      "options": "yesno",
+      "label": {
+        "en": "7. Do you experience a worsening of your fatigue/energy related illness after engaging in minimal physical effort?",
+        "de": "Nehmen Sie eine Zunahme Ihrer Erschöpfung /Ihres Energiemangels nach geringster körperlicher Anstrengung wahr?"
+      }
+    },
+    {
+      "id": "q8",
+      "type": "choice",
+      "layout": "row",
+      "options": "yesno",
+      "label": {
+        "en": "8. Do you experience a worsening of your fatigue/energy related illness after engaging in mental effort?",
+        "de": "Nehmen Sie eine Zunahme Ihrer Erschöpfung /Ihres Energiemangels nach geringster geistiger Anstrengung wahr?"
+      }
+    },
+    {
+      "id": "q9",
+      "type": "choice",
+      "layout": "row",
+      "options": "duration",
+      "label": {
+        "en": "9. If you feel worse after activities, how long does this last?",
+        "de": "Wenn Sie sich nach Aktivitäten schlechter fühlen, wie lange dauert das an?"
+      }
+    },
+    {
+      "id": "q10",
+      "type": "choice",
+      "layout": "row",
+      "options": "yesno",
+      "label": {
+        "en": "10. If you do not exercise, is it because exercise makes your symptoms worse?",
+        "de": "Vermeiden Sie körperliche Betätigung, weil diese Ihre Symptome verschlechtert?"
+      }
+    },
+    {
+      "id": "post-covid",
+      "type": "choice",
+      "layout": "row",
+      "options": "yesno",
+      "only": [
+        "de"
+      ],
+      "label": {
+        "de": "Wurde bei Ihnen ein Post-COVID-Syndrom diagnostiziert?"
+      }
+    }
+  ]
+}

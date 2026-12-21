@@ -1,0 +1,2369 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "mbsq",
+  "version": 1,
+  "instrument": {
+    "name": "MBSQ",
+    "developers": "K. Wiehler, J. Paulick, R. Pricoco, A. Leone, D.B.R. Hattesohl, L. Fröhlich, C. Scheibenbogen, U. Behrends (Technical University of Munich, Klinikum rechts der Isar; Charité – Universitätsmedizin Berlin)",
+    "year": 2023,
+    "url": "https://doi.org/10.1007/s00431-023-05351-z",
+    "citation": "Peo LC, Wiehler K, Paulick J, et al. Pediatric and adult patients with ME/CFS following COVID-19: A structured approach to diagnosis using the Munich Berlin Symptom Questionnaire (MBSQ). Eur J Pediatr. 2024;183(3):1265-1276. doi:10.1007/s00431-023-05351-z"
+  },
+  "editions": {
+    "en": {
+      "kind": "translation",
+      "title": "Munich Berlin Symptom Questionnaire (MBSQ) – Questionnaire for Adults",
+      "citation": "MBSQ questionnaire adults, English, version 2021-07-29 (v5). Supplementary file 1 of Peo et al., Eur J Pediatr 2024.",
+      "url": "https://link.springer.com/article/10.1007/s00431-023-05351-z#Sec17",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/en.mbsq-esm1.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "K. Wiehler, J. Paulick, R. Pricoco, A. Leone, D.B.R. Hattesohl, L. Fröhlich, C. Scheibenbogen, U. Behrends (Technical University of Munich; Charité – Universitätsmedizin Berlin)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "Published as supplementary material of an open-access article under CC BY 4.0 (Peo et al., Eur J Pediatr 2024, doi:10.1007/s00431-023-05351-z; Europe PMC PMC10951047 lists the licence as CC BY).",
+        "notes": "The forms are supplementary files of an article published under CC BY 4.0; they carry a © mark next to the authors' names."
+      },
+      "template": {
+        "pdf": "sources/en.mbsq-esm1.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "MBSQ – Questionnaire for Adults (English, 2021-07-29), © K. Wiehler, J. Paulick, R. Pricoco, A. Leone, D.B.R. Hattesohl, L. Fröhlich, C. Scheibenbogen, U. Behrends; from Peo et al., Eur J Pediatr 2024, doi:10.1007/s00431-023-05351-z, CC BY 4.0. Changes: questionnaire pages only, answers marked digitally; wording unchanged.",
+      "notes": "The English version (2021) is older than the German one (2022) and differs in items 3-5 (questions with Yes/No instead of statements). For item 4 'Yes' means the opposite of the German 'Trifft zu.'; answers are stored by meaning. Only the questionnaire for adults (pages 1-2) is used; scoring sheets and the children's version are not included."
+    },
+    "de": {
+      "kind": "original",
+      "title": "Munich Berlin Symptom Questionnaire (MBSQ) – Ärztlicher Anamnesebogen für Erwachsene bei Verdacht auf Myalgische Enzephalomyelitis / Chronisches Fatigue-Syndrom (ME/CFS)",
+      "citation": "MBSQ Fragebogen Erwachsene, Deutsch, Version 27.10.2022 (v5). Supplementary file 2 of Peo et al., Eur J Pediatr 2024.",
+      "url": "https://link.springer.com/article/10.1007/s00431-023-05351-z#Sec17",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/de.mbsq-esm2.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "K. Wiehler, J. Paulick, R. Pricoco, A. Leone, D.B.R. Hattesohl, L. Fröhlich, C. Scheibenbogen, U. Behrends (Technical University of Munich; Charité – Universitätsmedizin Berlin)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "Published as supplementary material of an open-access article under CC BY 4.0 (Peo et al., Eur J Pediatr 2024, doi:10.1007/s00431-023-05351-z; Europe PMC PMC10951047 lists the licence as CC BY).",
+        "notes": "The forms are supplementary files of an article published under CC BY 4.0; they carry a © mark next to the authors' names."
+      },
+      "template": {
+        "pdf": "sources/de.mbsq-esm2.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "MBSQ – Ärztlicher Anamnesebogen für Erwachsene (Deutsch, 27.10.2022), © K. Wiehler, J. Paulick, R. Pricoco, A. Leone, D.B.R. Hattesohl, L. Fröhlich, C. Scheibenbogen, U. Behrends; aus Peo et al., Eur J Pediatr 2024, doi:10.1007/s00431-023-05351-z, CC BY 4.0. Änderungen: nur Fragebogenseiten, Antworten digital markiert; Wortlaut unverändert.",
+      "notes": "Only the questionnaire for adults (pages 1-2) is used; scoring sheets and the children's version are not included."
+    }
+  },
+  "optionSets": {
+    "frequency": [
+      {
+        "value": "0",
+        "label": "0",
+        "description": {
+          "en": "Not present",
+          "de": "Liegt nicht vor"
+        }
+      },
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "sometimes",
+          "de": "manchmal"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "about ½ of the time",
+          "de": "etwa ½ der Zeit"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "most of the time",
+          "de": "meistens"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "always",
+          "de": "immer"
+        }
+      }
+    ],
+    "severity": [
+      {
+        "value": "1",
+        "label": "1",
+        "description": {
+          "en": "mild",
+          "de": "mild"
+        }
+      },
+      {
+        "value": "2",
+        "label": "2",
+        "description": {
+          "en": "moderate",
+          "de": "moderat"
+        }
+      },
+      {
+        "value": "3",
+        "label": "3",
+        "description": {
+          "en": "severe",
+          "de": "schwer"
+        }
+      },
+      {
+        "value": "4",
+        "label": "4",
+        "description": {
+          "en": "very severe",
+          "de": "sehr schwer"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "intro",
+      "type": "info",
+      "text": {
+        "en": "This questionnaire has to be used in a medical interview. Open questions and comprehensive problems should be clarified in a medical visit. The physician’s evaluation of this questionnaire has to be based on the supplementary scoring sheet for adults. ME/CFS is a clinical diagnosis. The diagnosis cannot be established without appropriate differential diagnostics.",
+        "de": "Dieser Bogen stellt die Grundlage für ein ärztliches Gespräch dar. Offene Punkte oder Verständnisprobleme müssen im ärztlichen Gespräch geklärt werden. Die ärztliche Beurteilung erfolgt anhand des Auswertungsbogens für Erwachsene. ME/CFS ist eine klinische Diagnose. Die Diagnosestellung erfordert zusätzlich zu dieser Erhebung eine angemessene Differenzialdiagnostik."
+      }
+    },
+    {
+      "id": "period",
+      "type": "info",
+      "text": {
+        "en": "During the last 6 months",
+        "de": "Während der letzten 6 Monate"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "group",
+      "label": {
+        "en": "I Fatigue/ Daily Function",
+        "de": "I Fatigue"
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "group",
+          "label": {
+            "en": "1 Fatigue (exhaustion, tiredness)",
+            "de": "1 Fatigue (Erschöpfung, Abgeschlagenheit, Schlappheit, Schwäche, Mangel an Energie)"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s1.q1.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "group",
+          "label": {
+            "en": "2 Limitations in daily life",
+            "de": "2 (Leistungs-)Einschränkungen im Alltag"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s1.q2.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "if-fatigue",
+          "type": "info",
+          "text": {
+            "de": "Falls Fatigue vorliegt:"
+          },
+          "when": {
+            "field": "s1.q1.frequency",
+            "in": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        {
+          "id": "q3",
+          "type": "choice",
+          "layout": "row",
+          "when": {
+            "field": "s1.q1.frequency",
+            "in": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "label": {
+            "en": "3 If fatigue is present, is it of new or definite onset (not lifelong)?",
+            "de": "3 Die Fatigue hat zu einem neuen oder bestimmten Zeitpunkt begonnen (nicht lebenslang)."
+          },
+          "options": [
+            {
+              "value": "new-onset",
+              "label": {
+                "en": "Yes",
+                "de": "Trifft zu."
+              }
+            },
+            {
+              "value": "lifelong",
+              "label": {
+                "en": "No",
+                "de": "Trifft nicht zu."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "choice",
+          "layout": "row",
+          "when": {
+            "field": "s1.q1.frequency",
+            "in": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "label": {
+            "en": "4 If fatigue is present, is it the result of ongoing, excessive exertion?",
+            "de": "4 Die Fatigue ist nicht Folge von anhaltender, exzessiver Belastung."
+          },
+          "options": [
+            {
+              "value": "not-exertion",
+              "label": {
+                "en": "No",
+                "de": "Trifft zu."
+              }
+            },
+            {
+              "value": "exertion",
+              "label": {
+                "en": "Yes",
+                "de": "Trifft nicht zu."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "choice",
+          "layout": "row",
+          "when": {
+            "field": "s1.q1.frequency",
+            "in": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "label": {
+            "en": "5 If fatigue is present, is it alleviated by rest?",
+            "de": "5 Die Fatigue bessert sich erheblich durch Ausruhen."
+          },
+          "options": [
+            {
+              "value": "rest-helps",
+              "label": {
+                "en": "Yes",
+                "de": "Trifft zu."
+              }
+            },
+            {
+              "value": "rest-no",
+              "label": {
+                "en": "No",
+                "de": "Trifft nicht zu."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "group",
+      "label": {
+        "en": "II Post-Exertional Symptoms",
+        "de": "II Belastungsintoleranz / belastungsinduzierte Symptomverschlechterung"
+      },
+      "items": [
+        {
+          "id": "q6",
+          "type": "group",
+          "label": {
+            "en": "6 Loss of physical or mental stamina",
+            "de": "6 Vermindertes geistiges oder körperliches Durchhaltevermögen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s2.q6.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q7",
+          "type": "group",
+          "label": {
+            "en": "7 Increased symptoms after mild daily activities",
+            "de": "7 Vermehrte Beschwerden nach alltäglichen Aktivitäten (körperlicher, geistiger oder emotionaler Art)"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s2.q7.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "if-pem",
+          "type": "info",
+          "text": {
+            "de": "Falls Belastungsintoleranz vorliegt:"
+          },
+          "when": {
+            "any": [
+              {
+                "field": "s2.q6.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s2.q7.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "q8",
+          "type": "choice",
+          "layout": "row",
+          "when": {
+            "any": [
+              {
+                "field": "s2.q6.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s2.q7.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            ]
+          },
+          "label": {
+            "en": "8 If post-exertional symptoms are present, how long does it take after mild daily activities until the increased symptoms have subsided?",
+            "de": "8 Wie lange dauert es nach alltäglichen Aktivitäten bis die vermehrten Beschwerden wieder abgeklungen sind?"
+          },
+          "options": [
+            {
+              "value": "lt1",
+              "label": {
+                "en": "≤ 1 h",
+                "de": "≤ 1 Std."
+              }
+            },
+            {
+              "value": "2-3",
+              "label": {
+                "en": "2-3 h",
+                "de": "2-3 Std."
+              }
+            },
+            {
+              "value": "4-10",
+              "label": {
+                "en": "4-10 h",
+                "de": "4-10 Std."
+              }
+            },
+            {
+              "value": "11-13",
+              "label": {
+                "en": "11-13 h",
+                "de": "11-13 Std."
+              }
+            },
+            {
+              "value": "14-23",
+              "label": {
+                "en": "14-23 h",
+                "de": "14-23 Std."
+              }
+            },
+            {
+              "value": "24plus",
+              "label": {
+                "en": "≥ 24 h",
+                "de": "≥ 24 Std."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q9",
+          "type": "group",
+          "label": {
+            "en": "9 If post-exertional symptoms are present, which three mild daily activities lead to a worsening of the symptoms?",
+            "de": "9 Welche drei alltäglichen Aktivitäten führen zu vermehrten Beschwerden?"
+          },
+          "when": {
+            "any": [
+              {
+                "field": "s2.q6.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s2.q7.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "t1",
+              "type": "text",
+              "label": "1",
+              "optional": true
+            },
+            {
+              "id": "t2",
+              "type": "text",
+              "label": "2",
+              "optional": true
+            },
+            {
+              "id": "t3",
+              "type": "text",
+              "label": "3",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "group",
+          "label": {
+            "en": "10 If post-exertional symptoms are present, which three symptoms worsen after mild daily activities?",
+            "de": "10 Welche drei Symptome verschlechtern sich nach alltäglichen Aktivitäten?"
+          },
+          "when": {
+            "any": [
+              {
+                "field": "s2.q6.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s2.q7.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "t1",
+              "type": "text",
+              "label": "1",
+              "optional": true
+            },
+            {
+              "id": "t2",
+              "type": "text",
+              "label": "2",
+              "optional": true
+            },
+            {
+              "id": "t3",
+              "type": "text",
+              "label": "3",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "group",
+      "label": {
+        "en": "III Sleep",
+        "de": "III Schlaf"
+      },
+      "items": [
+        {
+          "id": "q11",
+          "type": "group",
+          "label": {
+            "en": "11 Unrefreshing sleep",
+            "de": "11 Unerholsamer Schlaf"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s3.q11.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "group",
+          "label": {
+            "en": "12 Unusually much sleep during the day",
+            "de": "12 Ungewöhnlich viel Schlaf tagsüber"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s3.q12.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "group",
+          "label": {
+            "en": "13 Problems falling asleep",
+            "de": "13 Einschlafprobleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s3.q13.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "group",
+          "label": {
+            "en": "14 Problems sleeping through",
+            "de": "14 Durchschlafprobleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s3.q14.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "group",
+          "label": {
+            "en": "15 Day / night reversal",
+            "de": "15 Verschobener Tag-Nacht-Rhythmus"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s3.q15.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "group",
+      "label": {
+        "en": "IV Pain",
+        "de": "IV Schmerzen"
+      },
+      "items": [
+        {
+          "id": "q16",
+          "type": "group",
+          "label": {
+            "en": "16 Myofascial pain (can include achy and sore muscles)",
+            "de": "16 Muskelschmerzen, muskelkaterartiges Gefühl"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s4.q16.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "group",
+          "label": {
+            "en": "17 Joint pain without swelling or redness",
+            "de": "17 Gelenkschmerzen ohne Schwellung oder Rötung"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s4.q17.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "group",
+          "label": {
+            "en": "18 Headaches",
+            "de": "18 Kopfschmerzen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s4.q18.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "group",
+      "label": {
+        "en": "V Neurocognitive Manifestations",
+        "de": "V Neurokognitive Manifestationen"
+      },
+      "items": [
+        {
+          "id": "q19",
+          "type": "group",
+          "label": {
+            "en": "19 Confusion",
+            "de": "19 Verwirrung"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q19.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "group",
+          "label": {
+            "en": "20 Slowness of thought",
+            "de": "20 Verlangsamtes Denken"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q20.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "group",
+          "label": {
+            "en": "21 Concentration problems",
+            "de": "21 Konzentrationsprobleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q21.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "group",
+          "label": {
+            "en": "22 Short-term memory problems",
+            "de": "22 Probleme mit dem Kurzzeitgedächtnis"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q22.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "group",
+          "label": {
+            "en": "23 Orientation problems",
+            "de": "23 Orientierungsprobleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q23.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "group",
+          "label": {
+            "en": "24 Comprehension problems / attention problems",
+            "de": "24 Verständnisprobleme / Aufmerksamkeitsprobleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q24.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "group",
+          "label": {
+            "en": "25 Word-finding problems",
+            "de": "25 Wortfindungsstörungen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q25.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "choice",
+          "layout": "row",
+          "when": {
+            "any": [
+              {
+                "field": "s5.q20.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s5.q21.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s5.q22.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s5.q23.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s5.q24.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "field": "s5.q25.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            ]
+          },
+          "label": {
+            "en": "26 If cognitive symptoms (V.20-25) are present, do they worsen due to effort, upright body position, stress or time pressure?",
+            "de": "26 Falls kognitive Beschwerden (V.20-25) vorliegen, verschlechtern sich diese durch Anstrengung, anhaltende aufrechte Position, Stress oder Zeitdruck?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "de": "Ja"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "de": "Nein"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "group",
+          "label": {
+            "en": "27 Perceptual and sensory disturbances, e.g., blurred vision",
+            "de": "27 Wahrnehmungs-, Empfindungs- und/oder Sinnesstörungen (z.B. verschwommenes Sehen)"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q27.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q28",
+          "type": "group",
+          "label": {
+            "en": "28 Coordination problems",
+            "de": "28 Koordinationsschwierigkeiten"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q28.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q29",
+          "type": "group",
+          "label": {
+            "en": "29 Muscle twitches",
+            "de": "29 Muskelzuckungen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q29.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q30",
+          "type": "group",
+          "label": {
+            "en": "30 Muscle weakness",
+            "de": "30 Muskelschwäche"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q30.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q31",
+          "type": "group",
+          "label": {
+            "en": "31 Overload phenomena - hypersensitivity to (bright) light",
+            "de": "31 Lichtempfindlichkeit"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q31.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q32",
+          "type": "group",
+          "label": {
+            "en": "32 Overload phenomena - hypersensitivity to noise",
+            "de": "32 Geräuschempfindlichkeit"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q32.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q33",
+          "type": "group",
+          "label": {
+            "en": "33 Overload phenomena - hypersensitivity to touch",
+            "de": "33 Berührungsempfindlichkeit"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q33.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q34",
+          "type": "group",
+          "label": {
+            "en": "34 Overload phenomena – emotional overload",
+            "de": "34 Überlastung durch positive und / oder negative Emotionen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s5.q34.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "group",
+      "label": {
+        "en": "VI Autonomic Manifestations",
+        "de": "VI Autonome Manifestationen"
+      },
+      "items": [
+        {
+          "id": "q35",
+          "type": "group",
+          "label": {
+            "en": "35 Dizziness",
+            "de": "35 Schwindel / Benommenheit"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q35.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q36",
+          "type": "group",
+          "label": {
+            "en": "36 Palpitations with or without cardiac arrhythmias",
+            "de": "36 Herzklopfen / Herzrasen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q36.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q37",
+          "type": "group",
+          "label": {
+            "en": "37 Circulatory problems when getting up",
+            "de": "37 Kreislaufprobleme beim Aufrichten"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q37.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q38",
+          "type": "group",
+          "label": {
+            "en": "38 Circulatory problems in an upright posture",
+            "de": "38 Kreislaufprobleme in aufrechter Position"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q38.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q39",
+          "type": "group",
+          "label": {
+            "en": "39 Unusual paleness",
+            "de": "39 Ungewohnte Blässe"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q39.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q40",
+          "type": "group",
+          "label": {
+            "en": "40 Bladder problems",
+            "de": "40 Blasenprobleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q40.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q41",
+          "type": "group",
+          "label": {
+            "en": "41 Gastrointestinal problems",
+            "de": "41 Magen-Darm-Probleme"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q41.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q42",
+          "type": "group",
+          "label": {
+            "en": "42 Exertional shortness of breath",
+            "de": "42 Belastungsabhängige Atembeschwerden"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s6.q42.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "type": "group",
+      "label": {
+        "en": "VII Neuroendocrine Manifestations",
+        "de": "VII Neuroendokrine Manifestationen"
+      },
+      "items": [
+        {
+          "id": "q43",
+          "type": "group",
+          "label": {
+            "en": "43 Loss of thermostatic stability (e.g., subnormal body temperature, and marked diurnal fluctuation, sweating episodes, feelings of feverishness, cold limbs)",
+            "de": "43 Temperaturregulationsstörung (z.B. erniedrigte Temperatur, Temperaturschwankungen, Schwitzen, fiebriges Gefühl, kalte Hände / Füße)"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s7.q43.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q44",
+          "type": "group",
+          "label": {
+            "en": "44 Intolerance of extremes hot and cold",
+            "de": "44 Unverträglichkeit von extremer Hitze / Kälte"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s7.q44.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q45",
+          "type": "group",
+          "label": {
+            "en": "45 Marked weight change with loss of appetite or abnormal appetite",
+            "de": "45 Gewichtsveränderung bei Appetitveränderung"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s7.q45.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q46",
+          "type": "group",
+          "label": {
+            "en": "46 Worsening of symptoms with stress",
+            "de": "46 Symptomverschlechterung bei Stress"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s7.q46.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "type": "group",
+      "label": {
+        "en": "VIII Immunologic Manifestations",
+        "de": "VIII Immunologische Manifestationen"
+      },
+      "items": [
+        {
+          "id": "q47",
+          "type": "group",
+          "label": {
+            "en": "47 Flu-like symptoms / general malaise",
+            "de": "47 Grippiges Gefühl / generelles Krankheitsgefühl"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s8.q47.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q48",
+          "type": "group",
+          "label": {
+            "en": "48 Painful / sensitive lymph nodes",
+            "de": "48 Schmerzhafte / empfindliche Lymphknoten"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s8.q48.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q49",
+          "type": "group",
+          "label": {
+            "en": "49 Recurrent sore throat",
+            "de": "49 Wiederkehrende Halsschmerzen"
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s8.q49.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "q50",
+          "type": "group",
+          "label": {
+            "en": "50 New sensitivities to food, medication or chemicals etc.",
+            "de": "50 Neue Empfindlichkeit gegenüber Lebensmitteln, Medikamenten, Chemikalien, etc."
+          },
+          "items": [
+            {
+              "id": "frequency",
+              "type": "choice",
+              "layout": "row",
+              "options": "frequency",
+              "label": {
+                "en": "Frequency",
+                "de": "Häufigkeit"
+              }
+            },
+            {
+              "id": "severity",
+              "type": "choice",
+              "layout": "row",
+              "options": "severity",
+              "label": {
+                "en": "Severity",
+                "de": "Schwere"
+              },
+              "when": {
+                "field": "s8.q50.frequency",
+                "in": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "type": "group",
+      "label": {
+        "en": "Further Questions About the Symptom Course",
+        "de": "Hauptsymptome"
+      },
+      "items": [
+        {
+          "id": "symptoms",
+          "type": "group",
+          "label": {
+            "en": "If there are any symptoms, what are the three main symptoms of this questionnaire?",
+            "de": "Falls bei Ihnen mehr als drei der genannten Symptome vorliegen, welche stehen im Vordergrund?"
+          },
+          "items": [
+            {
+              "id": "t1",
+              "type": "text",
+              "label": "1",
+              "optional": true
+            },
+            {
+              "id": "t2",
+              "type": "text",
+              "label": "2",
+              "optional": true
+            },
+            {
+              "id": "t3",
+              "type": "text",
+              "label": "3",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duration",
+      "type": "number",
+      "optional": true,
+      "min": 0,
+      "label": {
+        "en": "Completion time",
+        "de": "Ausfülldauer"
+      },
+      "unit": "min"
+    }
+  ]
+}

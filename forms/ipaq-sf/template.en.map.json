@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/template-map.schema.json",
+  "pages": 3,
+  "keepPages": [1, 2],
+  "fontSize": 10,
+  "fields": {
+    "meta.stamp": {
+      "kind": "text",
+      "page": 1,
+      "rect": [72.0, 24.0, 540.0, 62.0],
+      "fontSize": 8
+    },
+    "q1.days": {
+      "kind": "text",
+      "page": 1,
+      "rect": [108.0, 310.2, 141.3, 322.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q2.hours": {
+      "kind": "text",
+      "page": 1,
+      "rect": [108.0, 416.2, 141.3, 428.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q2.minutes": {
+      "kind": "text",
+      "page": 1,
+      "rect": [108.0, 436.8, 141.3, 449.2],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q3.days": {
+      "kind": "text",
+      "page": 1,
+      "rect": [108.0, 646.1, 141.3, 658.5],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q4.hours": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 112.6, 141.3, 124.9],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q4.minutes": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 133.2, 141.3, 145.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q5.days": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 305.6, 141.3, 318.0],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q6.hours": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 402.4, 141.3, 414.8],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q6.minutes": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 423.0, 141.3, 435.4],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q7.hours": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 591.1, 141.3, 603.5],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q7.minutes": {
+      "kind": "text",
+      "page": 2,
+      "rect": [108.0, 611.7, 141.3, 624.1],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q1.none": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "none": {"page": 1, "rect": [114.1, 338.0, 128.1, 352.0]}
+      }
+    },
+    "q2.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 1, "rect": [114.1, 468.8, 128.1, 482.8]}
+      }
+    },
+    "q3.none": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "none": {"page": 1, "rect": [114.1, 673.8, 128.1, 687.8]}
+      }
+    },
+    "q4.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 2, "rect": [114.1, 165.2, 128.1, 179.2]}
+      }
+    },
+    "q5.none": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "none": {"page": 2, "rect": [114.1, 333.4, 128.1, 347.4]}
+      }
+    },
+    "q6.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 2, "rect": [114.1, 455.0, 128.1, 469.0]}
+      }
+    },
+    "q7.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 2, "rect": [114.1, 643.5, 128.1, 657.5]}
+      }
+    }
+  }
+}

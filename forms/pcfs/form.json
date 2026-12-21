@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/form.schema.json",
+  "id": "pcfs",
+  "version": 1,
+  "instrument": {
+    "name": "PCFS",
+    "developers": "Frederikus A. Klok, Gudula J.A.M. Boon, Stefano Barco, Matthias Endres, J.J. Miranda Geelhoed, Samuel Knauss, Spencer A. Rezek, Martijn A. Spruit, Jörg Vehreschild, Bob Siegerink",
+    "year": 2020,
+    "url": "https://doi.org/10.1183/13993003.01494-2020",
+    "citation": "Klok FA, Boon GJAM, Barco S, et al. The Post-COVID-19 Functional Status scale: a tool to measure functional status over time after COVID-19. Eur Respir J. 2020;56(1):2001494. doi:10.1183/13993003.01494-2020"
+  },
+  "editions": {
+    "en": {
+      "kind": "original",
+      "title": "Post-COVID-19 Functional Status Scale",
+      "citation": "Self-report methods – Post-COVID-19 Functional Status Scale, version 2, July 2020, Table 2. OSF project qgpdv.",
+      "url": "https://osf.io/qgpdv/",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/en.pcfs-self-report-v2-20200710.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Klok FA, Boon GJAM, Barco S, Endres M, Geelhoed JJM, Knauss S, Rezek SA, Spruit MA, Vehreschild J, Siegerink B (PCFS project)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "OSF project qgpdv is licensed CC-By Attribution 4.0 International; its home page states 'Go ahead, the scale is free to use (CC-BY).' (https://osf.io/qgpdv/)"
+      },
+      "template": {
+        "pdf": "sources/en.pcfs-self-report-v2-20200710.pdf",
+        "map": "template.en.map.json"
+      },
+      "attribution": "PCFS scale, self-report version 2 (July 2020), Klok FA et al., Eur Respir J 2020, doi:10.1183/13993003.01494-2020; osf.io/qgpdv, CC BY 4.0. Changes: questionnaire page only, answer marked digitally; wording unchanged."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "Post-COVID-19-Skala des funktionellen Status",
+      "translators": "Robert Kreuzpointner, Spencer Rezek",
+      "citation": "PCFS scale self report methods German 20200426 (translation: Robert Kreuzpointner, Spencer Rezek), Tabelle 2. OSF project qgpdv.",
+      "url": "https://osf.io/qgpdv/",
+      "retrieved": "2026-12-19",
+      "source": {
+        "file": "sources/de.pcfs-self-report-german-20200426.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Klok FA, Boon GJAM, Barco S, Endres M, Geelhoed JJM, Knauss S, Rezek SA, Spruit MA, Vehreschild J, Siegerink B (PCFS project)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "OSF project qgpdv is licensed CC-By Attribution 4.0 International; its home page states 'Go ahead, the scale is free to use (CC-BY).' (https://osf.io/qgpdv/)"
+      },
+      "template": {
+        "pdf": "sources/de.pcfs-self-report-german-20200426.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "PCFS-Skala, deutsche Selbstbericht-Version (26.04.2020; R. Kreuzpointner, S. Rezek), Original: Klok FA et al., Eur Respir J 2020, doi:10.1183/13993003.01494-2020; osf.io/qgpdv, CC BY 4.0. Änderungen: nur Fragebogenseite, Antwort digital markiert; Wortlaut unverändert.",
+      "notes": "The German translation (April 2020) predates English version 2 (July 2020); grade 0 adds 'im Zusammenhang mit der Infektion'. The source spells 'COVD-19' in the question; kept verbatim."
+    }
+  },
+  "items": [
+    {
+      "id": "question",
+      "type": "info",
+      "text": {
+        "en": "How much are you currently affected in your everyday life by COVID-19?",
+        "de": "Wie stark sind Sie derzeit in Ihrem Alltag von COVD-19 betroffen?"
+      }
+    },
+    {
+      "id": "instructions",
+      "type": "info",
+      "text": {
+        "en": "Please indicate which one of the following statements applies to you most. Please tick only one box at a time.",
+        "de": "Bitte geben Sie an, welche der folgenden Aussagen am ehesten auf Sie zutrifft. Bitte kreuzen Sie jeweils nur ein Kästchen an."
+      }
+    },
+    {
+      "id": "grade",
+      "type": "choice",
+      "layout": "list",
+      "options": [
+        {
+          "value": "0",
+          "label": "0",
+          "description": {
+            "en": "I have no limitations in my everyday life and no symptoms, pain, depression or anxiety.",
+            "de": "Ich habe keine Einschränkungen in meinem täglichen Leben und keine Symptome, Schmerzen, Depression oder Ängste im Zusammenhang mit der Infektion."
+          }
+        },
+        {
+          "value": "1",
+          "label": "1",
+          "description": {
+            "en": "I have negligible limitations in my everyday life as I can perform all usual duties/activities, although I still have persistent symptoms, pain, depression or anxiety.",
+            "de": "Ich habe vernachlässigbare Einschränkungen in meinem täglichen Leben, da ich alle üblichen Pflichten/Aktivitäten ausführen kann, obwohl ich immer noch anhaltende Symptome, Schmerzen, Depression oder Angstzustände habe."
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "description": {
+            "en": "I suffer from limitations in my everyday life as I occasionally need to avoid or reduce usual duties/activities or need to spread these over time due to symptoms, pain, depression or anxiety. I am, however, able to perform all activities without any assistance.",
+            "de": "Ich leide unter Einschränkungen in meinem täglichen Leben, da ich gelegentlich aufgrund von Symptomen, Schmerzen, Depressionen oder Ängsten gewöhnliche Pflichten/Aktivitäten vermeiden oder reduzieren oder über die Zeit verteilen muss. Ich bin jedoch in der Lage, alle Aktivitäten ohne jegliche Unterstützung auszuführen."
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "description": {
+            "en": "I suffer from limitations in my everyday life as I am not able to perform all usual duties/activities due to symptoms, pain, depression or anxiety. I am, however, able to take care of myself without any assistance.",
+            "de": "Ich leide unter Einschränkungen in meinem Alltag, da ich aufgrund von Symptomen, Schmerzen, Depressionen oder Ängsten nicht in der Lage bin, alle üblichen Aufgaben/Aktivitäten auszuführen. Ich bin jedoch in der Lage, mich ohne jede Hilfe um mich selbst zu kümmern."
+          }
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "description": {
+            "en": "I suffer from severe limitations in my everyday life: I am not able to take care of myself and therefore I am dependent on nursing care and/or assistance from another person due to symptoms, pain, depression or anxiety.",
+            "de": "Ich leide unter schweren Einschränkungen in meinem Alltag: Ich bin nicht in der Lage, für mich selbst zu sorgen, und deshalb bin ich aufgrund von Symptomen, Schmerzen, Depressionen oder Ängsten auf die Pflege und/oder Hilfe einer anderen Person angewiesen."
+          }
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "id": "grade",
+      "label": {
+        "en": "Corresponding PCFS scale grade",
+        "de": "Entsprechende Note auf der PCFS-Skala"
+      },
+      "method": "value",
+      "items": [
+        "grade"
+      ]
+    }
+  ]
+}
