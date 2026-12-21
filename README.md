@@ -30,16 +30,33 @@ on the questionnaire's information page (`/<id>/info`).
 ## How it works
 
 - **No backend.** A static site: no accounts, no cookies, no analytics, no third-party resources.
-  A Content Security Policy only allows requests to the site itself.
 - **Forms are data.** `forms/<id>/form.json` holds questions, options, sources and rights per
   edition. `npm run validate` checks every text against the stored official document.
 - **PDF.** Answers are drawn onto the official PDF where one exists (`template.<lang>.pdf` with a
   map of positions); otherwise a report is generated. The PDF also carries the answers as an
   embedded JSON file; `/read` shows them to a practice as a table (copy or CSV). Nothing is
   scored or evaluated.
-- **Practices** can put several questionnaires into one link (`/compose`). Everything is in the
-  part of the link after `#`, which browsers do not send to a server. The PDF goes back on the
-  channel the practice provides for health data; the site sends nothing and names no channel.
+- **Practices** can put several questionnaires into one link or QR code (`/compose`). Everything
+  is in the part of the link after `#`, which browsers do not send to a server. The PDF goes
+  back on the channel the practice provides for health data; the site sends nothing and names
+  no channel.
+
+## Nothing leaves the device
+
+That is the promise of the site, and this is what stands behind it:
+
+- A Content Security Policy lets the browser refuse every request to another host.
+- The build fails when published code could send data (`scripts/bundle-guard.ts`): network
+  interfaces by name, and in libraries any access to the page, its address or its storage.
+  Browsers do not apply the policy to WebRTC, DNS look-ups or leaving the page, so these are
+  caught there. It is a tripwire, not a proof.
+- Five packages are part of the site, and none of them needs the network: `pdf-lib` and
+  `@pdf-lib/fontkit` (with `pako`, `tslib`, `@pdf-lib/standard-fonts`, `@pdf-lib/upng`) write
+  the PDF, `uqr` draws the QR code, two packages only carry font files. Versions and checksums
+  are fixed in `package-lock.json`; packages run no scripts when installed (`.npmrc`).
+- The job that builds the site can only read the repository; publishing is a separate job.
+
+An update of a library is a change to review like any other: read what changed, then build.
 
 ## Development
 
