@@ -131,6 +131,21 @@ export function importAll(json: string) {
   }
 }
 
+/**
+ * Safari deletes what a site stored by script once the site was not used (no tap or click) on
+ * seven days of browser use (WebKit's tracking prevention). Other browsers on iPhone and iPad
+ * are usually built on the same engine and are treated alike here, as a precaution. A page
+ * opened from the home screen counts its own days. Browsers elsewhere only evict data when the
+ * device runs out of space.
+ */
+export function deletesUnusedStorage(): boolean {
+  const ua = navigator.userAgent;
+  const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const safari = /Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR\/|Android/.test(ua);
+  const fromHomeScreen = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  return (ios || safari) && !fromHomeScreen;
+}
+
 /** Ask the browser not to evict our storage (best effort). */
 export async function requestPersistence() {
   try {

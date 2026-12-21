@@ -8,7 +8,7 @@ import type { FormSpec, Lang, Profile } from './core/types';
 import { answerDays, todayIso } from './core/values';
 import type { CoverData } from './pdf/cover';
 import { pdfFooter } from './pdf/notes';
-import type { StoredAnswers } from './storage';
+import { exportAll, type StoredAnswers } from './storage';
 
 const fetchBytes = async (url: string) => new Uint8Array(await (await fetch(url)).arrayBuffer());
 
@@ -92,6 +92,11 @@ export function downloadFile(file: File) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+/** Everything the app stored on this device as one file, to keep or to move to another browser. */
+export function downloadBackup() {
+  downloadFile(new File([exportAll()], 'medicalforms-backup.json', { type: 'application/json' }));
 }
 
 /** A mailto: link with a subject, for writing to the operator of the site. */

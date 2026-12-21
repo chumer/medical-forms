@@ -95,6 +95,7 @@ const de = {
   reviewForm: 'Vorschau zur Prüfung: noch nicht freigegeben und nicht öffentlich.',
   reviewSite: 'Vorschau zur Prüfung durch die Rechteinhaber. Diese Seite ist nicht öffentlich; ein Fragebogen wird erst nach schriftlicher Freigabe veröffentlicht.',
   saved: 'Gespeichert',
+  unusedStorage: 'Dieser Browser kann gespeicherte Antworten löschen, wenn Sie die Seite länger als 7 Tage nicht benutzen. Für längere Pausen:',
   progress: 'Fortschritt',
   skipToContent: 'Zum Inhalt springen',
   open: (n: number) => `${n} offen`,
@@ -192,7 +193,7 @@ const de = {
   suggestHeading: 'Fragebogen vorschlagen',
   suggestText: 'Wir nehmen Fragebögen auf, die in der Praxis regelmäßig eingesetzt werden und deren Rechteinhaber die Nutzung erlauben. Schreiben Sie uns, welcher Fragebogen fehlt – am besten mit einem Link zur offiziellen Quelle.',
   howItWorksText:
-    'Antworten werden nur in diesem Browser gespeichert und nie übertragen. Sie erstellen das PDF und geben es selbst weiter. Browser können lokale Daten löschen (z. B. Safari nach 7 Tagen ohne Besuch).',
+    'Antworten werden nur in diesem Browser gespeichert und nie übertragen. Sie erstellen das PDF und geben es selbst weiter. Safari löscht die Antworten, wenn Sie die Seite länger als 7 Tage nicht benutzen; andere Browser nur, wenn der Speicherplatz des Geräts knapp wird. Für längere Pausen: unter „Meine Angaben“ eine Sicherung herunterladen.',
 
   // Legal notice and privacy policy (the texts themselves are in legal.ts)
   imprint: 'Impressum',
@@ -314,6 +315,7 @@ const en: Strings = {
   reviewForm: 'Preview for review: not yet approved and not public.',
   reviewSite: 'Preview for review by the rights holders. This page is not public; a questionnaire is published only after written permission.',
   saved: 'Saved',
+  unusedStorage: 'This browser may delete stored answers if you do not use this page for more than 7 days. For longer breaks:',
   progress: 'Progress',
   skipToContent: 'Skip to content',
   open: (n) => `${n} open`,
@@ -410,7 +412,7 @@ const en: Strings = {
   suggestHeading: 'Suggest a questionnaire',
   suggestText: 'We add questionnaires that are in regular clinical use and whose rights holders allow it. Tell us which questionnaire is missing – ideally with a link to the official source.',
   howItWorksText:
-    'Answers are stored only in this browser and never transmitted. You create the PDF and pass it on yourself. Browsers may delete local data (e.g. Safari after 7 days without a visit).',
+    'Answers are stored only in this browser and never transmitted. You create the PDF and pass it on yourself. Safari deletes the answers if you do not use the page for more than 7 days; other browsers only when the device runs short of storage. For longer breaks: download a backup under "My details".',
 
   // Legal notice and privacy policy (the texts themselves are in legal.ts)
   imprint: 'Legal notice',

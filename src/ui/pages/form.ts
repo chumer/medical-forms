@@ -6,9 +6,9 @@ import {
 } from '../../core/model';
 import type { Answers, FormSpec, Lang } from '../../core/types';
 import { STRINGS, type Strings } from '../../i18n';
-import { formPdf, pdfFileName, toFile } from '../../output';
+import { downloadBackup, formPdf, pdfFileName, toFile } from '../../output';
 import { infoHref, PATHS } from '../../paths';
-import { deleteAnswers, loadAnswers, loadProfile, saveAnswers } from '../../storage';
+import { deleteAnswers, deletesUnusedStorage, loadAnswers, loadProfile, saveAnswers } from '../../storage';
 import { h, icon } from '../dom';
 import { applyConditions, renderItems } from '../form-view';
 import { formName, unclearedNotice } from '../forms';
@@ -121,6 +121,9 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     exact ? null : h('p', { class: 'notice' }, S.onlyIn(formLangs(form).map((l) => S.langNames[l]).join(', '))),
     unclearedNotice(S, edition),
     made.el,
+    // Coming back to answers that exist only here, in a browser that deletes them after a week without a visit.
+    stored && !stored.pdfAt && deletesUnusedStorage() ? h('p', { class: 'muted small' },
+      `${S.unusedStorage} `, h('button', { type: 'button', class: 'link', onclick: downloadBackup }, S.backup)) : null,
     questions,
     finish,
     h('footer', { class: 'page-foot' },

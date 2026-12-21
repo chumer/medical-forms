@@ -2,8 +2,8 @@
 import { appPath } from '../../base';
 import { COLLECTION_PATH } from '../../core/collections';
 import { STRINGS } from '../../i18n';
-import { downloadFile } from '../../output';
-import { deleteAll, exportAll, importAll, loadProfile, saveProfile } from '../../storage';
+import { downloadBackup } from '../../output';
+import { deleteAll, importAll, loadProfile, saveProfile } from '../../storage';
 import { h, nextId } from '../dom';
 import { dateInput, errorLine, setError } from '../inputs';
 import { confirmed, pageHead, statusLine, type PageContext } from '../page';
@@ -91,7 +91,6 @@ function manageData(ctx: PageContext) {
   const S = STRINGS[ctx.lang];
   const message = statusLine();
   const reload = () => ctx.go(appPath());
-  const backup = () => downloadFile(new File([exportAll()], 'medicalforms-backup.json', { type: 'application/json' }));
   const file = h('input', {
     type: 'file', accept: 'application/json,.json', hidden: true,
     onchange: async () => {
@@ -103,7 +102,7 @@ function manageData(ctx: PageContext) {
   return h('details', { class: 'quiet' },
     h('summary', {}, S.manage),
     h('div', { class: 'actions' },
-      h('button', { type: 'button', class: 'btn small', onclick: backup }, S.backup),
+      h('button', { type: 'button', class: 'btn small', onclick: downloadBackup }, S.backup),
       h('button', { type: 'button', class: 'btn small', onclick: () => file.click() }, S.restore),
       h('button', {
         type: 'button', class: 'btn small danger',
