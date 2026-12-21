@@ -181,6 +181,14 @@ const de = {
     'Viele medizinische Fragebögen gibt es nur als PDF zum Ausdrucken. Für Menschen mit ME/CFS oder Long COVID kostet das Kraft.',
     'Hier lassen sie sich am Bildschirm ausfüllen – auf jedem Gerät, mit Pausen, in der eigenen Geschwindigkeit. Das Ergebnis ist das ausgefüllte PDF für die Praxis.',
   ],
+  features: 'Was die Seite kann',
+  featureList: [
+    'Fragebögen am Bildschirm ausfüllen – auf jedem Gerät, mit Pausen.',
+    'Das ausgefüllte Original-Formular als PDF erstellen.',
+    'Mehrere Fragebögen in einem PDF zusammenfassen.',
+    'Für Praxen: Fragebögen zusammenstellen und als einen Link weitergeben.',
+    'Für Praxen: die Antworten eines PDF als Tabelle auslesen.',
+  ],
   principles: 'Grundsätze',
   principleList: [
     ['Privat', 'Antworten bleiben auf Ihrem Gerät. Kein Server, kein Konto, keine Cookies.'],
@@ -419,6 +427,14 @@ const en: Strings = {
   aboutText: [
     'Many medical questionnaires exist only as a PDF to print. For people with ME/CFS or long COVID that costs energy.',
     'Here they can be filled in on screen – on any device, with breaks, at their own pace. The result is the completed PDF for the practice.',
+  ],
+  features: 'What the site does',
+  featureList: [
+    'Fill in questionnaires on screen – on any device, with breaks.',
+    'Create the completed original form as a PDF.',
+    'Combine several questionnaires in one PDF.',
+    'For practices: put questionnaires together and pass them on as one link.',
+    'For practices: read the answers of a PDF as a table.',
   ],
   principles: 'Principles',
   principleList: [

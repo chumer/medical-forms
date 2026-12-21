@@ -9,6 +9,8 @@ export function aboutPage(ctx: PageContext): HTMLElement {
   return h('main', {},
     pageHead(ctx, { back: { href: PATHS.home, label: S.home }, title: S.about, sub: S.mission }),
     ...S.aboutText.map((paragraph) => h('p', {}, paragraph)),
+    h('h2', {}, S.features),
+    h('ul', { class: 'bullets' }, ...S.featureList.map((feature) => h('li', {}, feature))),
     h('h2', {}, S.principles),
     h('dl', { class: 'facts' }, ...S.principleList.map(([name, text]) => [h('dt', {}, name), h('dd', {}, text)])),
     h('h2', {}, S.goodToKnow),
