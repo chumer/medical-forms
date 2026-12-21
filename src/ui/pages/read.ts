@@ -1,7 +1,7 @@
 // For practices: the answers of a received PDF as a table, to copy or to save as CSV. The PDF
 // carries them as an embedded file (see core/export.ts); it is read here, in the browser, and
 // goes nowhere. The table repeats what the PDF shows – nothing is added up or judged.
-import { delimited, exportTable, type AnswerExport, type ExportedForm } from '../../core/export';
+import { delimited, exportTable, printedValue, type AnswerExport, type ExportedForm } from '../../core/export';
 import type { Lang } from '../../core/types';
 import { formatDate, fullName } from '../../core/values';
 import { STRINGS, type Strings } from '../../i18n';
@@ -98,6 +98,6 @@ function formTable(lang: Lang, S: Strings, form: ExportedForm) {
         h('tbody', {}, ...form.answers.map((a) => h('tr', {},
           h('td', {}, a.question),
           a.answer ? h('td', {}, a.answer) : h('td', { class: 'muted' }, S.readNoAnswer),
-          h('td', {}, a.value)))))),
+          h('td', {}, printedValue(a))))))),
   ];
 }

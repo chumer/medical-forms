@@ -63,6 +63,9 @@ describe('answers as data', () => {
     expect(table[0]).toEqual(['Nachname', 'Vorname', 'Geburtsdatum', 'Fragebogen', 'Sprache', 'Ausgefüllt von', 'Ausgefüllt bis', 'Feld', 'Frage', 'Antwort', 'Wert']);
     expect(table[1]).toEqual(['Mustermann', 'Erika', '1980-04-12', 'PHQ-9', 'de', '2026-01-12', '2026-01-14', 'q1', '1. Wenig Interesse oder Freude an Ihren Tätigkeiten', '2 – An mehr als der Hälfte der Tage', '2']);
     expect(table).toHaveLength(11);
+    // A box without a printed number ("Keine anstrengende Aktivität") has an answer, but no value to show.
+    const ipaq = answerExport(profile, [exportForm(loadForm('ipaq-sf'), 'de', stored({ 'q1.none': 'none' }))]);
+    expect(exportTable([ipaq], STRINGS.de.readColumns).find((row) => row[7] === 'q1.none')!.slice(9)).toEqual(['Keine anstrengende Aktivität', '']);
     // Separators and quotes inside a cell are quoted; free text cannot become a formula.
     expect(delimited([['a;b', 'say "hi"', '=1+1', '-3', 'x\ny']], ';')).toBe('"a;b";"say ""hi""";\'=1+1;-3;"x\ny"\r\n');
     expect(delimited([['a\tb', 'x\ny']], '\t')).toBe('a b\tx y\r\n');

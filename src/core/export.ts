@@ -121,13 +121,20 @@ export interface TableLabels {
   from: string; to: string; field: string; question: string; answer: string; value: string;
 }
 
+/**
+ * The value as a practice reads it: the number printed next to the chosen answer. Options the
+ * form prints without a number are stored under a short code ("yes", "11-13"); that is for
+ * software, in a table it would only puzzle.
+ */
+export const printedValue = (answer: ExportedAnswer) => (/^-?\d+([.,]\d+)?$/.test(answer.value) ? answer.value : '');
+
 /** One row per answer, with the person and the questionnaire repeated in every row (first row: headings). */
 export function exportTable(exports: AnswerExport[], labels: TableLabels): string[][] {
   const head = [labels.lastName, labels.firstName, labels.birthdate, labels.form, labels.lang, labels.from, labels.to,
     labels.field, labels.question, labels.answer, labels.value];
   const rows = exports.flatMap((e) => e.forms.flatMap((f) => f.answers.map((a) => [
     e.person.lastName ?? '', e.person.firstName ?? '', e.person.birthdate ?? '', f.name, f.lang, f.answered.from, f.answered.to,
-    a.field, a.question, a.answer, a.value,
+    a.field, a.question, a.answer, printedValue(a),
   ])));
   return [head, ...rows];
 }
