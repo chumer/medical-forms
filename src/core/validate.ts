@@ -205,6 +205,12 @@ function checkWording(form: FormSpec, lang: Lang, edition: Edition, sourceText: 
       errors.push(`${at}: ${loc} is not verbatim in ${edition.source.transcription ?? edition.source.file}: "${text.slice(0, 80)}"`);
     }
   }
+  // What is declared as "not part of this edition" must exist too, or the declaration is stale.
+  for (const text of edition.source.otherText ?? []) {
+    if (!haystacks.some((h) => h.includes(normalizeWording(text)))) {
+      errors.push(`${at}: source.otherText is not in ${edition.source.transcription ?? edition.source.file}: "${text.slice(0, 80)}"`);
+    }
+  }
 }
 
 /** Rules the schema cannot express: unique ids, option sets, edition-only items, conditions, scores. */

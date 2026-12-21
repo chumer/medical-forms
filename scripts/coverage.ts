@@ -70,7 +70,8 @@ export function editionLeftover(form: FormSpec, lang: Lang, source: string): str
     return undefined;
   }
   const texts = editionTexts(editionView(form, lang), lang, [], form.id).map((t) => t.text);
-  return leftover(text, texts, [edition.title]);
+  // Text declared as belonging to another edition (the other column of a bilingual table) is set aside.
+  return leftover(text, [...texts, ...(edition.source.otherText ?? [])], [edition.title]);
 }
 
 /** Text of the edition's source document; for PDFs only the pages that make up the questionnaire. */

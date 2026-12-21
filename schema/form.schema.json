@@ -130,6 +130,13 @@
                     }
                   },
                   "description": "For sources that contain more than the questionnaire (an article): the text where the questionnaire starts and the text that follows it. Used by the completeness check (npm run coverage)."
+                },
+                "otherText": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Text of the source that is known not to belong to this edition, verbatim: for example the English original printed next to a translation in a two-column table. The completeness check sets it aside."
                 }
               }
             },
@@ -267,6 +274,13 @@
                     }
                   },
                   "description": "For sources that contain more than the questionnaire (an article): the text where the questionnaire starts and the text that follows it. Used by the completeness check (npm run coverage)."
+                },
+                "otherText": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Text of the source that is known not to belong to this edition, verbatim: for example the English original printed next to a translation in a two-column table. The completeness check sets it aside."
                 }
               }
             },

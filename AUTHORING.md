@@ -106,7 +106,9 @@ text covers (for PDFs: the pages kept by `keepPages`; for articles: the part nam
 `source.section`). Go through the list: each line must be page furniture, a clinician's field,
 a header field filled from the personal details, or a scoring note. A leftover question,
 answer option, instruction or patient field means the form is incomplete – add it. The test
-suite fails if a leftover line contains a question mark.
+suite fails if a leftover line contains a question mark. Where a source prints the edition next
+to another language (a translation in a two-column table), list the other column verbatim in
+`source.otherText`; it is then set aside, and the validator checks that the source still has it.
 
 - A question that only one edition has (DSQ-PEM, German form): `"only": ["de"]`.
 - Instructions for marking on paper ("Use ✔ to indicate your answer") are part of the form and are kept.

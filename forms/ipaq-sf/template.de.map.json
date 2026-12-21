@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/template-map.schema.json",
+  "pages": 2,
+  "fontSize": 10,
+  "fields": {
+    "meta.stamp": {
+      "kind": "text",
+      "page": 0,
+      "rect": [72.0, 20.0, 540.0, 58.0],
+      "fontSize": 8
+    },
+    "q1.days": {
+      "kind": "text",
+      "page": 0,
+      "rect": [88.8, 358.2, 140.9, 370.2],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q2.hours": {
+      "kind": "text",
+      "page": 0,
+      "rect": [92.2, 428.3, 141.2, 440.3],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q2.minutes": {
+      "kind": "text",
+      "page": 0,
+      "rect": [286.9, 428.3, 335.9, 440.3],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q3.days": {
+      "kind": "text",
+      "page": 0,
+      "rect": [92.2, 577.4, 144.3, 589.4],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q4.hours": {
+      "kind": "text",
+      "page": 0,
+      "rect": [92.2, 648.4, 141.2, 660.4],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q4.minutes": {
+      "kind": "text",
+      "page": 0,
+      "rect": [286.9, 648.4, 335.9, 660.4],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q5.days": {
+      "kind": "text",
+      "page": 1,
+      "rect": [92.2, 141.1, 141.2, 153.1],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q6.hours": {
+      "kind": "text",
+      "page": 1,
+      "rect": [92.2, 196.6, 141.2, 208.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q6.minutes": {
+      "kind": "text",
+      "page": 1,
+      "rect": [286.9, 196.6, 335.9, 208.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q7.hours": {
+      "kind": "text",
+      "page": 1,
+      "rect": [92.2, 312.6, 141.2, 324.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q7.minutes": {
+      "kind": "text",
+      "page": 1,
+      "rect": [286.9, 312.6, 335.9, 324.6],
+      "fontSize": 10,
+      "align": "center"
+    },
+    "q1.none": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "none": {"page": 0, "rect": [275.9, 362.1, 283.7, 369.7]}
+      }
+    },
+    "q2.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 0, "rect": [92.7, 459.5, 100.5, 467.2]}
+      }
+    },
+    "q3.none": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "none": {"page": 0, "rect": [282.1, 581.2, 290.0, 588.9]}
+      }
+    },
+    "q4.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 0, "rect": [92.7, 687.6, 100.5, 695.3]}
+      }
+    },
+    "q5.none": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "none": {"page": 1, "rect": [257.6, 145.0, 265.5, 152.7]}
+      }
+    },
+    "q6.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 1, "rect": [92.7, 227.8, 100.5, 235.5]}
+      }
+    },
+    "q7.unsure": {
+      "kind": "choice",
+      "mark": "cross",
+      "options": {
+        "unsure": {"page": 1, "rect": [92.7, 351.7, 100.5, 359.4]}
+      }
+    }
+  }
+}

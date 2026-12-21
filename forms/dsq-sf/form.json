@@ -32,7 +32,51 @@
         "map": "template.en.map.json"
       },
       "attribution": "DePaul Symptom Questionnaire – Short Form (DSQ-SF). Sunnquist M, Lazarus S, Jason LA. Rehabil Psychol. 2019;64(4):453-462; Center for Community Research, DePaul University. Answers marked digitally; wording unchanged.",
-      "notes": "The official file appends the SF-36 (\"To Measure Substantial Reduction Requirement in the Case Definitions\", pages 2-4); only the DSQ-SF page is offered here. German versions are linked on the DePaul page (ResearchGate); they are not offered here."
+      "notes": "The official file appends the SF-36 (\"To Measure Substantial Reduction Requirement in the Case Definitions\", pages 2-4); only the DSQ-SF page is offered here."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "DePaul Symptom Questionnaire Short Form (DSQ-SF)",
+      "translators": "Laura Froehlich, Daniel B. R. Hattesohl, Leonard A. Jason, Carmen Scheibenbogen, Uta Behrends, Manuel Thoma",
+      "citation": "Froehlich L, Hattesohl DBR, Jason LA, Scheibenbogen C, Behrends U, Thoma M. Medical Care Situation of People with Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in Germany. Medicina. 2021;57(7):646. doi:10.3390/medicina57070646, Appendix A, Table A1 (German translation of the DSQ-SF).",
+      "url": "https://www.mdpi.com/1648-9144/57/7/646",
+      "retrieved": "2026-12-21",
+      "source": {
+        "file": "sources/de.froehlich-2021-medicina-57-00646.pdf",
+        "section": {
+          "from": "Table A1. German translation",
+          "to": "Table A2. German translation"
+        },
+        "otherText": [
+          "For each Symptom below, Please Circle One Number for Frequency and One Number for Severity.",
+          "Frequency: Throughout the past 6 months, how often have you had this symptom? For each symptom listed below, circle a number from: 0 = none of the time, 1 = a little of the time, 2 = about half the time, 3 = most of the time, 4 = all of the time",
+          "Severity: Throughout the past 6 months, how much has this symptom bothered you? For each symptom listed below, circle a number from: 0 = symptom not present, 1 = mild, 2 = moderate, 3 = severe, 4 = very severe",
+          "1. Fatigue/extreme tiredness",
+          "2. Next day soreness or fatigue after non-strenuous, everyday activities",
+          "3. Minimum exercise makes you physically tired",
+          "4. Feeling unrefreshed after you wake up in the morning",
+          "5. Pain or aching in your muscles",
+          "6. Bloating",
+          "7. Problems remembering things",
+          "8. Difficulty paying attention for a long period of time",
+          "9. Irritable bowel problems",
+          "10. Feeling unsteady on your feet, as if you might fall",
+          "11. Cold limbs (e.g., arms, legs, hands)",
+          "12. Feeling hot or cold for no reason",
+          "13. Flu-like symptoms",
+          "14. Some smells, foods, medications or chemicals make you feel sick"
+        ]
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "Froehlich L et al.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "First page of the article: '© 2021 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).'",
+        "notes": "The translation was made with the developer of the questionnaire (Leonard A. Jason is a co-author); the article offers it 'to be used for research and clinical practice in German-speaking countries'. The DePaul measures page, which says 'All instruments are free to use.', links a German version on ResearchGate; that file could not be retrieved, so the published table is the source here."
+      },
+      "attribution": "DSQ-SF, deutsche Version: Froehlich L et al. Medicina 2021;57(7):646, doi:10.3390/medicina57070646, Tabelle A1, CC BY 4.0 (creativecommons.org/licenses/by/4.0); Original: Sunnquist M, Lazarus S, Jason LA. Rehabil Psychol. 2019;64(4):453-462. Änderungen: aus der Tabelle als Formular gesetzt; Wortlaut unverändert.",
+      "notes": "The German version is published as a table in an article, not as a form, so the answers are printed as a generated report. The first instruction is printed in title case in the heading of Table A1 ('Bitte Geben Sie …'); the form uses the same sentence as printed in Table A2 of the article ('Bitte geben Sie …'). 'wie stark hat Sie dieses Symptom Sie beeinträchtigt' is the wording of the source."
     }
   },
   "optionSets": {
@@ -41,35 +85,40 @@
         "value": "0",
         "label": "0",
         "description": {
-          "en": "none of the time"
+          "en": "none of the time",
+          "de": "nie"
         }
       },
       {
         "value": "1",
         "label": "1",
         "description": {
-          "en": "a little of the time"
+          "en": "a little of the time",
+          "de": "manchmal"
         }
       },
       {
         "value": "2",
         "label": "2",
         "description": {
-          "en": "about half the time"
+          "en": "about half the time",
+          "de": "ca. die Hälfte der Zeit"
         }
       },
       {
         "value": "3",
         "label": "3",
         "description": {
-          "en": "most of the time"
+          "en": "most of the time",
+          "de": "meistens"
         }
       },
       {
         "value": "4",
         "label": "4",
         "description": {
-          "en": "all of the time"
+          "en": "all of the time",
+          "de": "immer"
         }
       }
     ],
@@ -78,35 +127,40 @@
         "value": "0",
         "label": "0",
         "description": {
-          "en": "symptom not present"
+          "en": "symptom not present",
+          "de": "Symptom nicht vorhanden"
         }
       },
       {
         "value": "1",
         "label": "1",
         "description": {
-          "en": "mild"
+          "en": "mild",
+          "de": "mild"
         }
       },
       {
         "value": "2",
         "label": "2",
         "description": {
-          "en": "moderate"
+          "en": "moderate",
+          "de": "moderat"
         }
       },
       {
         "value": "3",
         "label": "3",
         "description": {
-          "en": "severe"
+          "en": "severe",
+          "de": "schwer"
         }
       },
       {
         "value": "4",
         "label": "4",
         "description": {
-          "en": "very severe"
+          "en": "very severe",
+          "de": "sehr schwer"
         }
       }
     ]
@@ -116,34 +170,40 @@
       "id": "intro",
       "type": "info",
       "text": {
-        "en": "For each symptom below, please circle one number for frequency and one number for severity: Please complete the chart from left to right."
+        "en": "For each symptom below, please circle one number for frequency and one number for severity: Please complete the chart from left to right.",
+        "de": "Bitte geben Sie für jedes der folgenden Symptome die Häufigkeit und Schwere an."
       }
     },
     {
       "id": "frequency-question",
       "type": "info",
       "label": {
-        "en": "Frequency"
+        "en": "Frequency",
+        "de": "Häufigkeit"
       },
       "text": {
-        "en": "Throughout the past 6 months, how often have you had this symptom?\nFor each symptom listed below, circle a number from:\n0 = none of the time\n1 = a little of the time\n2 = about half the time\n3 = most of the time\n4 = all of the time"
+        "en": "Throughout the past 6 months, how often have you had this symptom?\nFor each symptom listed below, circle a number from:\n0 = none of the time\n1 = a little of the time\n2 = about half the time\n3 = most of the time\n4 = all of the time",
+        "de": "Innerhalb der letzten 6 Monate, wie oft hatten Sie dieses Symptom?\nBitte geben Sie für jedes der untenstehenden Symptome eine Zahl an von:\n0 = nie, 1 = manchmal, 2 = ca. die Hälfte der Zeit, 3 = meistens, 4 = immer"
       }
     },
     {
       "id": "severity-question",
       "type": "info",
       "label": {
-        "en": "Severity"
+        "en": "Severity",
+        "de": "Schwere"
       },
       "text": {
-        "en": "Throughout the past 6 months, how much has this symptom bothered you?\nFor each symptom listed below, circle a number from:\n0 = symptom not present\n1 = mild\n2 = moderate\n3 = severe\n4 = very severe"
+        "en": "Throughout the past 6 months, how much has this symptom bothered you?\nFor each symptom listed below, circle a number from:\n0 = symptom not present\n1 = mild\n2 = moderate\n3 = severe\n4 = very severe",
+        "de": "Innerhalb der letzten 6 Monate, wie stark hat Sie dieses Symptom Sie beeinträchtigt?\nBitte geben Sie für jedes der untenstehenden Symptome eine Zahl an von:\n0 = Symptom nicht vorhanden, 1 = mild, 2 = moderat, 3 = schwer, 4 = sehr schwer"
       }
     },
     {
       "id": "q1",
       "type": "group",
       "label": {
-        "en": "1. Fatigue/extreme tiredness"
+        "en": "1. Fatigue/extreme tiredness",
+        "de": "1. Fatigue/extreme Müdigkeit"
       },
       "items": [
         {
@@ -152,7 +212,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -161,7 +222,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -170,7 +232,8 @@
       "id": "q2",
       "type": "group",
       "label": {
-        "en": "2. Next day soreness or fatigue after non-strenuous, everyday activities"
+        "en": "2. Next day soreness or fatigue after non-strenuous, everyday activities",
+        "de": "2. Am nächsten Tag Schmerzen oder Fatigue nach nicht anstrengenden, alltäglichen Aktivitäten"
       },
       "items": [
         {
@@ -179,7 +242,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -188,7 +252,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -197,7 +262,8 @@
       "id": "q3",
       "type": "group",
       "label": {
-        "en": "3. Minimum exercise makes you physically tired"
+        "en": "3. Minimum exercise makes you physically tired",
+        "de": "3. Minimale Bewegung verursacht körperliche Erschöpfung"
       },
       "items": [
         {
@@ -206,7 +272,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -215,7 +282,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -224,7 +292,8 @@
       "id": "q4",
       "type": "group",
       "label": {
-        "en": "4. Feeling unrefreshed after you wake up in the morning"
+        "en": "4. Feeling unrefreshed after you wake up in the morning",
+        "de": "4. Sich nicht erholt fühlen, nachdem man morgens aufwacht"
       },
       "items": [
         {
@@ -233,7 +302,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -242,7 +312,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -251,7 +322,8 @@
       "id": "q5",
       "type": "group",
       "label": {
-        "en": "5. Pain or aching in your muscles"
+        "en": "5. Pain or aching in your muscles",
+        "de": "5. Schmerzen in den Muskeln"
       },
       "items": [
         {
@@ -260,7 +332,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -269,7 +342,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -278,7 +352,8 @@
       "id": "q6",
       "type": "group",
       "label": {
-        "en": "6. Bloating"
+        "en": "6. Bloating",
+        "de": "6. Blähungen"
       },
       "items": [
         {
@@ -287,7 +362,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -296,7 +372,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -305,7 +382,8 @@
       "id": "q7",
       "type": "group",
       "label": {
-        "en": "7. Problems remembering things"
+        "en": "7. Problems remembering things",
+        "de": "7. Probleme, sich an Dinge zu erinnern"
       },
       "items": [
         {
@@ -314,7 +392,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -323,7 +402,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -332,7 +412,8 @@
       "id": "q8",
       "type": "group",
       "label": {
-        "en": "8. Difficulty paying attention for a long period of time"
+        "en": "8. Difficulty paying attention for a long period of time",
+        "de": "8. Schwierigkeiten, über einen längeren Zeitraum aufmerksam zu sein"
       },
       "items": [
         {
@@ -341,7 +422,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -350,7 +432,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -359,7 +442,8 @@
       "id": "q9",
       "type": "group",
       "label": {
-        "en": "9. Irritable bowel problems"
+        "en": "9. Irritable bowel problems",
+        "de": "9. Reizdarmprobleme"
       },
       "items": [
         {
@@ -368,7 +452,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -377,7 +462,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -386,7 +472,8 @@
       "id": "q10",
       "type": "group",
       "label": {
-        "en": "10. Feeling unsteady on your feet, like you might fall"
+        "en": "10. Feeling unsteady on your feet, like you might fall",
+        "de": "10. Sich unsicher auf den Beinen fühlen, als wenn man hinfallen könnte"
       },
       "items": [
         {
@@ -395,7 +482,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -404,7 +492,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -413,7 +502,8 @@
       "id": "q11",
       "type": "group",
       "label": {
-        "en": "11. Cold limbs (e.g. arms, legs, hands)"
+        "en": "11. Cold limbs (e.g. arms, legs, hands)",
+        "de": "11. kalte Gliedmaßen (z.B. Arme, Beine, Hände)"
       },
       "items": [
         {
@@ -422,7 +512,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -431,7 +522,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -440,7 +532,8 @@
       "id": "q12",
       "type": "group",
       "label": {
-        "en": "12. Feeling hot or cold for no reason"
+        "en": "12. Feeling hot or cold for no reason",
+        "de": "12. Gefühl von Wärme oder Kälte ohne Grund"
       },
       "items": [
         {
@@ -449,7 +542,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -458,7 +552,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -467,7 +562,8 @@
       "id": "q13",
       "type": "group",
       "label": {
-        "en": "13. Flu-like symptoms"
+        "en": "13. Flu-like symptoms",
+        "de": "13. Grippeartige Symptome"
       },
       "items": [
         {
@@ -476,7 +572,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -485,7 +582,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]
@@ -494,7 +592,8 @@
       "id": "q14",
       "type": "group",
       "label": {
-        "en": "14. Some smells, foods, medications, or chemicals make you feel sick"
+        "en": "14. Some smells, foods, medications, or chemicals make you feel sick",
+        "de": "14. Einige Gerüche, Medikamente oder Chemikalien verursachen Unwohlsein"
       },
       "items": [
         {
@@ -503,7 +602,8 @@
           "layout": "row",
           "options": "frequency",
           "label": {
-            "en": "Frequency"
+            "en": "Frequency",
+            "de": "Häufigkeit"
           }
         },
         {
@@ -512,7 +612,8 @@
           "layout": "row",
           "options": "severity",
           "label": {
-            "en": "Severity"
+            "en": "Severity",
+            "de": "Schwere"
           }
         }
       ]

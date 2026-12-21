@@ -168,6 +168,12 @@ export interface SourceDoc {
    * starts and what follows it. Used by the completeness check (npm run coverage).
    */
   section?: { from: string; to: string };
+  /**
+   * Text of the source that is known not to belong to this edition, verbatim: for example the
+   * English original printed next to a translation in a two-column table. The completeness check
+   * sets it aside; the validator makes sure the source still has it.
+   */
+  otherText?: string[];
 }
 
 /**

@@ -13,10 +13,10 @@ questionnaire is offered only in the languages, and only where, its rights holde
 | Form | Languages | Source | Rights |
 |---|---|---|---|
 | DSQ-PEM | en, de | Cotler et al. 2018; Kuczyk et al. 2025 | CC BY 4.0 |
-| DSQ-SF | en | leonardjason.com, DePaul University | "All instruments are free to use." |
+| DSQ-SF | en, de | leonardjason.com, DePaul University; Froehlich et al. 2021 | "All instruments are free to use."; German: CC BY 4.0 |
 | FUNCAP27, FUNCAP55 | en, de | funcap.no | CC BY 4.0 |
 | GAD-7 | en, de | phqscreeners.com (Pfizer) | "No permission required to reproduce, translate, display or distribute." |
-| IPAQ-SF | en | IPAQ Group, sites.google.com/view/ipaq | CC BY 4.0 |
+| IPAQ-SF | en, de | IPAQ Group, sites.google.com/view/ipaq | CC BY 4.0 |
 | MBSQ | en, de | Peo et al. 2024, supplementary files | CC BY 4.0 |
 | PCFS | en, de | osf.io/qgpdv | CC BY 4.0 |
 | PHQ-9 | en, de | phqscreeners.com (Pfizer) | as GAD-7 |

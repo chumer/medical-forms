@@ -98,7 +98,7 @@ describe('conditional questions', () => {
     expect(progress(ipaq, answers)).toEqual({ answered: 1, total: 2 });
     // Only a field of the same group may be named before it appears.
     const c = clone(catalog);
-    spec(c, 'ipaq-sf').items[2].items[0].when = { field: 'q3.none', notIn: ['none'] };
+    spec(c, 'ipaq-sf').items.find((item: { id: string }) => item.id === 'q1').items[0].when = { field: 'q3.none', notIn: ['none'] };
     expect(errorsOf(c)).toMatch(/q1\.days depends on 'q3\.none', which comes later/);
   });
 

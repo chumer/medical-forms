@@ -39,6 +39,14 @@ describe('verbatim wording', () => {
     expect(errorsOf(c)).toMatch(/optionSets\.severity\[2\]\.description is not verbatim/);
   });
 
+  it('checks text that is declared as belonging to another edition (a bilingual table) against the source', () => {
+    // The German DSQ-SF is the left column of a table; the English column is declared, not ignored.
+    expect(loadForm('dsq-sf').editions.de!.source.otherText).toContain('1. Fatigue/extreme tiredness');
+    const c = clone(catalog);
+    spec(c, 'dsq-sf').editions.de.source.otherText.push('15. A symptom the article does not list');
+    expect(errorsOf(c)).toMatch(/dsq-sf\/form\.json \[de\]: source\.otherText is not in sources\/de\.froehlich/);
+  });
+
   it('rejects own translations and missing edition texts', () => {
     const c = clone(catalog);
     // German texts while there is no official German edition = own translation

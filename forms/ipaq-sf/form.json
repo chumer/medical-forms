@@ -31,7 +31,31 @@
         "map": "template.en.map.json"
       },
       "attribution": "International Physical Activity Questionnaire (IPAQ), short last 7 days self-administered format, August 2002. IPAQ Group, sites.google.com/view/ipaq, CC BY 4.0 (creativecommons.org/licenses/by/4.0). Cover page omitted; answers entered digitally; wording unchanged.",
-      "notes": "The cover page (background on IPAQ; 'for use with young and middle-aged adults (15-69 years)') is not part of the filled PDF. 'Skip to question …' is implemented as a condition: the next question is hidden when the box is ticked. The IPAQ website also offers a German short form; it is not offered here."
+      "notes": "The cover page (background on IPAQ; 'for use with young and middle-aged adults (15-69 years)') is not part of the filled PDF. 'Skip to question …' is implemented as a condition: the next question is hidden when the box is ticked."
+    },
+    "de": {
+      "kind": "translation",
+      "title": "International Physical Activity Questionnaire Short Last 7 Days Self-Administered Format- German Version",
+      "citation": "IPAQ, short last 7 days self-administered format, German version, revised June 2016; official file \"IPAQ_German_self-admin_short_revised June16.pdf\" from the IPAQ website.",
+      "url": "https://sites.google.com/view/ipaq/download",
+      "retrieved": "2026-12-21",
+      "source": {
+        "file": "sources/de.ipaq-german-self-admin-short-revised-june16.pdf"
+      },
+      "rights": {
+        "status": "open-license",
+        "holder": "IPAQ Group",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "IPAQ website, FAQ \"Who may use the IPAQ?\": 'It is available under the Creative Commons license \"CC BY 4.0\"' (https://sites.google.com/view/ipaq/faq).",
+        "notes": "The German version is one of the language versions the IPAQ website offers for download. The website says about them: 'Many versions have been submitted by independent researchers and we have no way of checking the accuracy of the translations. They are provided here as is and we cannot take responsibility for the contents.' The file does not name its translators."
+      },
+      "template": {
+        "pdf": "sources/de.ipaq-german-self-admin-short-revised-june16.pdf",
+        "map": "template.de.map.json"
+      },
+      "attribution": "International Physical Activity Questionnaire (IPAQ), Kurzform, letzte 7 Tage, zum Selbstausfüllen, deutsche Version (Juni 2016). IPAQ Group, sites.google.com/view/ipaq, CC BY 4.0 (creativecommons.org/licenses/by/4.0). Antworten digital eingetragen; Wortlaut unverändert.",
+      "notes": "The German version has one common instruction for vigorous and moderate activities and none before the questions on walking and sitting; the English instructions that have no counterpart are shown in the English edition only. 'Frage 3' etc. after the boxes (skip to question …) is implemented as a condition: the next question is hidden when the box is ticked."
     }
   },
   "items": [
@@ -39,12 +63,26 @@
       "id": "intro",
       "type": "info",
       "text": {
-        "en": "We are interested in finding out about the kinds of physical activities that people do as part of their everyday lives. The questions will ask you about the time you spent being physically active in the last 7 days. Please answer each question even if you do not consider yourself to be an active person. Please think about the activities you do at work, as part of your house and yard work, to get from place to place, and in your spare time for recreation, exercise or sport."
+        "en": "We are interested in finding out about the kinds of physical activities that people do as part of their everyday lives. The questions will ask you about the time you spent being physically active in the last 7 days. Please answer each question even if you do not consider yourself to be an active person. Please think about the activities you do at work, as part of your house and yard work, to get from place to place, and in your spare time for recreation, exercise or sport.",
+        "de": "Wir sind daran interessiert herauszufinden, welche Arten von körperlichen Aktivitäten Menschen in ihrem alltäglichen Leben vollziehen. Die Befragung bezieht sich auf die Zeit die Sie während der letzten 7 Tage in körperlicher Aktivität verbracht haben. Bitte beantworten Sie alle Fragen (auch wenn Sie sich selbst nicht als aktive Person ansehen). Bitte berücksichtigen Sie die Aktivitäten im Rahmen Ihrer Arbeit, in Haus und Garten, um von einem Ort zum anderen zu kommen und in Ihrer Freizeit für Erholung, Leibesübungen und Sport."
+      }
+    },
+    {
+      "id": "activities",
+      "type": "info",
+      "only": [
+        "de"
+      ],
+      "text": {
+        "de": "Denken Sie an all Ihre anstrengenden und moderaten Aktivitäten in den vergangenen 7 Tagen. Anstrengende Aktivitäten bezeichnen Aktivitäten, die starke körperliche Anstrengungen erfordern und bei denen Sie deutlich stärker atmen als normal. Moderate Aktivitäten bezeichnen Aktivitäten mit moderater körperlicher Anstrengung bei denen Sie ein wenig stärker atmen als normal."
       }
     },
     {
       "id": "vigorous",
       "type": "info",
+      "only": [
+        "en"
+      ],
       "text": {
         "en": "Think about all the vigorous activities that you did in the last 7 days. Vigorous physical activities refer to activities that take hard physical effort and make you breathe much harder than normal. Think only about those physical activities that you did for at least 10 minutes at a time."
       }
@@ -53,7 +91,8 @@
       "id": "q1",
       "type": "group",
       "label": {
-        "en": "1. During the last 7 days, on how many days did you do vigorous physical activities like heavy lifting, digging, aerobics, or fast bicycling?"
+        "en": "1. During the last 7 days, on how many days did you do vigorous physical activities like heavy lifting, digging, aerobics, or fast bicycling?",
+        "de": "1. Denken sie nur an die körperlichen Aktivitäten die Sie für mindestens 10 Minuten ohne Unterbrechung verrichtet haben. An wie vielen der vergangenen 7 Tage haben Sie anstrengende körperliche Aktivitäten wie Aerobic, Laufen, schnelles Fahrradfahren oder schnelles Schwimmen verrichtet?"
       },
       "items": [
         {
@@ -62,7 +101,8 @@
           "min": 0,
           "max": 7,
           "label": {
-            "en": "days per week"
+            "en": "days per week",
+            "de": "Tage pro Woche"
           },
           "when": {
             "field": "q1.none",
@@ -79,7 +119,8 @@
             {
               "value": "none",
               "label": {
-                "en": "No vigorous physical activities"
+                "en": "No vigorous physical activities",
+                "de": "Keine anstrengende Aktivität"
               }
             }
           ]
@@ -90,7 +131,8 @@
       "id": "q2",
       "type": "group",
       "label": {
-        "en": "2. How much time did you usually spend doing vigorous physical activities on one of those days?"
+        "en": "2. How much time did you usually spend doing vigorous physical activities on one of those days?",
+        "de": "2. Wie viel Zeit haben Sie für gewöhnlich an einem dieser Tage mit anstrengender körperlicher Aktivität verbracht?"
       },
       "items": [
         {
@@ -99,7 +141,8 @@
           "min": 0,
           "max": 24,
           "label": {
-            "en": "hours per day"
+            "en": "hours per day",
+            "de": "Stunden pro Tag"
           },
           "optional": true
         },
@@ -109,7 +152,8 @@
           "min": 0,
           "max": 1440,
           "label": {
-            "en": "minutes per day"
+            "en": "minutes per day",
+            "de": "Minuten pro Tag"
           },
           "optional": true
         },
@@ -121,7 +165,8 @@
             {
               "value": "unsure",
               "label": {
-                "en": "Don’t know/Not sure"
+                "en": "Don’t know/Not sure",
+                "de": "Ich weiß nicht/ bin nicht sicher"
               }
             }
           ]
@@ -137,6 +182,9 @@
     {
       "id": "moderate",
       "type": "info",
+      "only": [
+        "en"
+      ],
       "text": {
         "en": "Think about all the moderate activities that you did in the last 7 days. Moderate activities refer to activities that take moderate physical effort and make you breathe somewhat harder than normal. Think only about those physical activities that you did for at least 10 minutes at a time."
       }
@@ -145,7 +193,8 @@
       "id": "q3",
       "type": "group",
       "label": {
-        "en": "3. During the last 7 days, on how many days did you do moderate physical activities like carrying light loads, bicycling at a regular pace, or doubles tennis? Do not include walking."
+        "en": "3. During the last 7 days, on how many days did you do moderate physical activities like carrying light loads, bicycling at a regular pace, or doubles tennis? Do not include walking.",
+        "de": "3. Denken Sie erneut nur an die körperlichen Aktivitäten die Sie für mindestens 10 Minuten ohne Unterbrechung verrichtet haben. An wie vielen der vergangenen 7 Tage haben sie moderate körperliche Aktivitäten, wie das Tragen leichter Lasten, Fahrradfahren bei gewöhnlicher Geschwindigkeit oder Schwimmen bei gewöhnlicher Geschwindigkeit verrichtet? Hierzu zählt nicht zu Fuß gehen."
       },
       "items": [
         {
@@ -154,7 +203,8 @@
           "min": 0,
           "max": 7,
           "label": {
-            "en": "days per week"
+            "en": "days per week",
+            "de": "Tage pro Woche"
           },
           "when": {
             "field": "q3.none",
@@ -171,7 +221,8 @@
             {
               "value": "none",
               "label": {
-                "en": "No moderate physical activities"
+                "en": "No moderate physical activities",
+                "de": "Keine moderate Aktivität"
               }
             }
           ]
@@ -182,7 +233,8 @@
       "id": "q4",
       "type": "group",
       "label": {
-        "en": "4. How much time did you usually spend doing moderate physical activities on one of those days?"
+        "en": "4. How much time did you usually spend doing moderate physical activities on one of those days?",
+        "de": "4. Wie viel Zeit haben Sie für gewöhnlich an einem dieser Tage mit moderater körperlicher Aktivität verbracht?"
       },
       "items": [
         {
@@ -191,7 +243,8 @@
           "min": 0,
           "max": 24,
           "label": {
-            "en": "hours per day"
+            "en": "hours per day",
+            "de": "Stunden pro Tag"
           },
           "optional": true
         },
@@ -201,7 +254,8 @@
           "min": 0,
           "max": 1440,
           "label": {
-            "en": "minutes per day"
+            "en": "minutes per day",
+            "de": "Minuten pro Tag"
           },
           "optional": true
         },
@@ -213,7 +267,8 @@
             {
               "value": "unsure",
               "label": {
-                "en": "Don’t know/Not sure"
+                "en": "Don’t know/Not sure",
+                "de": "Ich weiß nicht/ bin nicht sicher"
               }
             }
           ]
@@ -229,6 +284,9 @@
     {
       "id": "walking",
       "type": "info",
+      "only": [
+        "en"
+      ],
       "text": {
         "en": "Think about the time you spent walking in the last 7 days. This includes at work and at home, walking to travel from place to place, and any other walking that you have done solely for recreation, sport, exercise, or leisure."
       }
@@ -237,7 +295,8 @@
       "id": "q5",
       "type": "group",
       "label": {
-        "en": "5. During the last 7 days, on how many days did you walk for at least 10 minutes at a time?"
+        "en": "5. During the last 7 days, on how many days did you walk for at least 10 minutes at a time?",
+        "de": "5. An wie vielen der vergangenen 7 Tage sind Sie mindestens 10 Minuten ohne Unterbrechung zu Fuß gegangen? Dieses beinhaltet Gehstrecken daheim oder in der Arbeit, gehen um von einem Ort zu einem anderen zu gelangen, sowie alles andere Gehen zur Erholung, Bewegung oder Freizeit."
       },
       "items": [
         {
@@ -246,7 +305,8 @@
           "min": 0,
           "max": 7,
           "label": {
-            "en": "days per week"
+            "en": "days per week",
+            "de": "Tage pro Woche"
           },
           "when": {
             "field": "q5.none",
@@ -263,7 +323,8 @@
             {
               "value": "none",
               "label": {
-                "en": "No walking"
+                "en": "No walking",
+                "de": "Keine entsprechenden Wege zu Fuß"
               }
             }
           ]
@@ -274,7 +335,8 @@
       "id": "q6",
       "type": "group",
       "label": {
-        "en": "6. How much time did you usually spend walking on one of those days?"
+        "en": "6. How much time did you usually spend walking on one of those days?",
+        "de": "6. Wie viel Zeit haben Sie für gewöhnlich an einem dieser Tage mit Gehen verbracht?"
       },
       "items": [
         {
@@ -283,7 +345,8 @@
           "min": 0,
           "max": 24,
           "label": {
-            "en": "hours per day"
+            "en": "hours per day",
+            "de": "Stunden pro Tag"
           },
           "optional": true
         },
@@ -293,7 +356,8 @@
           "min": 0,
           "max": 1440,
           "label": {
-            "en": "minutes per day"
+            "en": "minutes per day",
+            "de": "Minuten pro Tag"
           },
           "optional": true
         },
@@ -305,7 +369,8 @@
             {
               "value": "unsure",
               "label": {
-                "en": "Don’t know/Not sure"
+                "en": "Don’t know/Not sure",
+                "de": "Ich weiß nicht/ bin nicht sicher"
               }
             }
           ]
@@ -321,6 +386,9 @@
     {
       "id": "sitting",
       "type": "info",
+      "only": [
+        "en"
+      ],
       "text": {
         "en": "The last question is about the time you spent sitting on weekdays during the last 7 days. Include time spent at work, at home, while doing course work and during leisure time. This may include time spent sitting at a desk, visiting friends, reading, or sitting or lying down to watch television."
       }
@@ -329,7 +397,8 @@
       "id": "q7",
       "type": "group",
       "label": {
-        "en": "7. During the last 7 days, how much time did you spend sitting on a week day?"
+        "en": "7. During the last 7 days, how much time did you spend sitting on a week day?",
+        "de": "7. Wie viel Zeit haben Sie in den vergangenen 7 Tagen an einem Wochentag mit Sitzen verbracht? Dies kann Zeit beinhalten wie Sitzen am Schreibtisch, Besuchen von Freunden, vor dem Fernseher sitzen oder liegen und auch sitzen in einem öffentlichen Verkehrsmittel."
       },
       "items": [
         {
@@ -338,7 +407,8 @@
           "min": 0,
           "max": 24,
           "label": {
-            "en": "hours per day"
+            "en": "hours per day",
+            "de": "Stunden pro Tag"
           },
           "optional": true
         },
@@ -348,7 +418,8 @@
           "min": 0,
           "max": 1440,
           "label": {
-            "en": "minutes per day"
+            "en": "minutes per day",
+            "de": "Minuten pro Tag"
           },
           "optional": true
         },
@@ -360,7 +431,8 @@
             {
               "value": "unsure",
               "label": {
-                "en": "Don’t know/Not sure"
+                "en": "Don’t know/Not sure",
+                "de": "Ich weiß nicht/ bin nicht sicher"
               }
             }
           ]
@@ -371,7 +443,8 @@
       "id": "end",
       "type": "info",
       "text": {
-        "en": "This is the end of the questionnaire, thank you for participating."
+        "en": "This is the end of the questionnaire, thank you for participating.",
+        "de": "Das ist das Ende der Befragung, danke für Ihre Teilnahme."
       }
     }
   ]
