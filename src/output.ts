@@ -67,9 +67,11 @@ export async function mergePdfs(parts: Uint8Array[]) {
  * sorts by patient and time. Letters of any script are kept (Łukasz, Иван).
  */
 export function pdfFileName(title: string, profile: Profile) {
-  const slug = (s: string | undefined) => (s ?? '').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
-  return [slug(profile.lastName), slug(profile.firstName), todayIso(), slug(title).slice(0, 60)].filter(Boolean).join('_') + '.pdf';
+  return [fileSlug(profile.lastName), fileSlug(profile.firstName), todayIso(), fileSlug(title).slice(0, 60)].filter(Boolean).join('_') + '.pdf';
 }
+
+/** A text as part of a file name: letters and digits, everything else becomes a hyphen. */
+export const fileSlug = (text: string | undefined) => (text ?? '').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 
 export function toFile(bytes: Uint8Array, name: string) {
   return new File([bytes.slice().buffer as ArrayBuffer], name, { type: 'application/pdf' });

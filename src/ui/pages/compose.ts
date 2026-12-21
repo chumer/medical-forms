@@ -1,16 +1,20 @@
-// For practices: pick questionnaires, say how the PDF should come back and get one link for patients.
+// For practices: pick questionnaires, say how the PDF should come back and get one link for patients,
+// also as a QR code.
 // The link carries everything in its fragment (see core/collections.ts); nothing is stored on a server.
 import { absoluteUrl } from '../../base';
 import { bundles, forms } from '../../catalog';
 import { collectionLink, MAX_NOTE, MAX_TITLE } from '../../core/collections';
+import { qrModules } from '../../core/qr';
 import { formLangs, tr } from '../../core/model';
 import { isLang, LANGS } from '../../core/types';
 import { STRINGS, type Strings } from '../../i18n';
 import { PATHS } from '../../paths';
+import { downloadFile, fileSlug } from '../../output';
 import { loadComposeDraft, saveComposeDraft } from '../../storage';
 import { h, icon, nextId } from '../dom';
 import { formName, infoLink, questionCount, sortedForms } from '../forms';
 import { link, pageHead, type PageContext } from '../page';
+import { qrPng, qrSvg } from '../qr';
 import { copyLinkButton } from '../send';
 
 export function composePage(ctx: PageContext): HTMLElement {
@@ -59,6 +63,7 @@ export function composePage(ctx: PageContext): HTMLElement {
   });
   const summary = h('p', { class: 'small' });
   const actions = h('div', { class: 'actions' });
+  const qr = h('div', { class: 'qr' });
 
   /** Read the inputs into `state`, remember it and rebuild the link. */
   const update = () => {
@@ -78,7 +83,10 @@ export function composePage(ctx: PageContext): HTMLElement {
       ? `${S.formCount(state.forms.length)}: ${state.forms.map((id) => formName(forms.get(id)!)).join(' → ')}`
       : S.composePickFirst;
     // The link is named in the patients' language if one is set.
-    actions.replaceChildren(...(ready ? linkActions(S, url, state.title || STRINGS[state.lang ?? lang].practiceCollection) : []));
+    const name = state.title || STRINGS[state.lang ?? lang].practiceCollection;
+    actions.replaceChildren(...(ready ? linkActions(S, url, name) : []));
+    qr.replaceChildren(...(ready ? linkQr(S, url, name) : []));
+    qr.hidden = !ready;
   };
   for (const input of [title, patientLang, note]) input.addEventListener('input', update);
   for (const pick of picks) pick.box.addEventListener('change', update);
@@ -104,6 +112,7 @@ export function composePage(ctx: PageContext): HTMLElement {
       summary,
       linkField,
       actions,
+      qr,
       h('p', { class: 'muted small' }, S.composePrivacy),
       h('p', { class: 'small' }, link(ctx, PATHS.read, { class: 'link' }, S.readLink))));
 }
@@ -118,4 +127,18 @@ function linkActions(S: Strings, url: string, title: string) {
     }, icon('share'), S.composeShare) : null,
     h('a', { class: 'btn ghost', href: url, target: '_blank', rel: 'noopener' }, S.composePreview),
   ].filter((el) => el !== null);
+}
+
+/** The link as a QR code, for a notice in the waiting room or a letter; made here, on the device. */
+function linkQr(S: Strings, url: string, title: string) {
+  const modules = qrModules(url);
+  if (!modules) return [h('p', { class: 'muted small' }, S.composeQrTooLong)];
+  const download = h('button', {
+    type: 'button', class: 'btn',
+    onclick: async () => downloadFile(await qrPng(modules, `QR-Code_${fileSlug(title).slice(0, 60)}.png`)),
+  }, icon('down'), S.composeQrDownload);
+  return [
+    qrSvg(modules, S.composeQrLabel),
+    h('div', { class: 'qr-text' }, h('p', { class: 'small' }, S.composeQrHint), download),
+  ];
 }

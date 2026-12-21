@@ -231,6 +231,10 @@ const de = {
   composeLinkLabel: 'Link',
   composeShare: 'Link teilen',
   composePreview: 'Vorschau',
+  composeQrLabel: 'QR-Code mit dem Link zu den Fragebögen',
+  composeQrHint: 'Derselbe Link als QR-Code, zum Beispiel für einen Aushang im Wartezimmer oder einen Brief. Wer ihn mit der Handykamera scannt, kommt direkt zu den Fragebögen. Der Code entsteht hier auf Ihrem Gerät.',
+  composeQrDownload: 'QR-Code herunterladen',
+  composeQrTooLong: 'Für einen QR-Code ist der Link zu lang. Mit einem kürzeren Titel oder Hinweis klappt es.',
   composePrivacy: 'Pro Patient:in entsteht ein PDF: ein Deckblatt und die ausgefüllten Original-Fragebögen, Dateiname „Nachname_Vorname_Datum“. Patient:innen geben es selbst an Sie weiter. Mit „PDF auslesen“ sehen Sie die Antworten eines PDF als Tabelle, ohne sie abzutippen. Die Auswertung bleibt bei Ihnen. Antworten werden nie an uns übertragen.',
 
   // For practices: the answers of a received PDF as a table (/read)
@@ -482,6 +486,10 @@ const en: Strings = {
   composeLinkLabel: 'Link',
   composeShare: 'Share link',
   composePreview: 'Preview',
+  composeQrLabel: 'QR code with the link to the questionnaires',
+  composeQrHint: 'The same link as a QR code, for a notice in the waiting room or a letter, for example. Scanning it with a phone camera leads straight to the questionnaires. The code is made here on your device.',
+  composeQrDownload: 'Download QR code',
+  composeQrTooLong: 'The link is too long for a QR code. A shorter title or note will do the trick.',
   composePrivacy: 'Each patient gets one PDF: a cover page and the completed original questionnaires, file name "Lastname_Firstname_Date". Patients pass it on to you themselves. "Read a PDF" shows you the answers of a PDF as a table, with no retyping. The evaluation stays with you. Answers are never transmitted to us.',
 
   // For practices: the answers of a received PDF as a table (/read)

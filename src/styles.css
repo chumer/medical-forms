@@ -271,6 +271,12 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .date-part .date-short { width: 4.2rem; }
 .date-part .date-year { width: 6rem; }
 .link-out { width: 100%; font-family: ui-monospace, monospace; font-size: 0.85rem; margin-bottom: var(--s3); }
+/* The link as a QR code: the code left, what it is for and the download right; stacked on a phone. */
+.qr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin: var(--s4) 0; }
+.qr[hidden] { display: none; }
+.qr-code { width: 9.5rem; height: 9.5rem; flex: none; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.qr-text { flex: 1; min-width: 14rem; }
+.qr-text p { margin: 0 0 var(--s3); }
 
 /* ------------------------------------------------------------ questionnaire: questions */
 .questions { margin-top: var(--s4); }
