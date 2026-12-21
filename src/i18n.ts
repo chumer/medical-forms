@@ -30,7 +30,7 @@ const de = {
   practiceSteps: [
     'Fragebögen zusammenstellen.',
     'Einen Link an Patient:innen senden.',
-    'Alle ausgefüllten Fragebögen als ein PDF per E-Mail erhalten.',
+    'Alle ausgefüllten Fragebögen als ein PDF erhalten.',
   ],
   practiceCta: 'Link erstellen',
   questionnaires: 'Fragebögen',
@@ -240,7 +240,7 @@ const en: Strings = {
   practiceSteps: [
     'Put together questionnaires.',
     'Send one link to your patients.',
-    'Receive all completed questionnaires as one PDF by email.',
+    'Receive all completed questionnaires as one PDF.',
   ],
   practiceCta: 'Create link',
   questionnaires: 'Questionnaires',
