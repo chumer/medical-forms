@@ -39,6 +39,9 @@
 
 /* ------------------------------------------------------------ base */
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* what the keyboard reaches is never hidden behind the bar at the bottom of a questionnaire */
+html:has(body.has-bar) { scroll-padding-bottom: 110px; }
 body { margin: 0; }
 body.has-bar { padding-bottom: 88px; }
 [hidden] { display: none !important; }
@@ -47,6 +50,19 @@ h2 { font-size: 1.15rem; font-weight: 700; margin: var(--s6) 0 var(--s3); }
 p { margin: 0 0 var(--s3); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* a link inside running text is underlined: its colour alone does not set it apart */
+p a, dd a, .legal li a, .link { text-decoration: underline; text-underline-offset: 0.15em; }
+/* present for screen readers, not shown */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+/* first stop of the keyboard: jump over the header */
+.skip {
+  position: absolute; left: var(--s2); top: var(--s2); z-index: 30; padding: var(--s2) var(--s3); background: var(--surface);
+  border-radius: var(--radius-sm); font-weight: 600; transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
 .muted { color: var(--muted); }
 .small { font-size: 0.875rem; }
 .icon {
@@ -93,7 +109,7 @@ main { max-width: var(--width); margin: 0 auto; padding: var(--s4) var(--s4) var
 .top-right a { font-weight: 500; font-size: 0.95rem; color: var(--muted); }
 .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .langs button {
-  font: inherit; font-size: 0.8rem; font-weight: 600; border: 0; background: none; padding: 5px 10px;
+  font: inherit; font-size: 0.8rem; font-weight: 600; border: 0; background: none; padding: 5px 10px; min-height: 36px;
   color: var(--muted); cursor: pointer;
 }
 .langs button[aria-pressed='true'] { background: var(--accent); color: #fff; }
@@ -146,8 +162,9 @@ body.has-bar .site-foot { margin-bottom: 0; }
 /* details that open on demand ("Daten verwalten", "Nur diesen Fragebogen als PDF") */
 details.quiet > summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; list-style: none; display: inline-flex; gap: var(--s1); }
 details.quiet > summary::-webkit-details-marker { display: none; }
-details.quiet > summary::after { content: '▾'; }
-details.quiet[open] > summary::after { content: '▴'; }
+/* the arrows are decoration: the second declaration gives them an empty spoken text */
+details.quiet > summary::after { content: '▾'; content: '▾' / ''; }
+details.quiet[open] > summary::after { content: '▴'; content: '▴' / ''; }
 details.quiet > :not(summary) { margin-top: var(--s2); }
 
 /* rows: lists of questionnaires, bundles and collections */
@@ -421,7 +438,10 @@ tr.heading th { background: var(--soft); font-weight: 650; }
 @media (max-width: 600px) {
   :root { font-size: 16px; }
   h1 { font-size: 1.4rem; }
-  .hide-sm, .title-row .btn span, .saved span { display: none; }
+  /* labels that give way to their icon stay readable for screen readers */
+  .hide-sm, .title-row .btn span, .saved span {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
   .legend { grid-template-columns: 1fr; }
   .guides, .facts { grid-template-columns: 1fr; }
   .facts { gap: 2px; }

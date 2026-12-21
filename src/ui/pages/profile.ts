@@ -44,7 +44,8 @@ export function profilePage(ctx: PageContext, next: string): HTMLElement {
 
   const firstName = textField('firstName', S.firstName, { autocomplete: 'given-name', required: inCollection });
   const lastName = textField('lastName', S.lastName, { autocomplete: 'family-name', required: inCollection });
-  const birth = dateInput(S.date, profile.birthdate ?? '', (iso) => save('birthdate', iso), 'bday');
+  const birthLabel = nextId('p');
+  const birth = dateInput(S.date, profile.birthdate ?? '', (iso) => save('birthdate', iso), birthLabel, 'bday');
   checks.push(() => (birth.validate() ? undefined : (birth.el.querySelector('input') as HTMLElement)));
 
   const submit = (e: Event) => {
@@ -58,7 +59,7 @@ export function profilePage(ctx: PageContext, next: string): HTMLElement {
     h('form', { class: 'fields', novalidate: true, onsubmit: submit },
       firstName,
       lastName,
-      h('div', { class: 'field' }, h('span', { class: 'label' }, S.birthdate), birth.el),
+      h('div', { class: 'field' }, h('span', { class: 'label', id: birthLabel }, S.birthdate), birth.el),
       h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'btn primary' }, inCollection ? S.next : S.done))),
     inCollection ? null : h('footer', { class: 'page-foot' }, manageData(ctx)));
 }

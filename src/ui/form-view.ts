@@ -2,7 +2,7 @@
 import { editionText as text, resolveOptions, whenHolds } from '../core/model';
 import type { Answers, ChoiceItem, FormSpec, InfoItem, Item, Lang, NumberItem, Option, TableItem, TextItem } from '../core/types';
 import { h, icon, nextId } from './dom';
-import { dateInput, errorLine, parseNumber, setError, type DateLabels } from './inputs';
+import { dateInput, describe, errorLine, parseNumber, setError, type DateLabels } from './inputs';
 
 export interface FormViewContext {
   form: FormSpec;
@@ -65,7 +65,7 @@ function legend(ctx: FormViewContext, items: InfoItem[]) {
 
 function renderItem(ctx: FormViewContext, item: Item, path: string): HTMLElement {
   const { lang } = ctx;
-  const help = text(item.help, lang) ? h('p', { class: 'help' }, text(item.help, lang)) : null;
+  const help = text(item.help, lang) ? h('p', { class: 'help', id: nextId('h') }, text(item.help, lang)) : null;
   switch (item.type) {
     case 'info': {
       // Instructions may exist in only some editions; never fall back to another language.
@@ -88,8 +88,9 @@ function renderItem(ctx: FormViewContext, item: Item, path: string): HTMLElement
     case 'number':
       return renderNumber(ctx, item, path, help);
     case 'date': {
-      const date = dateInput(ctx.messages.date, ctx.answers[path] ?? '', (iso) => ctx.onChange(path, iso));
-      return h('div', { class: 'question', 'data-path': path }, h('div', { class: 'q-label' }, text(item.label, lang)), help, date.el);
+      const labelId = nextId('q');
+      const date = dateInput(ctx.messages.date, ctx.answers[path] ?? '', (iso) => ctx.onChange(path, iso), labelId);
+      return h('div', { class: 'question', 'data-path': path }, h('div', { class: 'q-label', id: labelId }, text(item.label, lang)), help, date.el);
     }
   }
 }
@@ -103,6 +104,7 @@ function renderText(ctx: FormViewContext, item: TextItem, path: string, help: HT
   };
   const input = item.multiline ? h('textarea', { ...attrs, rows: 4 }) : h('input', { ...attrs, type: 'text' });
   input.value = ctx.answers[path] ?? '';
+  if (help) describe(input, help.id);
   return h('div', { class: 'question', 'data-path': path },
     h('label', { for: id, class: 'q-label' }, text(item.label, lang)), help, input);
 }
@@ -117,6 +119,7 @@ function renderNumber(ctx: FormViewContext, item: NumberItem, path: string, help
   const error = errorLine();
   const input = h('input', { id, name: path, type: 'text', inputmode: 'decimal', autocomplete: 'off' });
   input.value = ctx.answers[path] ?? '';
+  if (help) describe(input, help.id);
   const format = (n: number) => String(n).replace('.', M.decimal);
   const problem = (raw: string): string => {
     if (!raw) return '';
@@ -148,13 +151,15 @@ function renderChoice(ctx: FormViewContext, item: ChoiceItem, path: string, help
   // Short descriptions ("mild", "always") stay side by side on narrow screens.
   const short = described && options.every((o) => text(o.description, lang).length <= SHORT_DESCRIPTION);
   const name = `${nextId('c')}-${path}`;
+  // A single option is a box that is ticked or not; several options are a choice of one.
+  const tick = options.length === 1;
   const classes = [
     'question', 'choice', `layout-${layout}`,
     described && !scale ? 'described' : '',
     short ? 'short' : '',
     options.length <= 3 ? 'few' : '',
     // A single option is a box to tick ("Don't know", one line of a checklist).
-    options.length === 1 ? 'tick' : '',
+    tick ? 'tick' : '',
   ];
   const fieldset = h('fieldset', {
     class: classes.filter(Boolean).join(' '), 'data-path': path, 'data-answered': String(!!ctx.answers[path]),
@@ -171,18 +176,24 @@ function renderChoice(ctx: FormViewContext, item: ChoiceItem, path: string, help
     ctx.onChange(path, value);
   };
   const option = (o: Option) => {
-    const input = h('input', { type: 'radio', name, value: o.value, onchange: () => setValue(o.value) });
+    const desc = text(o.description, lang);
+    const input = h('input', {
+      type: tick ? 'checkbox' : 'radio', name, value: o.value,
+      // A tile of a scale shows only its number: what it stands for is part of its spoken name.
+      'aria-label': scale && desc ? `${text(o.label, lang)}: ${desc}` : undefined,
+      onchange: () => setValue(input.checked ? o.value : ''),
+    });
     input.checked = ctx.answers[path] === o.value;
     // Tapping the selected answer again clears it; Delete/Backspace does the same from the keyboard.
+    // (A box is unticked by the browser itself.)
     let wasChecked = false;
     const clear = () => { input.checked = false; setValue(''); };
     input.addEventListener('keydown', (e) => { if ((e.key === 'Delete' || e.key === 'Backspace') && input.checked) clear(); });
-    const desc = text(o.description, lang);
     return h('label', {
       class: 'option', title: scale && desc ? desc : undefined,
       onpointerdown: () => { wasChecked = input.checked; },
       onclick: (e: Event) => {
-        if (wasChecked && e.target === input) { clear(); wasChecked = false; }
+        if (!tick && wasChecked && e.target === input) { clear(); wasChecked = false; }
       },
     }, input,
       h('span', { class: 'mark' }, icon('check')),

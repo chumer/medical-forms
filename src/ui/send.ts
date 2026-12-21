@@ -28,7 +28,7 @@ export function showFinish() {
   if (!box) return;
   const r = box.getBoundingClientRect();
   const inView = r.top >= 0 && r.bottom <= window.innerHeight - BOTTOM_BAR_HEIGHT;
-  if (!inView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (!inView) box.scrollIntoView({ block: 'center' });
   box.classList.add('active');
   box.classList.remove('pulse');
   window.setTimeout(() => {
@@ -60,7 +60,8 @@ export function whoFor(ctx: PageContext) {
 
 /** Copies a link; shows it to copy by hand where the clipboard is not available. */
 export function copyLinkButton(S: Strings, url: string, cls = 'btn ghost small') {
-  const label = h('span', {}, S.copyLink);
+  // The label changes to "Link copied" for a moment; screen readers announce it.
+  const label = h('span', { 'aria-live': 'polite' }, S.copyLink);
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); } catch { showText(S, S.copyByHand, url); return; }
     label.textContent = S.copied;

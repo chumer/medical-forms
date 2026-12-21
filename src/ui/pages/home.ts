@@ -24,7 +24,9 @@ export function homePage(ctx: PageContext): HTMLElement {
     class: 'btn primary', href: `#${QUESTIONNAIRES_ID}`,
     onclick: (e: Event) => {
       e.preventDefault();
-      document.getElementById(QUESTIONNAIRES_ID)?.scrollIntoView({ behavior: 'smooth' });
+      const list = document.getElementById(QUESTIONNAIRES_ID);
+      list?.scrollIntoView();
+      list?.focus({ preventScroll: true });
     },
   }, S.patientCta, icon('down'));
 
@@ -36,7 +38,7 @@ export function homePage(ctx: PageContext): HTMLElement {
     h('div', { class: 'guides' },
       guide(S.forPatients, S.patientSteps, toQuestionnaires),
       guide(S.forPractices, S.practiceSteps, link(ctx, PATHS.compose, { class: 'btn' }, S.practiceCta, icon('arrow')))),
-    h('h2', { id: QUESTIONNAIRES_ID }, S.questionnaires),
+    h('h2', { id: QUESTIONNAIRES_ID, tabindex: -1 }, S.questionnaires),
     h('ul', { class: 'rows' }, ...all.map((form) => formRow(ctx, form, `/${form.id}`))),
     suggestLine(S),
     // Several questionnaires filled in without a practice link: send them together.

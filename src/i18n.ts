@@ -48,6 +48,8 @@ const de = {
   statusDone: 'Fertig',
   info: 'Info',
   aboutForm: (name: string) => `Über ${name}`,
+  // text of a link preview when the address of a questionnaire is shared
+  shareForm: (title: string) => `${title} – am Bildschirm ausfüllen. Ihre Antworten bleiben auf Ihrem Gerät.`,
   reset: 'Zurücksetzen',
   resetConfirm: (name: string) => `Antworten von ${name} auf diesem Gerät löschen?`,
 
@@ -88,6 +90,8 @@ const de = {
   reviewForm: 'Vorschau zur Prüfung: noch nicht freigegeben und nicht öffentlich.',
   reviewSite: 'Vorschau zur Prüfung durch die Rechteinhaber. Diese Seite ist nicht öffentlich; ein Fragebogen wird erst nach schriftlicher Freigabe veröffentlicht.',
   saved: 'Gespeichert',
+  progress: 'Fortschritt',
+  skipToContent: 'Zum Inhalt springen',
   open: (n: number) => `${n} offen`,
   nextOpen: 'Nächste offene',
   allAnswered: 'Alles beantwortet.',
@@ -254,6 +258,7 @@ const en: Strings = {
   statusDone: 'Done',
   info: 'Info',
   aboutForm: (name) => `About ${name}`,
+  shareForm: (title) => `${title} – fill in on screen. Your answers stay on your device.`,
   reset: 'Reset',
   resetConfirm: (name) => `Delete the answers of ${name} on this device?`,
 
@@ -293,6 +298,8 @@ const en: Strings = {
   reviewForm: 'Preview for review: not yet approved and not public.',
   reviewSite: 'Preview for review by the rights holders. This page is not public; a questionnaire is published only after written permission.',
   saved: 'Saved',
+  progress: 'Progress',
+  skipToContent: 'Skip to content',
   open: (n) => `${n} open`,
   nextOpen: 'Next open',
   allAnswered: 'All answered.',

@@ -31,6 +31,39 @@ const noindex = (): Plugin => ({
     html.replace('<meta name="referrer"', '<meta name="robots" content="noindex, nofollow" />\n    <meta name="referrer"'),
 });
 
+/**
+ * What a link to the site looks like when it is shared (Open Graph: messengers, mail programs,
+ * social networks). The picture and the address must be absolute, so they need SITE_URL, e.g.
+ * SITE_URL=https://example.org/ – without it only title and text are given.
+ * scripts/postbuild.ts adapts title, text and address for each page.
+ */
+const siteUrl = process.env.SITE_URL ?? '';
+if (siteUrl && !/^https:\/\/.+\/$/.test(siteUrl)) throw new Error(`SITE_URL must be an https address that ends with '/': ${siteUrl}`);
+
+const sharing = (): Plugin => ({
+  name: 'sharing',
+  apply: 'build',
+  transformIndexHtml: (html) => {
+    const description = /<meta name="description" content="([^"]*)"/.exec(html)![1];
+    const tags = [
+      ['og:type', 'website'],
+      ['og:site_name', 'medicalforms'],
+      ['og:locale', 'de_AT'],
+      ['og:title', 'medicalforms – Fragebögen in Ihrem Tempo'],
+      ['og:description', description],
+      ...(siteUrl ? [
+        ['og:url', siteUrl],
+        ['og:image', `${siteUrl}og.png`],
+        ['og:image:width', '1200'],
+        ['og:image:height', '630'],
+        ['og:image:alt', 'medicalforms – Fragebögen in Ihrem Tempo. Am Bildschirm ausfüllen, mit Pausen, ohne Konto. Ihre Antworten bleiben auf Ihrem Gerät.'],
+      ] : []),
+    ].map(([property, content]) => `    <meta property="${property}" content="${content}" />`);
+    if (siteUrl) tags.push('    <meta name="twitter:card" content="summary_large_image" />');
+    return html.replace('    <title>', `${tags.join('\n')}\n    <title>`);
+  },
+});
+
 const csp = (): Plugin => ({
   name: 'csp',
   apply: 'build',
@@ -110,7 +143,7 @@ if (!base.startsWith('/') || !base.endsWith('/')) throw new Error(`BASE_PATH mus
 
 export default defineConfig({
   base,
-  plugins: [catalog(), csp(), noindex()],
+  plugins: [catalog(), csp(), noindex(), sharing()],
   build: { assetsInlineLimit: 0, target: 'es2022', outDir },
   test: { environment: 'node' },
 });

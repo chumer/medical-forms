@@ -39,7 +39,7 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     const first = openFields(view, answers)[0];
     const el = first && document.querySelector<HTMLElement>(`[data-path="${CSS.escape(first.path)}"]`);
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.scrollIntoView({ block: 'center' });
     el.querySelector<HTMLInputElement>('input, textarea')?.focus({ preventScroll: true });
   };
   // Once everything is answered the bar offers the next step itself.
@@ -123,11 +123,11 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
 
 /** The bar fixed to the bottom of the window: progress, "saved", "next open question", the next step. */
 function bottomBar(S: Strings, o: { saved: boolean; onNextOpen: () => void; nextStep: HTMLElement }) {
-  const meter = h('progress', { max: 1, value: 0 });
+  const meter = h('progress', { max: 1, value: 0, 'aria-label': S.progress });
   const count = h('span', { class: 'count' });
   const saved = h('span', { class: 'saved', hidden: !o.saved, title: S.saved }, icon('check'), h('span', {}, S.saved));
   const nextOpen = h('button', { type: 'button', class: 'btn small', onclick: o.onNextOpen }, S.nextOpen);
-  const el = h('div', { class: 'bottom-bar' },
+  const el = h('section', { class: 'bottom-bar', 'aria-label': S.progress },
     h('div', { class: 'bottom-inner' },
       h('div', { class: 'progress-wrap' }, meter, h('div', { class: 'bar-text' }, count, saved)),
       nextOpen,
@@ -139,6 +139,7 @@ function bottomBar(S: Strings, o: { saved: boolean; onNextOpen: () => void; next
       meter.max = p.total;
       meter.value = p.answered;
       count.textContent = `${p.answered}/${p.total}`;
+      meter.setAttribute('aria-valuetext', S.coverAnswered(p.answered, p.total));
       meter.hidden = count.hidden = p.total === 0;
       nextOpen.hidden = p.answered === p.total;
       o.nextStep.hidden = !show.nextStep;

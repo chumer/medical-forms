@@ -1,8 +1,10 @@
 // Make every published route a real file so a plain static host serves deep links:
 //   dist/<id>/index.html and dist/<bundle>/<form>/index.html (+ 404.html).
-import { copyFileSync, mkdirSync } from 'node:fs';
+// Each file carries the title of its page, and the text and address a link preview shows.
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { publishableForm } from '../src/core/model';
+import { editionFor, publishableForm } from '../src/core/model';
+import { STRINGS } from '../src/i18n';
 import { missingSiteData } from '../src/legal';
 import { INFO_SEGMENT, PATHS } from '../src/paths';
 import { SITE } from '../src/site';
@@ -22,9 +24,44 @@ for (const { spec: bundle } of reviewForms ? [] : loadBundles()) {
   const members = bundle.forms.filter((id) => published.includes(id));
   if (members.length) routes.push(bundle.id, ...members.map((id) => `${bundle.id}/${id}`));
 }
+
+// Shared links are previewed in German, the first language of the site; a questionnaire that
+// has no German edition is described in the language it is offered in.
+const S = STRINGS.de;
+const shown: Record<string, { title: string; description?: string }> = {
+  [PATHS.profile.slice(1)]: { title: S.me },
+  [PATHS.compose.slice(1)]: { title: S.composeHeading },
+  [PATHS.about.slice(1)]: { title: S.about },
+  [PATHS.imprint.slice(1)]: { title: S.imprint },
+  [PATHS.privacy.slice(1)]: { title: S.privacy },
+};
+for (const id of published) {
+  const form = showUncleared ? loadForm(id) : publishableForm(loadForm(id))!;
+  const { lang, edition } = editionFor(form, 'de');
+  shown[id] = { title: form.instrument.name, description: STRINGS[lang].shareForm(edition.title) };
+  shown[`${id}/${INFO_SEGMENT}`] = { title: S.aboutForm(form.instrument.name) };
+}
+
+const html = readFileSync(index, 'utf8');
+const attr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const setMeta = (page: string, property: string, change: (old: string) => string) =>
+  page.replace(new RegExp(`(<meta property="${property}" content=")([^"]*)`), (_, start: string, old: string) => start + change(old));
+
+/** index.html for one route. */
+function pageHtml(route: string): string {
+  const { title, description } = shown[route] ?? {};
+  let page = setMeta(html, 'og:url', (site) => site + route);
+  if (title) {
+    const full = attr(`${title} · ${S.appName}`);
+    page = setMeta(page.replace(/<title>[^<]*<\/title>/, () => `<title>${full}</title>`), 'og:title', () => full);
+  }
+  if (description) page = setMeta(page, 'og:description', () => attr(description));
+  return page;
+}
+
 for (const route of routes) {
   mkdirSync(join(dist, route), { recursive: true });
-  copyFileSync(index, join(dist, route, 'index.html'));
+  writeFileSync(join(dist, route, 'index.html'), pageHtml(route));
 }
 copyFileSync(index, join(dist, '404.html'));
 console.log(`postbuild: ${outDir}, ${routes.length} routes (${routes.join(', ')})`);

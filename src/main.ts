@@ -120,7 +120,17 @@ function render() {
   document.documentElement.lang = lang;
   document.title = title && segments.length ? `${title} · ${appName}` : appName;
   document.body.classList.toggle('has-bar', !!bar);
+  // The title can take the focus: after a navigation it is where reading continues.
+  page.querySelector('h1')?.setAttribute('tabindex', '-1');
   root.replaceChildren(header(ctx), page, footer(ctx), ...(bar ? [bar] : []));
+}
+
+/**
+ * Put the focus on the page title. Without it the focus would stay on a link that no longer
+ * exists: a screen reader would not notice the new page and the keyboard would start at the top.
+ */
+function focusTitle() {
+  root.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
 }
 
 /** Navigate inside the app. A `#finish` anchor leads to the send section of the target page. */
@@ -128,20 +138,26 @@ function go(path: string) {
   const [target, anchor] = path.split('#');
   if (target !== appPath() + location.search) {
     history.pushState(null, '', withBase(target));
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
   render();
   if (anchor === FINISH_ID) showFinish();
   else if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  else focusTitle();
 }
 
 function header(ctx: PageContext) {
   const S = STRINGS[lang];
   const langButton = (l: Lang) => h('button', {
     type: 'button', 'aria-pressed': String(l === lang),
-    onclick: () => { setLang(l); render(); },
-  }, l.toUpperCase());
+    // The page is drawn again in the other language; the focus returns to the button that was pressed.
+    onclick: () => { setLang(l); render(); root.querySelector<HTMLElement>(`.langs button[lang="${l}"]`)?.focus(); },
+    lang: l,
+  }, l.toUpperCase(), h('span', { class: 'visually-hidden' }, ` – ${STRINGS[l].langNames[l]}`));
+  // First stop of the keyboard: jump over the header to the page.
+  const skip = h('a', { class: 'skip', href: '#', onclick: (e: Event) => { e.preventDefault(); focusTitle(); } }, S.skipToContent);
   return h('header', { class: 'top' },
+    skip,
     h('div', { class: 'top-inner' },
       link(ctx, PATHS.home, { class: 'brand', 'aria-label': S.appName }, logo(), h('span', {}, 'medical', h('b', {}, 'forms'))),
       h('div', { class: 'top-right' },
@@ -161,6 +177,6 @@ function footer(ctx: PageContext) {
 }
 
 applyLinkParams();
-window.addEventListener('popstate', render);
+window.addEventListener('popstate', () => { render(); focusTitle(); });
 render();
 void requestPersistence();

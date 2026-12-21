@@ -14,18 +14,30 @@ export interface DateLabels {
   invalid: string;
 }
 
-/** Show or clear a message below a field and mark the field for assistive technology. */
+/**
+ * Show or clear a message below a field and mark the field for assistive technology: invalid, and
+ * described by the message, so the message is read again when the field is entered.
+ */
 export function setError(field: HTMLElement, error: HTMLElement, message: string) {
   error.textContent = message;
   error.hidden = !message;
   const controls = 'input, select, textarea';
-  for (const input of field.matches(controls) ? [field] : field.querySelectorAll(controls)) {
+  for (const input of field.matches(controls) ? [field] : field.querySelectorAll<HTMLElement>(controls)) {
     if (message) input.setAttribute('aria-invalid', 'true');
     else input.removeAttribute('aria-invalid');
+    describe(input, error.id, !!message);
   }
 }
 
-export const errorLine = () => h('p', { class: 'field-error', role: 'alert', hidden: true });
+/** Add an id to (or remove it from) the texts that describe a control. */
+export function describe(control: HTMLElement, id: string, on = true) {
+  const ids = new Set((control.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean));
+  if (on) ids.add(id); else ids.delete(id);
+  if (ids.size) control.setAttribute('aria-describedby', [...ids].join(' '));
+  else control.removeAttribute('aria-describedby');
+}
+
+export const errorLine = () => h('p', { class: 'field-error', id: nextId('e'), role: 'alert', hidden: true });
 
 /** "yyyy-mm-dd" for a date that exists (not the 31st of April) between 1900 and 2100. */
 export function isoDate(day: string, month: string, year: string): string | undefined {
@@ -41,15 +53,16 @@ export function isoDate(day: string, month: string, year: string): string | unde
  * Date as three labelled number fields (day, month, year). Unlike <input type="date"> the
  * labels and the order do not depend on the browser's locale, and a birth year can be typed.
  * Stores an ISO date (yyyy-mm-dd) or '' while incomplete or invalid.
+ * `labelledBy`: id of the text that names the date ("Date of birth"), announced with each part.
  */
-export function dateInput(L: DateLabels, value: string, onChange: (iso: string) => void, autocomplete?: 'bday') {
+export function dateInput(L: DateLabels, value: string, onChange: (iso: string) => void, labelledBy: string, autocomplete?: 'bday') {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   const error = errorLine();
   const part = (label: string, hint: string, len: number, init: string, ac?: string) => {
     const id = nextId('d');
     const input = h('input', {
       id, type: 'text', inputmode: 'numeric', maxlength: len, placeholder: hint, autocomplete: ac ?? 'off',
-      class: len === 4 ? 'date-year' : 'date-short', 'aria-describedby': error.id || undefined,
+      class: len === 4 ? 'date-year' : 'date-short',
     });
     input.value = init;
     return { input, el: h('div', { class: 'date-part' }, h('label', { for: id }, label), input) };
@@ -58,7 +71,7 @@ export function dateInput(L: DateLabels, value: string, onChange: (iso: string) 
   const month = part(L.month, L.monthHint, 2, m ? String(Number(m[2])) : '', autocomplete && 'bday-month');
   const year = part(L.year, L.yearHint, 4, m ? m[1] : '', autocomplete && 'bday-year');
   const parts = [day, month, year];
-  const wrap = h('div', { class: 'date-parts', role: 'group' }, ...parts.map((p) => p.el));
+  const wrap = h('div', { class: 'date-parts', role: 'group', 'aria-labelledby': labelledBy }, ...parts.map((p) => p.el));
   const state = () => {
     const [d, mo, y] = parts.map((p) => p.input.value.trim());
     const empty = !d && !mo && !y;
@@ -96,8 +109,10 @@ export function parseNumber(raw: string): number | undefined {
 
 export interface DialogLabels { cancel: string; close: string }
 
-function dialog(content: (Node | string)[], buttons: HTMLElement[]) {
-  const d = h('dialog', { class: 'dialog' },
+/** `content` starts with the text that names the dialog. */
+function dialog(content: HTMLElement[], buttons: HTMLElement[]) {
+  content[0].id ||= nextId('dlg');
+  const d = h('dialog', { class: 'dialog', 'aria-labelledby': content[0].id },
     h('div', { class: 'dialog-body' }, ...content),
     h('div', { class: 'actions' }, ...buttons));
   d.addEventListener('close', () => d.remove());
