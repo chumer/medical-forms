@@ -74,7 +74,13 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
   const onChange = (fieldPath: string, value: string) => {
     answers[fieldPath] = value;
     saveAnswers(form, answers);
+    // An answer can make further questions appear or disappear. The question just answered must
+    // not move on screen while they do (browsers otherwise keep some later question in place).
+    const answered = questions.querySelector<HTMLElement>(`[data-path="${CSS.escape(fieldPath)}"]`);
+    const before = answered?.getBoundingClientRect().top;
     applyConditions(questions, answers);
+    const moved = answered && before !== undefined ? answered.getBoundingClientRect().top - before : 0;
+    if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
     bar.showSaved();
     made.refresh();
     refresh();
