@@ -52,7 +52,7 @@
         "pdf": "sources/de.phq9-german-for-germany.pdf",
         "map": "template.de.map.json"
       },
-      "attribution": "PHQ-9, deutsche Version (German for Germany). Entwickelt von Dr. Robert L. Spitzer, Dr. Janet B.W. Williams, Dr. Kurt Kroenke und Kollegen, mit Forschungsbeihilfe von Pfizer Inc. Antworten digital markiert; Wortlaut unverändert."
+      "attribution": "PHQ-9, deutsche Version (German for Germany), phqscreeners.com (Pfizer Inc.). Antworten digital markiert; Wortlaut unverändert."
     }
   },
   "optionSets": {

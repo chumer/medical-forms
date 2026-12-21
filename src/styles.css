@@ -44,6 +44,10 @@ html { scroll-behavior: smooth; }
 html:has(body.has-bar) { scroll-padding-bottom: 110px; }
 body { margin: 0; }
 body.has-bar { padding-bottom: 88px; }
+/* the footer stands at the bottom of the window also on short pages */
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+#app > main { flex: 1 0 auto; width: 100%; }
+body.has-bar #app { min-height: 0; }
 [hidden] { display: none !important; }
 h1 { font-size: 1.6rem; font-weight: 750; line-height: 1.25; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
 h2 { font-size: 1.15rem; font-weight: 700; margin: var(--s6) 0 var(--s3); }
@@ -106,13 +110,16 @@ main { max-width: var(--width); margin: 0 auto; padding: var(--s4) var(--s4) var
 .logo path { fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .top-right a .icon { color: var(--accent); width: 1.4em; height: 1.4em; }
 .top-right { display: flex; align-items: center; gap: var(--s4); }
-.top-right a { font-weight: 500; font-size: 0.95rem; color: var(--muted); }
+/* large enough to tap where only the icon is left (narrow screens) */
+.top-right a { font-weight: 500; font-size: 0.95rem; color: var(--muted); min-width: 40px; min-height: 40px; justify-content: center; }
 .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .langs button {
   font: inherit; font-size: 0.8rem; font-weight: 600; border: 0; background: none; padding: 5px 10px; min-height: 36px;
   color: var(--muted); cursor: pointer;
 }
 .langs button[aria-pressed='true'] { background: var(--accent); color: #fff; }
+.langs button:focus-visible { outline-offset: -3px; }
+.langs button[aria-pressed='true']:focus-visible { outline-color: #fff; }
 
 /* ------------------------------------------------------------ site footer */
 .site-foot { border-top: 1px solid var(--line); margin-top: var(--s6); }
@@ -120,7 +127,7 @@ main { max-width: var(--width); margin: 0 auto; padding: var(--s4) var(--s4) var
   max-width: var(--width); margin: 0 auto; padding: var(--s4); display: flex; flex-wrap: wrap;
   gap: var(--s2) var(--s5); font-size: 0.9rem;
 }
-.site-foot a { color: var(--muted); }
+.site-foot a { color: var(--muted); padding: var(--s2) 0; }
 body.has-bar .site-foot { margin-bottom: 0; }
 
 /* ------------------------------------------------------------ buttons & links */
@@ -201,10 +208,11 @@ details.quiet > :not(summary) { margin-top: var(--s2); }
 
 /* who: "Für Erika Mustermann · Ändern" */
 .who {
-  display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3);
+  display: flex; align-items: center; gap: var(--s2) var(--s3);
   background: var(--soft); border-radius: var(--radius-sm); padding: var(--s2) var(--s3); margin: var(--s4) 0; font-size: 0.95rem;
 }
-.who .icon { color: var(--accent); }
+.who .icon { color: var(--accent); flex: none; }
+.who > span { flex: 1; min-width: 0; }
 .who .link, .who .btn { margin-left: auto; }
 a.who-empty { color: var(--accent); font-weight: 600; text-decoration: none !important; }
 a.who-empty:hover { background: var(--accent-soft); }
@@ -450,6 +458,7 @@ tr.heading th { background: var(--soft); font-weight: 650; }
   :root { font-size: 16px; }
   h1 { font-size: 1.4rem; }
   /* labels that give way to their icon stay readable for screen readers */
+  .top-inner, .top-right { gap: var(--s2); }
   .hide-sm, .title-row .btn span, .saved span {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
@@ -473,6 +482,9 @@ tr.heading th { background: var(--soft); font-weight: 650; }
     grid-template-columns: 2rem 1fr; justify-items: start; text-align: left; padding: 10px 14px; gap: var(--s3);
   }
   .choice.layout-row.described:not(.short) .opt-desc { font-size: 0.95rem; }
+  /* so do tiles whose labels are phrases */
+  .choice.layout-row.wordy .options { grid-template-columns: 1fr; }
+  .choice.layout-row.wordy .option { justify-items: start; text-align: left; padding: 10px 14px; }
   .choice.layout-row.short .options { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s1); }
   .choice.layout-row.short .option { padding: 8px 2px; }
   .choice.layout-row.short .opt-desc { font-size: 0.72rem; }

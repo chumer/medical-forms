@@ -99,18 +99,30 @@ export interface SendOptions {
 export function sendActions(S: Strings, o: SendOptions) {
   const status = statusLine();
 
-  /** Click handler: create the PDF, hand it over with `deliver` and report the outcome ('' if cancelled). */
-  const run = (deliver: (file: File) => Promise<string> | string) => async () => {
+  /**
+   * A PDF that is made but could not be handed to the share sheet: some browsers open the sheet
+   * only directly on a tap, and making the PDF can take too long for that. The next tap on
+   * "share" hands it over at once. Forgotten as soon as anything on the page is changed.
+   */
+  let ready: File | undefined;
+  const forget = () => { ready = undefined; };
+
+  /** What became of the PDF: the message to show, and whether the person now has it. */
+  interface Outcome { message: string; handed: boolean }
+
+  /** Click handler: create the PDF, hand it over with `deliver` and report the outcome. */
+  const run = (deliver: (file: File) => Promise<Outcome> | Outcome, reuse = false) => async () => {
     status.textContent = S.generating;
     try {
       const missing = new Set<string>();
-      const file = await o.make(missing);
+      const file = (reuse && ready) || await o.make(missing);
+      forget();
       if (!file) { status.textContent = S.nothingYet; return; }
       const outcome = await deliver(file);
       // Characters no embedded font can write are printed as "?"; say so instead of failing silently.
       const warning = missing.size ? S.missingChars([...missing].slice(0, 8).join(' ')) : '';
-      status.textContent = [warning, outcome].filter(Boolean).join(' ');
-      if (!outcome) return;
+      status.textContent = [warning, outcome.message].filter(Boolean).join(' ');
+      if (!outcome.handed) return;
       o.forms.forEach(markPdfCreated);
       o.onCreated?.();
     } catch (e) {
@@ -118,8 +130,18 @@ export function sendActions(S: Strings, o: SendOptions) {
       status.textContent = S.pdfFailed;
     }
   };
-  const download = (file: File) => { downloadFile(file); return S.downloaded; };
-  const share = async (file: File) => ((await shareFile(file, o.title)) ? S.shared : '');
+  const download = (file: File): Outcome => { downloadFile(file); return { message: S.downloaded, handed: true }; };
+  const share = async (file: File): Promise<Outcome> => {
+    try {
+      // Closing the share sheet without choosing anything is not an error and needs no message.
+      return (await shareFile(file, o.title)) ? { message: S.shared, handed: true } : { message: '', handed: false };
+    } catch (e) {
+      if ((e as DOMException).name !== 'NotAllowedError') throw e;
+      ready = file;
+      for (const type of ['input', 'change']) document.addEventListener(type, forget, { once: true });
+      return { message: S.shareAgain, handed: false };
+    }
+  };
 
   const canShare = canShareFiles();
   const main = (o.primary ?? true) ? 'btn primary' : 'btn';
@@ -127,7 +149,7 @@ export function sendActions(S: Strings, o: SendOptions) {
     // Shown wherever a PDF can be created: the site fills in forms, it does not vouch for the result.
     h('p', { class: 'notice check-pdf' }, S.checkPdf),
     h('div', { class: 'actions' },
-      canShare ? h('button', { type: 'button', class: main, onclick: run(share) }, icon('share'), S.share) : null,
+      canShare ? h('button', { type: 'button', class: main, onclick: run(share, true) }, icon('share'), S.share) : null,
       h('button', { type: 'button', class: canShare ? 'btn' : main, onclick: run(download) }, icon('down'), S.download)),
     // How the PDF gets to the practice: in the practice's own words, or a general reminder.
     o.note

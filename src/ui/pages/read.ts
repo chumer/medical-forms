@@ -74,14 +74,15 @@ export function readPage(ctx: PageContext): HTMLElement {
 /** Everything one PDF holds: who it is from, and a table per questionnaire. */
 function fileSection(lang: Lang, fileName: string, data: AnswerExport) {
   const S = STRINGS[lang];
+  const name = fullName(data.person);
   const facts = [
-    fileName,
+    name ? fileName : '',
     data.person.birthdate ? `${S.birthdate}: ${formatDate(data.person.birthdate, lang)}` : '',
     S.pdfCreated(formatDate(data.created, lang)),
     helpNote(S, data),
   ];
   return h('section', { class: 'read-file' },
-    h('h2', {}, fullName(data.person) || fileName),
+    h('h2', {}, name || fileName),
     h('p', { class: 'muted small' }, facts.filter(Boolean).join(' · ')),
     ...data.forms.map((form) => formTable(lang, S, form)));
 }

@@ -26,6 +26,8 @@ export interface InputMessages {
 const FACET_LABEL = 24;
 /** Longest option description that still counts as short, see renderChoice. */
 const SHORT_DESCRIPTION = 18;
+/** Longest option label that fits a tile on a phone when several stand side by side ("Yes", "Nein", "10"). */
+const TILE_LABEL = 6;
 
 /** Render the questions of a form. Inputs write through ctx.onChange. */
 export function renderItems(ctx: FormViewContext, items: Item[], prefix = ''): HTMLElement[] {
@@ -150,6 +152,8 @@ function renderChoice(ctx: FormViewContext, item: ChoiceItem, path: string, help
   const described = options.some((o) => text(o.description, lang));
   // Short descriptions ("mild", "always") stay side by side on narrow screens.
   const short = described && options.every((o) => text(o.description, lang).length <= SHORT_DESCRIPTION);
+  // Labels that are phrases ("Überhaupt nicht erschwert") do not fit side by side on a narrow screen.
+  const wordy = !described && options.some((o) => text(o.label, lang).length > TILE_LABEL);
   const name = `${nextId('c')}-${path}`;
   // A single option is a box that is ticked or not; several options are a choice of one.
   const tick = options.length === 1;
@@ -157,6 +161,7 @@ function renderChoice(ctx: FormViewContext, item: ChoiceItem, path: string, help
     'question', 'choice', `layout-${layout}`,
     described && !scale ? 'described' : '',
     short ? 'short' : '',
+    wordy ? 'wordy' : '',
     options.length <= 3 ? 'few' : '',
     // A single option is a box to tick ("Don't know", one line of a checklist).
     tick ? 'tick' : '',
