@@ -1,3 +1,4 @@
+import '@fontsource-variable/atkinson-hyperlegible-next';
 import './styles.css';
 import { appPath, withBase } from './base';
 import { bundles, forms } from './catalog';
@@ -6,7 +7,7 @@ import { isLang, LANGS, type Lang } from './core/types';
 import { STRINGS } from './i18n';
 import { INFO_SEGMENT, PATHS, profileHref } from './paths';
 import { loadCollections, loadLang, loadProfile, requestPersistence, saveCollection, saveLang, saveProfile } from './storage';
-import { h, icon } from './ui/dom';
+import { h, icon, logo } from './ui/dom';
 import { bundleGroup, collectionGroup, type Group } from './ui/groups';
 import { link, type PageContext } from './ui/page';
 import { aboutPage } from './ui/pages/about';
@@ -142,7 +143,7 @@ function header(ctx: PageContext) {
   }, l.toUpperCase());
   return h('header', { class: 'top' },
     h('div', { class: 'top-inner' },
-      link(ctx, PATHS.home, {}, icon('shield'), h('span', {}, S.appName)),
+      link(ctx, PATHS.home, { class: 'brand', 'aria-label': S.appName }, logo(), h('span', {}, 'medical', h('b', {}, 'forms'))),
       h('div', { class: 'top-right' },
         link(ctx, profileHref(appPath()), {}, icon('user'), h('span', { class: 'hide-sm' }, S.me)),
         h('div', { class: 'langs', role: 'group', 'aria-label': S.language }, ...LANGS.map(langButton)))));

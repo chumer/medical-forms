@@ -28,7 +28,7 @@ export function homePage(ctx: PageContext): HTMLElement {
     },
   }, S.patientCta, icon('down'));
 
-  return h('main', {},
+  return h('main', { class: 'home' },
     pageHead(ctx, { title: S.tagline, sub: S.taglineSub }),
     REVIEW ? h('p', { class: 'notice warn' }, S.reviewSite) : null,
     h('ul', { class: 'points' }, ...S.privacyPoints.map((point) => h('li', {}, icon('check'), point))),
