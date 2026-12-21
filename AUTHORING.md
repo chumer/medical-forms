@@ -114,7 +114,17 @@ suite fails if a leftover line contains a question mark.
 
 ## 5. Publish
 
-Add the id to a bundle (optional) and open a pull request. Reviewers check the
-sources and rights evidence, the rendered sample PDF, and set
-`transcriptionVerifiedBy` for image sources. `npm run build` ships only cleared
-editions.
+Open a pull request. Reviewers check the sources and rights evidence, the rendered sample PDF, and
+set `transcriptionVerifiedBy` for image sources. `npm run build` ships only cleared editions.
+
+- **Ids** are lowercase slugs equal to the directory name and become the address (`/phq-9`). Use the
+  instrument's established short name; language versions are editions of one form, a different
+  variant of an instrument gets its own id. Names of the app's own pages are reserved
+  (`RESERVED_IDS` in `src/core/validate.ts`). A change of answer paths or option values needs a new
+  `version`: answers are stored per `id@version`.
+- **Review build.** `REVIEW_FORMS=<id>,<id> npm run build` writes a preview of the named forms to
+  `dist-review/`, cleared or not, marked as a preview and hidden from search engines: something to
+  show a rights holder who is asked for permission.
+- **Forms outside the repository.** A form that may not be published can be kept in
+  `local/forms/<id>/` (`local/` is ignored by git). The dev server, tests and local builds include
+  it; `LOCAL_FORMS=0` leaves it out.
