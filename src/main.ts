@@ -19,6 +19,7 @@ import { infoPage } from './ui/pages/info';
 import { imprintPage, privacyPage } from './ui/pages/legal';
 import { collectionMissingPage, notFoundPage } from './ui/pages/not-found';
 import { profilePage } from './ui/pages/profile';
+import { readPage } from './ui/pages/read';
 import { FINISH_ID, showFinish } from './ui/send';
 
 let lang: Lang = loadLang();
@@ -68,6 +69,7 @@ function nextParam(fallback: string): string {
 const PAGES: Record<string, (ctx: PageContext) => HTMLElement> = {
   [PATHS.profile]: (ctx) => profilePage(ctx, nextParam(PATHS.home)),
   [PATHS.compose]: composePage,
+  [PATHS.read]: readPage,
   [PATHS.about]: aboutPage,
   [PATHS.imprint]: imprintPage,
   [PATHS.privacy]: privacyPage,
@@ -76,7 +78,7 @@ const PAGES: Record<string, (ctx: PageContext) => HTMLElement> = {
 /**
  * Routes. Questionnaire and bundle ids share one namespace with the fixed pages.
  *   /                           home
- *   /me  /compose  /about  /impressum  /datenschutz
+ *   /me  /compose  /read  /about  /impressum  /datenschutz
  *   /<form>                     a questionnaire
  *   /<form>/info                about that questionnaire
  *   /<bundle>[/<form>]          a curated set and its questionnaires

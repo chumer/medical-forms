@@ -95,7 +95,7 @@ const de = {
   reviewForm: 'Vorschau zur Prüfung: noch nicht freigegeben und nicht öffentlich.',
   reviewSite: 'Vorschau zur Prüfung durch die Rechteinhaber. Diese Seite ist nicht öffentlich; ein Fragebogen wird erst nach schriftlicher Freigabe veröffentlicht.',
   saved: 'Gespeichert',
-  unusedStorage: 'Dieser Browser kann gespeicherte Antworten löschen, wenn Sie die Seite länger als 7 Tage nicht benutzen. Für längere Pausen:',
+  unusedStorage: 'Ihre Antworten sind noch da. Nur nach einer Pause von mehr als einer Woche kann dieser Browser sie entfernen – für diesen Fall:',
   progress: 'Fortschritt',
   skipToContent: 'Zum Inhalt springen',
   open: (n: number) => `${n} offen`,
@@ -193,7 +193,7 @@ const de = {
   suggestHeading: 'Fragebogen vorschlagen',
   suggestText: 'Wir nehmen Fragebögen auf, die in der Praxis regelmäßig eingesetzt werden und deren Rechteinhaber die Nutzung erlauben. Schreiben Sie uns, welcher Fragebogen fehlt – am besten mit einem Link zur offiziellen Quelle.',
   howItWorksText:
-    'Antworten werden nur in diesem Browser gespeichert und nie übertragen. Sie erstellen das PDF und geben es selbst weiter. Safari löscht die Antworten, wenn Sie die Seite länger als 7 Tage nicht benutzen; andere Browser nur, wenn der Speicherplatz des Geräts knapp wird. Für längere Pausen: unter „Meine Angaben“ eine Sicherung herunterladen.',
+    'Antworten werden nur in diesem Browser gespeichert und nie übertragen. Sie erstellen das PDF und geben es selbst weiter. Pausen von Stunden oder Tagen sind kein Problem. Nur wer in Safari länger als eine Woche pausiert, lädt vorher unter „Meine Angaben“ eine Sicherung herunter: Safari entfernt die Daten von Seiten, die 7 Tage nicht benutzt wurden.',
 
   // Legal notice and privacy policy (the texts themselves are in legal.ts)
   imprint: 'Impressum',
@@ -218,7 +218,27 @@ const de = {
   composeLinkLabel: 'Link',
   composeShare: 'Link teilen',
   composePreview: 'Vorschau',
-  composePrivacy: 'Pro Patient:in entsteht ein PDF: ein Deckblatt und die ausgefüllten Original-Fragebögen, Dateiname „Nachname_Vorname_Datum“. Patient:innen geben es selbst an Sie weiter. Die Auswertung bleibt bei Ihnen. Antworten werden nie an uns übertragen.',
+  composePrivacy: 'Pro Patient:in entsteht ein PDF: ein Deckblatt und die ausgefüllten Original-Fragebögen, Dateiname „Nachname_Vorname_Datum“. Patient:innen geben es selbst an Sie weiter. Das PDF enthält die Antworten zusätzlich als Daten – unter „PDF auslesen“ erhalten Sie sie als Tabelle. Die Auswertung bleibt bei Ihnen. Antworten werden nie an uns übertragen.',
+
+  // For practices: the answers of a received PDF as a table (/read)
+  readHeading: 'PDF auslesen',
+  readLead: 'Für Praxen: die Antworten aus einem PDF von medicalforms als Tabelle – zum Kopieren oder als CSV-Datei. Das PDF bleibt auf Ihrem Gerät.',
+  readLink: 'Antworten aus einem PDF auslesen',
+  readChoose: 'PDF auswählen',
+  readDrop: 'oder PDFs auf diese Seite ziehen',
+  readReading: 'PDF wird gelesen …',
+  readNone: (file: string) => `${file}: keine auslesbaren Antworten. Sie fehlen in gedruckten und gescannten PDFs und in PDFs, die nicht von medicalforms stammen.`,
+  readNote: 'Die Tabelle zeigt die Antworten, wie sie im PDF stehen. Es wird nichts berechnet oder bewertet. „Wert“ ist die Zahl, die das Formular bei der gewählten Antwort druckt – wo es keine druckt, ein Kürzel.',
+  readCsv: 'CSV herunterladen',
+  readCsvFile: 'medicalforms-antworten.csv',
+  readCopy: 'Tabelle kopieren',
+  readCopied: 'Tabelle kopiert',
+  readAnswered: (when: string) => `ausgefüllt ${when}`,
+  readNoAnswer: 'keine Antwort',
+  readColumns: {
+    lastName: 'Nachname', firstName: 'Vorname', birthdate: 'Geburtsdatum', form: 'Fragebogen', lang: 'Sprache',
+    from: 'Ausgefüllt von', to: 'Ausgefüllt bis', field: 'Feld', question: 'Frage', answer: 'Antwort', value: 'Wert',
+  },
 };
 
 export type Strings = typeof de;
@@ -315,7 +335,7 @@ const en: Strings = {
   reviewForm: 'Preview for review: not yet approved and not public.',
   reviewSite: 'Preview for review by the rights holders. This page is not public; a questionnaire is published only after written permission.',
   saved: 'Saved',
-  unusedStorage: 'This browser may delete stored answers if you do not use this page for more than 7 days. For longer breaks:',
+  unusedStorage: 'Your answers are still here. Only after a break of more than a week may this browser remove them – for that case:',
   progress: 'Progress',
   skipToContent: 'Skip to content',
   open: (n) => `${n} open`,
@@ -412,7 +432,7 @@ const en: Strings = {
   suggestHeading: 'Suggest a questionnaire',
   suggestText: 'We add questionnaires that are in regular clinical use and whose rights holders allow it. Tell us which questionnaire is missing – ideally with a link to the official source.',
   howItWorksText:
-    'Answers are stored only in this browser and never transmitted. You create the PDF and pass it on yourself. Safari deletes the answers if you do not use the page for more than 7 days; other browsers only when the device runs short of storage. For longer breaks: download a backup under "My details".',
+    'Answers are stored only in this browser and never transmitted. You create the PDF and pass it on yourself. Breaks of hours or days are no problem. Only if you pause for more than a week in Safari, download a backup under "My details" first: Safari removes the data of pages that were not used for 7 days.',
 
   // Legal notice and privacy policy (the texts themselves are in legal.ts)
   imprint: 'Legal notice',
@@ -437,7 +457,27 @@ const en: Strings = {
   composeLinkLabel: 'Link',
   composeShare: 'Share link',
   composePreview: 'Preview',
-  composePrivacy: 'Each patient gets one PDF: a cover page and the completed original questionnaires, file name "Lastname_Firstname_Date". Patients pass it on to you themselves. The evaluation stays with you. Answers are never transmitted to us.',
+  composePrivacy: 'Each patient gets one PDF: a cover page and the completed original questionnaires, file name "Lastname_Firstname_Date". Patients pass it on to you themselves. The PDF also holds the answers as data – "Read a PDF" shows them as a table. The evaluation stays with you. Answers are never transmitted to us.',
+
+  // For practices: the answers of a received PDF as a table (/read)
+  readHeading: 'Read a PDF',
+  readLead: 'For practices: the answers of a PDF from medicalforms as a table – to copy or as a CSV file. The PDF stays on your device.',
+  readLink: 'Read the answers from a PDF',
+  readChoose: 'Choose PDF',
+  readDrop: 'or drag PDFs onto this page',
+  readReading: 'Reading the PDF …',
+  readNone: (file) => `${file}: no readable answers. Printed and scanned PDFs have none, nor do PDFs that are not from medicalforms.`,
+  readNote: 'The table shows the answers as they are in the PDF. Nothing is calculated or assessed. "Value" is the number the form prints next to the chosen answer – a short code where it prints none.',
+  readCsv: 'Download CSV',
+  readCsvFile: 'medicalforms-answers.csv',
+  readCopy: 'Copy table',
+  readCopied: 'Table copied',
+  readAnswered: (when) => `completed ${when}`,
+  readNoAnswer: 'no answer',
+  readColumns: {
+    lastName: 'Last name', firstName: 'First name', birthdate: 'Date of birth', form: 'Questionnaire', lang: 'Language',
+    from: 'Completed from', to: 'Completed to', field: 'Field', question: 'Question', answer: 'Answer', value: 'Value',
+  },
 };
 
 export const STRINGS: Record<Lang, Strings> = { de, en };

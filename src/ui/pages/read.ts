@@ -1,0 +1,103 @@
+// For practices: the answers of a received PDF as a table, to copy or to save as CSV. The PDF
+// carries them as an embedded file (see core/export.ts); it is read here, in the browser, and
+// goes nowhere. The table repeats what the PDF shows – nothing is added up or judged.
+import { delimited, exportTable, type AnswerExport, type ExportedForm } from '../../core/export';
+import type { Lang } from '../../core/types';
+import { formatDate, fullName } from '../../core/values';
+import { STRINGS, type Strings } from '../../i18n';
+import { downloadFile, readAnswerData } from '../../output';
+import { PATHS } from '../../paths';
+import { answeredWhen, helpNote } from '../../pdf/notes';
+import { h, icon } from '../dom';
+import { showText } from '../inputs';
+import { pageHead, statusLine, type PageContext } from '../page';
+
+export function readPage(ctx: PageContext): HTMLElement {
+  const { lang } = ctx;
+  const S = STRINGS[lang];
+  const status = statusLine();
+  const results = h('div', {});
+  let loaded: AnswerExport[] = [];
+
+  const table = (separator: ',' | ';' | '\t') => delimited(exportTable(loaded, S.readColumns), separator);
+  // Spreadsheets split columns at ";" where the decimal sign is a comma. The mark at the start says "UTF-8".
+  const saveCsv = () => downloadFile(new File(['\uFEFF', table(S.decimal === ',' ? ';' : ',')], S.readCsvFile, { type: 'text/csv' }));
+  const copyLabel = h('span', { 'aria-live': 'polite' }, S.readCopy);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(table('\t')); } catch { showText(S, S.readCopy, table('\t')); return; }
+    copyLabel.textContent = S.readCopied;
+    setTimeout(() => { copyLabel.textContent = S.readCopy; }, 2000);
+  };
+  const tools = h('div', { class: 'actions', hidden: true },
+    h('button', { type: 'button', class: 'btn', onclick: saveCsv }, icon('down'), S.readCsv),
+    h('button', { type: 'button', class: 'btn', onclick: copy }, copyLabel));
+
+  const read = async (files: File[]) => {
+    if (files.length === 0) return;
+    status.textContent = S.readReading;
+    loaded = [];
+    const sections: HTMLElement[] = [];
+    const unreadable: string[] = [];
+    for (const file of files) {
+      // Any PDF may be handed in; one that cannot be parsed simply has no answers for us.
+      const data = await readAnswerData(new Uint8Array(await file.arrayBuffer())).catch(() => undefined);
+      if (!data) { unreadable.push(S.readNone(file.name)); continue; }
+      loaded.push(data);
+      sections.push(fileSection(lang, file.name, data));
+    }
+    results.replaceChildren(...(loaded.length ? [h('p', { class: 'notice' }, S.readNote)] : []), ...sections);
+    tools.hidden = loaded.length === 0;
+    status.textContent = unreadable.join(' ');
+  };
+
+  const input = h('input', {
+    type: 'file', accept: 'application/pdf,.pdf', multiple: true, hidden: true,
+    onchange: () => { void read([...(input.files ?? [])]); input.value = ''; },
+  });
+  const page = h('main', {},
+    pageHead(ctx, { back: { href: PATHS.home, label: S.home }, title: S.readHeading, sub: S.readLead }),
+    h('div', { class: 'actions' },
+      h('button', { type: 'button', class: 'btn primary', onclick: () => input.click() }, S.readChoose),
+      h('span', { class: 'muted small drop-hint' }, S.readDrop)),
+    input,
+    status,
+    tools,
+    results);
+  page.addEventListener('dragover', (e) => e.preventDefault());
+  page.addEventListener('drop', (e) => {
+    e.preventDefault();
+    void read([...((e as DragEvent).dataTransfer?.files ?? [])]);
+  });
+  return page;
+}
+
+/** Everything one PDF holds: who it is from, and a table per questionnaire. */
+function fileSection(lang: Lang, fileName: string, data: AnswerExport) {
+  const S = STRINGS[lang];
+  const facts = [
+    fileName,
+    data.person.birthdate ? `${S.birthdate}: ${formatDate(data.person.birthdate, lang)}` : '',
+    S.pdfCreated(formatDate(data.created, lang)),
+    helpNote(S, data),
+  ];
+  return h('section', { class: 'read-file' },
+    h('h2', {}, fullName(data.person) || fileName),
+    h('p', { class: 'muted small' }, facts.filter(Boolean).join(' · ')),
+    ...data.forms.map((form) => formTable(lang, S, form)));
+}
+
+function formTable(lang: Lang, S: Strings, form: ExportedForm) {
+  const C = S.readColumns;
+  const language = (S.langNames as Record<string, string>)[form.lang] ?? form.lang;
+  return [
+    h('h3', {}, form.name),
+    h('p', { class: 'muted small' }, [form.title, language, S.readAnswered(answeredWhen(lang, form.answered))].join(' · ')),
+    h('div', { class: 'table-wrap' },
+      h('table', { class: 'read-table' },
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, C.question), h('th', { scope: 'col' }, C.answer), h('th', { scope: 'col' }, C.value))),
+        h('tbody', {}, ...form.answers.map((a) => h('tr', {},
+          h('td', {}, a.question),
+          a.answer ? h('td', {}, a.answer) : h('td', { class: 'muted' }, S.readNoAnswer),
+          h('td', {}, a.value)))))),
+  ];
+}

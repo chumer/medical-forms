@@ -18,8 +18,8 @@ export function homePage(ctx: PageContext): HTMLElement {
   const all = sortedForms();
   const mine = all.filter(isStarted);
 
-  const guide = (title: string, steps: string[], action: HTMLElement) =>
-    h('section', { class: 'guide' }, h('h2', {}, title), h('ol', {}, ...steps.map((step) => h('li', {}, step))), action);
+  const guide = (title: string, steps: string[], ...actions: HTMLElement[]) =>
+    h('section', { class: 'guide' }, h('h2', {}, title), h('ol', {}, ...steps.map((step) => h('li', {}, step))), ...actions);
   const toQuestionnaires = h('a', {
     class: 'btn primary', href: `#${QUESTIONNAIRES_ID}`,
     onclick: (e: Event) => {
@@ -37,7 +37,9 @@ export function homePage(ctx: PageContext): HTMLElement {
     received.length ? [h('h2', {}, S.fromPractice), groupRows(ctx, received)] : null,
     h('div', { class: 'guides' },
       guide(S.forPatients, S.patientSteps, toQuestionnaires),
-      guide(S.forPractices, S.practiceSteps, link(ctx, PATHS.compose, { class: 'btn' }, S.practiceCta, icon('arrow')))),
+      guide(S.forPractices, S.practiceSteps,
+        link(ctx, PATHS.compose, { class: 'btn' }, S.practiceCta, icon('arrow')),
+        link(ctx, PATHS.read, { class: 'link guide-more' }, S.readLink))),
     h('h2', { id: QUESTIONNAIRES_ID, tabindex: -1 }, S.questionnaires),
     h('ul', { class: 'rows' }, ...all.map((form) => formRow(ctx, form, `/${form.id}`))),
     suggestLine(S),

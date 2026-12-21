@@ -31,6 +31,7 @@ const S = STRINGS.de;
 const shown: Record<string, { title: string; description?: string }> = {
   [PATHS.profile.slice(1)]: { title: S.me },
   [PATHS.compose.slice(1)]: { title: S.composeHeading },
+  [PATHS.read.slice(1)]: { title: S.readHeading },
   [PATHS.about.slice(1)]: { title: S.about },
   [PATHS.imprint.slice(1)]: { title: S.imprint },
   [PATHS.privacy.slice(1)]: { title: S.privacy },

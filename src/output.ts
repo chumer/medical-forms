@@ -3,6 +3,7 @@
 import regularFontUrl from 'dejavu-fonts-ttf/ttf/DejaVuSans.ttf?url';
 import boldFontUrl from 'dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf?url';
 import { templateFor } from './catalog';
+import type { AnswerExport } from './core/export';
 import { editionView, shownAnswers } from './core/model';
 import type { FormSpec, Lang, Profile } from './core/types';
 import { answerDays, todayIso } from './core/values';
@@ -21,6 +22,7 @@ const fonts = { regular: () => fetchBytes(regularFontUrl), bold: () => fetchByte
  * PDF of one form in one edition language: the original template with the
  * answers drawn on it if the edition has one, otherwise a generated report.
  * `stored`: the answers with the times they were given. `uiLang`: language of the footer line.
+ * These are the pages only; the file a person receives also gets the answers as data (withAnswerData).
  * `missing` receives the characters that could not be written into the PDF.
  */
 export async function formPdf(
@@ -36,6 +38,19 @@ export async function formPdf(
   if (!template) return generateReport(ctx, [footer], fonts, missing);
   const attribution = form.editions[lang]!.attribution;
   return fillTemplate(await fetchBytes(template.url), template.map, ctx, { footer: [attribution, footer], fonts, missing });
+}
+
+/**
+ * The finished PDF with the answers embedded as data, so a practice can read them without
+ * typing them off (see pdf/data.ts and the page /read).
+ */
+export async function withAnswerData(pdf: Uint8Array, data: AnswerExport): Promise<Uint8Array> {
+  return (await import('./pdf/data')).attachAnswers(pdf, data);
+}
+
+/** The data embedded by withAnswerData; undefined if the PDF has none. */
+export async function readAnswerData(pdf: Uint8Array): Promise<AnswerExport | undefined> {
+  return (await import('./pdf/data')).readAnswers(pdf);
 }
 
 /** Cover page of a combined PDF (see pdf/cover.ts). */

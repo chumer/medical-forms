@@ -1,11 +1,12 @@
 // Turning answers into a PDF and handing it to the person. The app sends nothing itself and
 // names no channel: the PDF goes to the practice the way the practice provides for health data.
 import { appPath } from '../base';
+import { answerExport, exportForm } from '../core/export';
 import { editionFor } from '../core/model';
 import type { FormSpec, Lang } from '../core/types';
 import { answerDays, formatDate, formatDateLong, fullName, isoDay, todayIso } from '../core/values';
 import { STRINGS, type Strings } from '../i18n';
-import { canShareFiles, coverPdf, downloadFile, formPdf, mergePdfs, pdfFileName, shareFile, toFile } from '../output';
+import { canShareFiles, coverPdf, downloadFile, formPdf, mergePdfs, pdfFileName, shareFile, toFile, withAnswerData } from '../output';
 import { profileHref } from '../paths';
 import { answeredWhen, helpNote } from '../pdf/notes';
 import { deleteAnswers, loadAnswers, loadProfile, markPdfCreated } from '../storage';
@@ -201,7 +202,8 @@ export async function combinedPdf(lang: Lang, title: string, members: FormSpec[]
     }),
     footer: [S.coverNote, S.pdfFooter],
   }, missing);
-  const parts = await Promise.all(started.map(({ form, stored }) =>
-    formPdf(form, editionFor(form, lang).lang, stored!, profile, lang, missing)));
-  return toFile(await mergePdfs([cover, ...parts]), pdfFileName(title, profile));
+  const editions = started.map(({ form, stored }) => ({ form, stored: stored!, lang: editionFor(form, lang).lang }));
+  const parts = await Promise.all(editions.map((e) => formPdf(e.form, e.lang, e.stored, profile, lang, missing)));
+  const data = answerExport(profile, editions.map((e) => exportForm(e.form, e.lang, e.stored)));
+  return toFile(await withAnswerData(await mergePdfs([cover, ...parts]), data), pdfFileName(title, profile));
 }

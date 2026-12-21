@@ -232,6 +232,7 @@ a.who-empty .icon:last-child { margin-left: auto; }
 .guide li { margin: var(--s1) 0; padding-left: var(--s1); }
 .guide li::marker { color: var(--accent); font-weight: 700; }
 .guide .btn { align-self: flex-start; }
+.guide-more { align-self: flex-start; margin-top: var(--s3); }
 .points { list-style: none; padding: 0; margin: 0 0 var(--s2); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .points li { display: inline-flex; align-items: center; gap: var(--s2); color: var(--muted); }
 .points .icon { color: var(--ink); background: var(--hi); border-radius: 50%; padding: 2px; }
@@ -352,6 +353,14 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
 thead th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 tbody th { font-weight: 500; white-space: nowrap; }
 tr.heading th { background: var(--soft); font-weight: 650; }
+
+/* answers read from a PDF (/read): question, answer, value */
+.drop-hint { align-self: center; }
+.read-file { margin-top: var(--s5); }
+.read-file h3 { margin: var(--s4) 0 0; font-size: 1.05rem; }
+.read-table td { vertical-align: top; }
+.read-table td:first-child { width: 55%; }
+.read-table td:last-child, .read-table th:last-child { text-align: right; white-space: nowrap; }
 
 /* ------------------------------------------------------------ finish: the box that creates and sends the PDF */
 .finish {

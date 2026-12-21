@@ -8,7 +8,7 @@ import type { BundleSpec, Edition, FormSpec, I18n, Item, Lang, Option, TemplateM
 /** Top-level paths used by the app itself; forms and bundles cannot use them. */
 export const RESERVED_IDS = new Set([
   // pages of the app
-  'me', 'c', 'compose', 'about', 'info', 'impressum', 'datenschutz',
+  'me', 'c', 'compose', 'read', 'about', 'info', 'impressum', 'datenschutz',
   // kept free for later use
   'privacy', 'imprint', 'legal', 'help', 'settings', 'collections', 'forms', 'form', 'bundles', 'bundle',
   'new', 'edit', 'submit', 'f', 'b', 'de', 'en', 'index', 'admin', 'sources', 'assets', 'api', 'static', 'schema',

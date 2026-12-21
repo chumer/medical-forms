@@ -6,6 +6,8 @@ export const PATHS = {
   home: '/',
   profile: '/me',
   compose: '/compose',
+  /** For practices: the answers of a received PDF as a table. */
+  read: '/read',
   about: '/about',
   imprint: '/impressum',
   privacy: '/datenschutz',

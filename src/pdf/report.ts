@@ -1,7 +1,7 @@
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
-import { answerText, computeScores, editionText as text, fieldMap, SCORING } from '../core/model';
+import { computeScores, editionText as text, fieldMap, SCORING } from '../core/model';
 import type { Item, TableItem } from '../core/types';
-import { formatDate, fullName, stampLines, type ValueContext } from '../core/values';
+import { fullName, printedAnswer, stampLines, type ValueContext } from '../core/values';
 import { embedFonts, type UnicodeFonts } from './fonts';
 import { A4, BLACK, FOOTER_GREY, GREY, INK, MARGIN } from './layout';
 import { sanitize, wrap } from './text';
@@ -74,18 +74,6 @@ export async function generateReport(
     }
   };
 
-  /** The answer as printed: option label with its description, formatted date, number with unit. */
-  const answerOf = (item: Item, path: string): string => {
-    const field = fieldsByPath.get(path)!;
-    const raw = answers[path];
-    let answer = field.kind === 'date' ? formatDate(raw, lang) : answerText(field, raw, lang);
-    if (field.kind === 'choice') {
-      const option = field.options.find((o) => o.value === raw);
-      if (option?.description) answer += ` – ${text(option.description, lang)}`;
-    }
-    if (item.type === 'number' && item.unit && answer) answer += ` ${text(item.unit, lang)}`;
-    return answer;
-  };
 
   const walk = (items: Item[], prefix: string, depth: number) => {
     for (const item of items) {
@@ -111,7 +99,7 @@ export async function generateReport(
           break;
         default:
           if (item.label) para(text(item.label, lang), regular, 10, indent);
-          para(answerOf(item, path) || L.noAnswer, bold, 10, indent + INDENT, INK);
+          para(printedAnswer(fieldsByPath.get(path)!, answers[path], lang) || L.noAnswer, bold, 10, indent + INDENT, INK);
           gap(5);
       }
     }

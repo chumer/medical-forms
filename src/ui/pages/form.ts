@@ -1,12 +1,13 @@
 // Filling in one questionnaire: the questions, a bar that shows progress and offers the next
 // step, and the section that creates the PDF. Every answer is saved at once, on this device.
 import { absoluteUrl, appPath } from '../../base';
+import { answerExport, exportForm } from '../../core/export';
 import {
   computeScores, editionFor, editionText, editionView, formLangs, openFields, progress, SCORING,
 } from '../../core/model';
 import type { Answers, FormSpec, Lang } from '../../core/types';
 import { STRINGS, type Strings } from '../../i18n';
-import { downloadBackup, formPdf, pdfFileName, toFile } from '../../output';
+import { downloadBackup, formPdf, pdfFileName, toFile, withAnswerData } from '../../output';
 import { infoHref, PATHS } from '../../paths';
 import { deleteAnswers, deletesUnusedStorage, loadAnswers, loadProfile, saveAnswers } from '../../storage';
 import { h, icon } from '../dom';
@@ -15,6 +16,9 @@ import { formName, unclearedNotice } from '../forms';
 import type { Group } from '../groups';
 import { confirmed, link, pageHead, type PageContext } from '../page';
 import { BOTTOM_BAR_HEIGHT, copyLinkButton, FINISH_ID, pdfMade, sendActions, showFinish, whoFor } from '../send';
+
+/** A break after which the backup is mentioned to people whose browser removes unused data (see deletesUnusedStorage). */
+const LONG_BREAK = 2 * 24 * 60 * 60 * 1000;
 
 /** `group`: the bundle or collection the questionnaire is filled in as part of, if any. */
 export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { page: HTMLElement; bar: HTMLElement } {
@@ -82,7 +86,9 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     const profile = loadProfile();
     // Every answer is stored at once, with its time; an untouched questionnaire gives an empty form.
     const current = loadAnswers(form) ?? { answers: {}, updatedAt: new Date().toISOString() };
-    return toFile(await formPdf(form, formLang, current, profile, lang, missing), pdfFileName(formName(form), profile));
+    const pdf = await formPdf(form, formLang, current, profile, lang, missing);
+    const data = answerExport(profile, [exportForm(form, formLang, current)]);
+    return toFile(await withAnswerData(pdf, data), pdfFileName(formName(form), profile));
   };
   // "Made into a PDF on …, start again?": on top, where a later visit starts; once a PDF is
   // created during this visit it moves next to the buttons.
@@ -121,8 +127,9 @@ export function formPage(ctx: PageContext, form: FormSpec, group?: Group): { pag
     exact ? null : h('p', { class: 'notice' }, S.onlyIn(formLangs(form).map((l) => S.langNames[l]).join(', '))),
     unclearedNotice(S, edition),
     made.el,
-    // Coming back to answers that exist only here, in a browser that deletes them after a week without a visit.
-    stored && !stored.pdfAt && deletesUnusedStorage() ? h('p', { class: 'muted small' },
+    // Coming back after days to answers that exist only here, in a browser that removes them after
+    // a week without a visit. Breaks of hours, the usual case, need no remark.
+    stored && !stored.pdfAt && Date.now() - Date.parse(stored.updatedAt) > LONG_BREAK && deletesUnusedStorage() ? h('p', { class: 'muted small' },
       `${S.unusedStorage} `, h('button', { type: 'button', class: 'link', onclick: downloadBackup }, S.backup)) : null,
     questions,
     finish,

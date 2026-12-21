@@ -34,7 +34,9 @@ on the questionnaire's information page (`/<id>/info`).
 - **Forms are data.** `forms/<id>/form.json` holds questions, options, sources and rights per
   edition. `npm run validate` checks every text against the stored official document.
 - **PDF.** Answers are drawn onto the official PDF where one exists (`template.<lang>.pdf` with a
-  map of positions); otherwise a report is generated. Nothing is scored or evaluated.
+  map of positions); otherwise a report is generated. The PDF also carries the answers as an
+  embedded JSON file; `/read` shows them to a practice as a table (copy or CSV). Nothing is
+  scored or evaluated.
 - **Practices** can put several questionnaires into one link (`/compose`). Everything is in the
   part of the link after `#`, which browsers do not send to a server. The PDF goes back on the
   channel the practice provides for health data; the site sends nothing and names no channel.

@@ -1,4 +1,4 @@
-import { answerText, computeScores, fieldMap } from './model';
+import { answerText, computeScores, editionText, fieldMap, type Field } from './model';
 import type { Answers, FormSpec, Lang, Profile } from './types';
 
 const META_LABELS: Record<Lang, { name: string; birthdate: string; date: string; dates: string }> = {
@@ -70,6 +70,19 @@ export function stampLines(ctx: ValueContext): string[] {
     ? `${l.date}: ${formatDate(to, ctx.lang)}`
     : `${l.dates}: ${formatDate(from, ctx.lang)} – ${formatDate(to, ctx.lang)}`);
   return lines;
+}
+
+/** The answer as printed in a report: option label with its description, formatted date, number with unit. */
+export function printedAnswer(field: Field, raw: string | undefined, lang: Lang): string {
+  if (!raw) return '';
+  if (field.kind === 'date') return formatDate(raw, lang);
+  let answer = answerText(field, raw, lang);
+  if (field.kind === 'choice') {
+    const option = field.options.find((o) => o.value === raw);
+    if (option?.description) answer += ` – ${editionText(option.description, lang)}`;
+  }
+  if (field.kind === 'number' && field.item.type === 'number' && field.item.unit) answer += ` ${editionText(field.item.unit, lang)}`;
+  return answer;
 }
 
 /** Text for a map key (answer path, score.<id> or meta.<name>); '' if empty. */
